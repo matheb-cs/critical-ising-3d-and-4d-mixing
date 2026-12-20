@@ -1,4 +1,4 @@
-# Critical Ising 3D and 4D mixing
+# Polynomial mixing of critical Ising in dimensions three and four
 
 **These two proofs were produced and written up by AI. Very little human understanding at the moment.**
 
