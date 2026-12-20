@@ -1,0 +1,1004 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,
+  linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,
+  pdftitle={Polynomial mixing for critical Ising on the three-dimensional torus}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Critical Ising on the three-dimensional torus}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\date{}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cp}{\operatorname{cap}}
+\newcommand{\tr}{\mathsf T}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\gap}{gap}
+\DeclareMathOperator{\dist}{dist}
+\title{Polynomial mixing for critical Ising\\on the three-dimensional torus}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proposed proof of polynomial worst-case mixing for single-site heat-bath dynamics on the three-dimensional torus at the critical inverse temperature and zero field. We apply the variance-annealing theorem of Chen and Eldan by revealing spins outside a nested sequence of boxes. Each step retains a fixed fraction of the variance in expectation until the remaining box has bounded size. To prove this, we bound the ratio of partition functions for equal and opposite end conditions on a cylinder. The key equilibrium estimate bounds the squared magnetization at the center of a cube with plus exterior by a constant times the two-point function at the radius of the cube. Its proof uses locality of an inverse covariance in a scaling limit and an exploration of a random current with an unknown second source.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{Introduction}\label{sec:intro}
+Let~$\beta_c$ be the critical inverse temperature of the nearest-neighbor Ising model on~$\Z^3$ with unit couplings. For an integer~$N\ge3$, let~$V=(\Z/N\Z)^3$, let~$E$ be its set of nearest-neighbor edges and put~$n=N^3$. We consider the probability measure
+\begin{equation*}
+ \mu(x)=\frac{1}{Z}\exp\left(\beta_c\sum_{\{i,j\}\in E}x_i x_j\right),
+ \qquad x\in\mathcal X:=\{-1,1\}^V\,.
+\end{equation*}
+Each site has an independent rate-one clock. When the clock rings, the spin is drawn from its conditional law given all the other spins. Write~$P_t$ for the semigroup, $\gap$ for the smallest positive eigenvalue of minus the generator and
+\begin{equation*}
+ t_{\rm mix}=\inf\big\{t\ge0:\max_{x\in\mathcal X}
+       \|P_t(x,\cdot)-\mu\|_{\rm TV}\le 1/4\big\}\,.
+\end{equation*}
+
+\begin{theorem}\label{thm:mix}
+There are constants~$C,p<\infty$ such that for every~$N\ge3$,
+\begin{equation*}
+ \gap^{-1}\le C N^p\,,\qquad t_{\rm mix}\le C N^{p+3}\,.
+\end{equation*}
+\end{theorem}
+
+In two dimensions, Lubetzky and Sly~\cite[Theorem~1]{LS} obtained a polynomial bound on the inverse spectral gap for critical squares with arbitrary fixed boundary conditions. In three dimensions we ask how much dependence remains between two entire layers separated by a distance comparable to the width of the box. A direct sum over pairs of spins would introduce a size-dependent factor at each of order~$\log N$ successive cuts. We need a bound uniform in the width.
+
+\paragraph{From layers to variance.}
+Section~\ref{sec:dynamics} reduces the problem to a uniform comparison of two partition functions. On a cylinder, pin one end plus and compare the costs of pinning the other end plus or minus. A bounded ratio controls the joint law of two layers even after conditioning on earlier observations. Revealing one of the two layers at random then retains a fixed fraction of the variance of every function. Following one of the resulting boxes until its size is bounded takes only~$O(\log N)$ steps. The variance still present at that time is at least an inverse polynomial fraction of the initial variance in expectation. The remaining box has a uniform spectral gap, so the variance-annealing theorem of Chen and Eldan~\cite[Theorem~46]{CE} applies.
+
+\paragraph{From the bulk to the cylinder.}
+Let~$G(x)$ denote the critical two-point function on~$\Z^3$. We prove two equilibrium estimates. Proposition~\ref{prop:bubble} compares the sum of~$G(x)^2$ over a cube to the contribution of its outer scales. Proposition~\ref{prop:wired} bounds the squared mean at the center of a cube with plus exterior by a constant times~$G$ at its radius. Section~\ref{sec:cylinder} uses the second estimate at the middle layer of a cylinder. This controls the plus return probability. Positivity of the transfer matrix spectrum and analytic continuation then control opposite end conditions.
+
+\paragraph{Why the two estimates are related.}
+Sections~\ref{sec:del} and~\ref{sec:currents} bound the change in spin covariances when a set of sites is removed. If the sum of squared correlations were too large, a fourth cumulant would be small. In Section~\ref{sec:limit} this forces a random deletion process to have deterministic limiting covariances. Preserving a separating surface during deletion forces the inverse of the limiting covariance to be local. The resulting growth of the susceptibility bounds the contribution of smaller scales. Section~\ref{sec:marking} uses precisely this summability to bound the energy of a measure on an explored current. In Section~\ref{sec:field} the energy bound controls susceptibility in a positive field, which in turn bounds the mean with plus boundary conditions.
+\section{Variance annealing by revealing layers}\label{sec:dynamics}
+
+We first isolate the equilibrium estimate that will be needed. For~$P_1,P_2\ge3$ write~$H=(\Z/P_1\Z)\times(\Z/P_2\Z)$ and~$P=\max(P_1,P_2)$. In the zero-field critical model on~$H\times\{0,\ldots,j\}$ let~$Z_j^{ab}$ denote the partition sum with all spins on layers~$0,j$ fixed to~$a,b\in\{+,-\}$, respectively.
+
+\begin{proposition}\label{prop:cyl}
+For every~$a>0$ and~$K\ge1$ there is a finite~$C(a,K)$ such that
+\begin{equation}\label{eq:cyl}
+ \log\frac{Z_j^{++}}{Z_j^{+-}}\le C(a,K)
+ \quad\text{whenever}\quad P\le K\min(P_1,P_2)\,,\qquad j\ge aP\,.
+\end{equation}
+\end{proposition}
+
+We prove Proposition~\ref{prop:cyl} in Section~\ref{sec:cylinder}. The point of using constant end conditions is that~\eqref{eq:cyl} controls observations of entire layers, even in the presence of arbitrary fields left by earlier observations.
+
+\subsection{Two separating layers}
+
+In a finite ferromagnetic Ising model write~$\sigma_i$ for the spin at~$i$ and~$\sigma_S=(\sigma_i)_{i\in S}$. Let~$m_i(v)$ be the mean at~$i$ under a field~$v$, and let~$C$ be its zero-field two-point matrix. We use the inequalities of Ding, Song and Sun~\cite[Theorem~1.1 and Corollary~1.3]{DSS}
+\begin{equation}\label{eq:dss}
+ m_i(v+h)-m_i(v-h)\le 2m_i(h)\,,\qquad
+ \Cov_v(\sigma_i,\sigma_j)\le C(i,j)
+ \qquad (v\ \text{real},\ h\ge0)\,.
+\end{equation}
+
+Consider a product of three paths or cycles with the original coupling~$\beta_c$ and arbitrary real fields. Its longest side has~$\ell\ge 24$ sites and its shortest at least~$\ell/4$. Number a longest side from~$0$ to~$\ell-1$. Take~$S,T$ to be the layers perpendicular to it at~$\lfloor\ell/3\rfloor,\lfloor2\ell/3\rfloor$ for a path, and at~$0,\lfloor\ell/2\rfloor$ for a cycle. Denote the Gibbs law by~$\pi$.
+
+\begin{lemma}\label{lem:layers}
+Assume Proposition~\ref{prop:cyl}. There is an absolute~$\alpha\in(0,1)$ such that for every pair of layer configurations~$x,y$,
+\begin{equation}\label{eq:minor}
+ \pi_{S,T}(x,y)\ge\alpha\,\pi_S(x)\pi_T(y)\,.
+\end{equation}
+Consequently, for every real function~$f$ of the spins,
+\begin{equation}\label{eq:layerret}
+ \E_\pi\Var_\pi(f\mid \sigma_S)+\E_\pi\Var_\pi(f\mid \sigma_T)
+ \ge\alpha\Var_\pi(f)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The joint weight factors into functions of one layer and one or two intervening slab weights. Let~$F(x,y)$ be the logarithm of one slab weight. The full ferromagnetic weight is log-supermodular even in signed fields. Summing out the internal spins preserves this property by the four functions theorem~\cite[Theorem~3.50]{FV}, applied to the four choices of end profiles given by two pairs and their coordinatewise meet and join. Hence~$F$ is supermodular. Thus
+\begin{equation*}
+ 0\le F(x,y)-F(-,y)-F(x,-)+F(-,-)
+ \le F(+,+)-F(-,+)-F(+,-)+F(-,-)=:\Delta\,.
+\end{equation*}
+Indeed, the middle difference increases first as~$x$ increases to~$+$ and then as~$y$ increases to~$+$.
+
+Contract each end layer to a single spin. Add a field to each of the two spins so that the weights of~$++$ and~$--$ agree, as do those of~$+-$ and~$-+$. The two linear equations for the fields specify their sum and difference. The mixed difference stays~$\Delta$, so the covariance of the two spins is~$\tanh(\Delta/4)$. By~\eqref{eq:dss} setting every field to zero gives an upper bound.
+
+By the Griffiths inequalities~\cite[Theorem~3.49]{FV} we may further increase the terminal correlation by closing the transverse paths into cycles. The resulting correlation is
+\begin{equation*}
+ \tanh\left(\frac12\log\frac{Z_j^{++}}{Z_j^{+-}}\right)\,,
+\end{equation*}
+where~$j\ge\ell/4$ is the slab length. Proposition~\ref{prop:cyl} bounds~$\Delta$ uniformly. Subtracting the terms depending on a single layer in each slab, we obtain
+\begin{equation*}
+ \pi_{S,T}(x,y)\pi_{S,T}(x',y')\ge
+ \alpha\,\pi_{S,T}(x,y')\pi_{S,T}(x',y)
+\end{equation*}
+for some absolute~$\alpha>0$. Summation over~$x',y'$ gives~\eqref{eq:minor}.
+
+Subtracting the product component of mass~$\alpha$ and normalizing leaves a law with the original marginals. Hence centered functions~$u,v$ of the respective layers satisfy~$|\E_\pi uv|\le(1-\alpha)\|u\|_2\|v\|_2$. For centered~$f$ let~$u,v$ be its expectations given the respective layers. Then
+\begin{equation*}
+ \|u\|_2^2+\|v\|_2^2
+ =\langle f,u+v\rangle
+ \le\|f\|_2\sqrt{(2-\alpha)(\|u\|_2^2+\|v\|_2^2)}\,.
+\end{equation*}
+Subtracting the resulting upper bound from~$2\|f\|_2^2$ proves~\eqref{eq:layerret}.
+\end{proof}
+
+\subsection{A localization that leaves a bounded box}
+
+For any prior~$\nu$ on~$\mathcal X$ let~$X\sim\nu$. We construct a Doob localization in the sense of Chen and Eldan~\cite[Section~2.3]{CE}. Start with~$V$ and use independent fair coins, independent of~$X$, to choose nested boxes. Whenever~$\ell\ge24$, choose a longest side by a deterministic tie rule and toss a coin to remove~$S$ or~$T$. If two boxes remain, choose one uniformly to keep using a fresh coin. Stop when the longest side is less than~$24$ and call the last box~$B$.
+
+Each new side has length at least~$\ell/4$, so the aspect ratio stays at most four. Cutting a periodic side opens it permanently. Every other cut reduces the volume by a factor at most~$3/4$. Thus~$1\le |B|\le23^3$ and there are at most~$C\log N$ steps, counting at most three periodic cuts.
+
+On the underlying probability space~$(\Omega,\mathcal F,\PP)$ write~$\mathcal U$ for the~$\sigma$-field generated by the coins. Define
+\begin{equation*}
+ \begin{aligned}
+ \cF_0&=\{\varnothing,\Omega\}\,,&
+ \cF_1&=\sigma\big(\mathcal U,(X_i\ind_{\{i\notin B\}})_{i\in V}\big)\,,\\
+ \cF_2&=\sigma(\mathcal U,X)\,,&
+ \nu_t&=\PP(X\in\cdot\mid\cF_t)\qquad(t=0,1,2)\,.
+ \end{aligned}
+\end{equation*}
+For fixed coins we reveal the exterior of~$B$ at time one and the remaining spins at time two. The conditional masses are martingales from~$\nu$ to~$\delta_X$. We use this scheme at~$\nu=\mu$, stopping at time one.
+
+\begin{proposition}\label{prop:anneal}
+Assume Proposition~\ref{prop:cyl}. There are absolute constants~$c,p>0$ such that
+\begin{equation}\label{eq:anneal}
+ \E[\Var_{\mu_1}(f)]\ge cN^{-p}\Var_\mu(f)
+ \qquad\text{for every }f:\mathcal X\to\R\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expose the coins and spins outside each successive box in stages. This generates~$\cF_1$ at the end, including any unused coins, which are independent. At each stage the unrevealed box has the Ising law with fields from the revealed neighbors. With the past fixed, regard~$f$ as a function of the remaining spins.
+
+By~\eqref{eq:layerret} in Lemma~\ref{lem:layers}, revealing the layer selected by the first coin retains at least~$\alpha/2$ of the conditional variance in expectation. A cut across a periodic side leaves a single box. A cut across an open side leaves two boxes that are independent given the observations. In the latter case choose one of them uniformly to keep and reveal the other in full. This retains at least half the remaining variance on average, since for independent~$U,W$ the product variance inequality gives
+\begin{equation*}
+ \Var(g(U,W))\le \E\Var(g(U,W)\mid U)+\E\Var(g(U,W)\mid W)\,.
+\end{equation*}
+
+Pad shorter sequences with idle steps to a deterministic length~$m\le C\log N$. Iterating the conditional inequalities gives~$\E[\Var_{\mu_1}(f)]\ge(\alpha/4)^m\Var_\mu(f)$, proving~\eqref{eq:anneal}.
+\end{proof}
+
+\subsection{Annealing to a single-site update}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mix} assuming Proposition~\ref{prop:cyl}]
+Apply the variance-annealing theorem of Chen and Eldan~\cite[Theorem~46]{CE} to the preceding localization stopped at time one. The final Doob localization reveals all~$n$ spins in an independent uniform order. At time~$n-1$ its associated transition resamples the one remaining spin, which gives the uniform single-site heat-bath kernel~\cite[Section~2.2]{CE}.
+
+Conditional on~$\cF_1$, the spins in~$B$ have the Ising law with the observed exterior fixed. On the support of~$\mu_1$ the uniform single-site kernel is
+\begin{equation*}
+ \left(1-\frac{|B|}{n}\right)\mathrm{Id}+\frac{|B|}{n}P_B\,,
+\end{equation*}
+where~$P_B$ performs a heat-bath update at a uniform site in~$B$. A choice outside~$B$ leaves the configuration unchanged. The possible box graphs and inherited fields form a finite family up to relabeling, since~$|B|\le23^3$ and each site has at most six neighbors. All these chains are irreducible, so~$P_B$ has spectral gap at least an absolute~$c_*>0$. The displayed kernel therefore has spectral gap at least~$c_*/n$ almost surely.
+
+The annealing theorem multiplies this lower bound by the variance fraction in~\eqref{eq:anneal}. The uniform single-site kernel~$K$ for~$\mu$ thus has spectral gap at least~$c_* c N^{-p}/n$. The rate-one-per-site generator~$n(K-\mathrm{Id})$ therefore satisfies~$\gap\ge c_* c N^{-p}$.
+
+Finally~$\log(1/\min_x\mu(x))\le n(\log 2+6\beta_c)$. The reversible bound~$\|P_t(x,\cdot)-\mu\|_{\rm TV}\le \tfrac12\mu(x)^{-1/2}e^{-t\gap}$ gives the claimed mixing time.
+\end{proof}
+\section{Correlations after deleting sites}\label{sec:del}
+
+We first bound the effect of removing sites when some couplings have already been reduced. The key feature of Lemma~\ref{lem:delete} is that its upper bound uses only the original covariance.
+
+Write~$|z|=\|z\|_\infty$, $Q_r(x)=\{z:|z-x|\le r\}$ and~$Q_r=Q_r(0)$ on~$\Z^3$. We use the same notation in~$\R^3$. The lattice boundary~$\partial Q_r$ is the inner vertex boundary. Lattice cubes use the integer part of the radius, so~$Q_0(x)=\{x\}$. The scales in~\eqref{eq:scales} have positive integer indices. Constants in~$\lesssim$ and~$\asymp$ are absolute unless a dependence is specified.
+
+Let~$G(z)=\langle \sigma_0\sigma_z\rangle_{\beta_c}$ in infinite volume and write~$G(i,j)=G(i-j)$. At criticality the Gibbs law is unique by absence of spontaneous magnetization~\cite[Corollaries~1.4 and~1.5]{ADS} and monotonicity. We use summability strictly below criticality and divergence of the critical susceptibility~\cite[Theorem~2.1 and Proposition~2.2]{DT}. For~$r\ge1$ set
+\begin{equation}\label{eq:scales}
+ \begin{aligned}
+ x_r&=\sum_{z\in Q_r}G(z),&
+ b_r&=\frac1r\sup_{s\ge r}\frac{x_s}{s^2},&
+ X_r&=r^3 b_r,\\
+ I_r&=\sum_{z\in Q_r}G(z)^2,&
+ B_r&=r^3 b_r^2.&
+ \end{aligned}
+\end{equation}
+In particular, $X_r$ is a deterministic scale for the susceptibility in a cube. Write~$u(r)=G(re_1)$. The reflection comparisons and the sliding-scale infrared bound~\cite[Proposition~5.1 and Theorem~5.6]{ADC} give
+\begin{equation}\label{eq:infra}
+ u(3r)\le G(z)\le u(r)\lesssim b_r\quad (|z|=r)\,,\qquad
+ x_r\asymp X_r\,,\qquad b_s\le(r/s)b_r\quad (s\ge r)\,.
+\end{equation}
+Indeed~$u$ is nonincreasing, so summing the lower comparison in~$Q_{\lfloor r/3\rfloor}$ bounds~$u(r)$. The infrared bound gives~$X_r\lesssim x_r$, and the last inequality follows from the definition. Thus~$x_r,X_r,b_r,B_r$ change by bounded factors under fixed dilations.
+
+\subsection{A comparison with the original covariance}
+
+In a finite zero-field ferromagnet write~$C(f,g)=f^\tr Cg$ for the covariance of the linear spin sums with coefficient vectors~$f,g$. Let~$C_J$ be the matrix after decreasing any couplings to nonnegative values~$J$, and~$C_{J-T}$ the matrix after also deleting a vertex set~$T$, extended by zero. For~$f\ge0$ put
+\begin{equation*}
+ \rho_C(f,T)=\sup_{\substack{v\ge0,\ v\ne0\\\supp v\subset T}}
+                 \frac{C(f,v)}{\sqrt{C(v,v)}}\,,
+\end{equation*}
+with value zero for~$T=\varnothing$. We write~$i$ for the vector~$e_i$ in a slot of a bilinear form or of~$\rho_C$.
+
+\begin{lemma}\label{lem:delete}
+For every~$f,g\ge0$, including vectors supported in part on~$T$,
+\begin{align}
+ 0\le (C_J-C_{J-T})(f,f)&\le \rho_C(f,T)^2\,,\label{eq:del1}\\
+ 0\le (C_J-C_{J-T})(f,g)&\le 2\rho_C(f,T)\rho_C(g,T)\,.\label{eq:del2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The lower bounds follow from the Griffiths inequalities. It suffices to prove~\eqref{eq:del1} for strictly positive~$f$, by continuity. The zero-field matrix~$C$ is positive definite by full support. Maximize~$2C(f,v)-C(v,v)$ over~$v\ge0$ supported on~$T$. The maximum is~$\rho_C(f,T)^2$ by scaling. The maximizer satisfies
+\begin{equation}\label{eq:opt}
+ Cv\ge Cf\ \text{on }T\,,\qquad Cv=Cf\ \text{on }\supp v\,,\qquad
+ C(v,v)=C(f,v)=\rho_C(f,T)^2\,.
+\end{equation}
+
+We decrease bonds one at a time. Let~$D$ denote the moving two-point matrix, starting at~$C$, and set
+\begin{equation*}
+ a=Df\,,\qquad V=D(f,f)\,,\qquad E=z^\tr D^{-1}z\,,
+ \qquad z(0)=Cv\,.
+\end{equation*}
+Initially~$E=\rho_C(f,T)^2$. During a unit-speed decrease of a bond~$uw$ select one endpoint~$w$, set~$\lambda=z_w/a_w$ at the beginning of the decrease and evolve~$\dot z=\lambda\dot a$. Since~$a_i\ge f_i>0$, the selected ratio stays constant and
+\begin{equation*}
+ \frac{z_i(t)}{a_i(t)}-\lambda=
+ \left(\frac{z_i(0)}{a_i(0)}-\lambda\right)\frac{a_i(0)}{a_i(t)}
+\end{equation*}
+with time measured from the start of this decrease. The entries of~$a$ are nonincreasing, so all ratios initially at least~$\lambda$ are nondecreasing.
+
+Write a prime for differentiation with respect to increasing the bond. With~$Y=(D^{-1}z-\lambda f)\cdot\sigma$ at fixed current coefficients, differentiation gives
+\begin{equation}\label{eq:energy}
+ \dot E=\langle Y^2\rangle'-\lambda^2 V'\le-\lambda^2 V'\le0\,.
+\end{equation}
+In fact~$\langle Y^2\rangle'=\kappa_4(Y,Y,\sigma_u,\sigma_w)+2\langle Y\sigma_u\rangle\langle Y\sigma_w\rangle$. The product vanishes by the choice of~$\lambda$. The cumulant is the second derivative at zero of the covariance of~$\sigma_u,\sigma_w$ under a field multiplying~$Y$. This derivative is nonpositive by~\eqref{eq:dss}, which allows signed fields. Also~$V'\ge0$ by Griffiths.
+
+First consider the endpoints of all unfinished decreases to~$J$. While their least ratio is below one, select an endpoint attaining it and finish one incident decrease to~$J$. Throughout this procedure the ratios on~$T$ remain at least one by~\eqref{eq:opt}. At the end of this stage~$V\ge C_J(f,f)$.
+
+Now also plan to isolate every site of~$T$. Among the endpoints of unfinished decreases to~$J$ and the endpoints in~$T$ of unfinished isolations, select a least ratio and finish its corresponding decrease. A bond with both decreases pending can be taken directly to zero. Every selected ratio is at least one, by the ratio formula and the fact that the set of eligible endpoints only shrinks. Thus~\eqref{eq:energy} gives~$\dot E\le\dot V$ in this stage. At the end the spins in~$T$ are independent and isolated, so
+\begin{equation*}
+ E_{\rm end}\ge\sum_{i\in T} z_i^2\ge\sum_{i\in T} f_i^2\,,
+ \qquad V_{\rm end}=C_{J-T}(f,f)+\sum_{i\in T} f_i^2\,.
+\end{equation*}
+Subtracting proves~\eqref{eq:del1}. Apply it to~$sf+g$, discard the two nonnegative diagonal losses, use subadditivity of~$\rho_C$ in its first argument and optimize over~$s>0$ to get~\eqref{eq:del2}.
+\end{proof}
+
+For a finite set~$T\subset\Z^3$ define
+\begin{equation*}
+ \cp(T)=\sup_{\substack{v\ge0,\ v\ne0\\\supp v\subset T}}
+                 \frac{\|v\|_1^2}{G(v,v)}\,,\qquad \cp(\varnothing)=0\,.
+\end{equation*}
+For a finite subgraph of the lattice with couplings at most~$\beta_c$, comparison in successively larger free cubes gives
+\begin{equation}\label{eq:capdel}
+ (C_J-C_{J-T})(f,g)\le
+ 2\cp(T)\max_T(Gf)\max_T(Gg)\qquad (f,g\ge0,\ T\ne\varnothing)\,.
+\end{equation}
+Indeed the variational quotients converge uniformly on the probability simplex since the denominator squared there is at least~$1/|T|$. Missing sites can be included as isolated spins, with tests zero there when needed. Both~$\cp(T)$ and~$\rho_C(f,T)^2$ are subadditive in~$T$. Split a nonnegative test among disjoint parts and use Cauchy--Schwarz and nonnegative cross terms.
+
+\subsection{Pointwise and interior bounds}
+
+\begin{lemma}\label{lem:scale}
+For~$1\le r\le R$,
+\begin{equation}\label{eq:pointwise}
+ G(z)\asymp b_{1\vee |z|}\,,\qquad
+ cR/r\le X_R/X_r\le(R/r)^2\,,\qquad
+ I_r\asymp \sum_{2^k\le r,\ k\ge0} B_{2^k}\,.
+\end{equation}
+There is an absolute~$K_0$ such that if every bond in~$Q_{K_0r}(z)$ is present at strength~$\beta_c$, then the zero-field matrix~$C$ satisfies
+\begin{equation}\label{eq:interior}
+ C(i,j)\ge c G(i,j)\quad(i,j\in Q_r(z))\,,\qquad
+ C(v,v)\ge c b_r\|v\|_1^2\quad(v\ge0,\ \supp v\subset Q_r(z))\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First~$\cp(Q_r)\lesssim 1/b_r$. Indeed, against a nonnegative~$v$ supported there, the indicator of~$Q_{3r}$ has pairing at least~$x_r\|v\|_1$ under~$G$, and its own quadratic form is at most~$C r^3 X_r$. Use Cauchy--Schwarz and~\eqref{eq:infra}. Covering the six faces of~$\partial Q_R$ by translates of~$Q_r$ gives~$\cp(\partial Q_R)\lesssim (R/r)^2/b_r$. Deleting this surface separates~$0$ and~$2Re_1$. Thus~\eqref{eq:capdel} in a free exhaustion and the upper reflection comparison yield
+\begin{equation*}
+ u(2R)\lesssim (R/r)^2 u(R)^2/b_r\,,
+ \qquad H_{2R}\le C\frac{H_R^2}{r^2 b_r}\,,\qquad H_R=R^2u(R)\,.
+\end{equation*}
+If~$CH_R/(r^2b_r)<1$, iteration with~$r$ fixed gives doubly exponential decay in the dyadic index. Then the susceptibility is finite, since the contribution of the annulus at~$2^kR$ is at most a constant times~$2^kR H_{2^kR}$. Consequently~$H_R\gtrsim r^2 b_r$. Taking~$r=R$ and using~\eqref{eq:infra} gives the pointwise comparison, and general~$r$ gives the lower growth bound. The last assertion of~\eqref{eq:pointwise} follows by summing over dyadic annuli.
+
+For~$i,j\in Q_r(z)$, deleting~$\partial Q_{Kr}(z)$ in the full lattice costs at most~$C b_{Kr}$ by~\eqref{eq:capdel} and the cube capacity bound. This is at most~$C b_r/K$. For sufficiently large fixed~$K$, this leaves at least half of~$G(i,j)$. Griffiths comparison with the free interior gives~\eqref{eq:interior}.
+\end{proof}
+\section{Current components and the fourth cumulant}\label{sec:currents}
+
+We work first on finite graphs at zero field. Normalize spin partition sums by using uniform probability at each site. For a current~$\mathbf n\in\Z_{\ge0}^{E}$ put
+\begin{equation*}
+ w(\mathbf n)=\prod_e\frac{J_e^{\mathbf n_e}}{\mathbf n_e!}\,,\qquad
+ \partial\mathbf n=\Big\{i:\sum_{e\ni i}\mathbf n_e\ \text{is odd}\Big\}\,,
+ \qquad Z=\sum_{\partial\mathbf n=\varnothing}w(\mathbf n)\,.
+\end{equation*}
+For a list~$A$ of vertices, the mass of currents with sources~$A$, using weights~$w/Z$, equals~$\langle\prod_{i\in A}\sigma_i\rangle$. Repeated vertices cancel in the source set. A probability with prescribed sources divides by this mass as well. For two currents use the product weights. Connectivity always includes isolated vertices.
+
+We use the switching lemma~\cite[Lemma~3.3]{ADC}. On a connection of two vertices in the union, switching the colors of strands along a path between them toggles both endpoints in both source lists and preserves the total weights of events determined by the sum. Exposing a whole component, including its internal currents, leaves two independent currents on its complement with the remaining sources. The corresponding assertion for one current follows from the same factorization.
+
+\subsection{Deleting a component}
+
+In a pair of independent sourceless currents let~$D_w$ be the component of~$w$ in their union and~$C'$ the covariance after deleting~$D_w$. Then
+\begin{equation}\label{eq:deletecurrent}
+ \E(C-C')(i,j)=C(i,w)C(w,j)\,,\qquad
+ \PP(i\in D_w)=C(i,w)^2\,.
+\end{equation}
+Indeed~$\E C'(i,j)$ counts the~$(ij,\varnothing)$ mass with~$w$ outside the component of~$i$. Switch~$w,j$ on the remaining mass. The diagonal case~$i=j$ gives the second formula.
+
+We will also use the following bound on the probability of reaching a face in the initial free box.
+
+\begin{lemma}\label{lem:hit}
+If a free lattice box contains~$Q_r(i)$, then
+\begin{equation}\label{eq:hit}
+ \PP(D_i\not\subset Q_{r-1}(i))\lesssim b_r\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We adapt the reflected-current switching principle of Duminil-Copin and Panis~\cite[Lemma~2.3 and (2.13)--(2.14)]{DP} to two fixed planes. Take a large even torus~$V_0$ with reflection~$\theta$ fixing two site planes~$\Pi$ pointwise, and let~$H$ be the open half containing~$i$. Fold a single sourceless current onto~$H\cup\Pi$, regarding the two halves as two colors and ignoring bonds within~$\Pi$. The probability of a folded connection from~$i$ to~$\Pi$ is~$C(i,\theta i)$. To see this, choose a path from the folded strand totals up to its first hit of~$\Pi$. Switching along it changes the unfolded source parities just at~$i,\theta i$, since the last vertex is fixed. Every current with those sources has such a connection.
+
+For a detailed folded component~$D\subset H$ of~$i$ with internal weight~$W_D$ (the product of the two unnormalized weights on~$D$), its probability is
+\begin{equation*}
+ W_D\,\frac{Z_{V_0\setminus(D\cup\theta D)}}{Z_{V_0}}\,.
+\end{equation*}
+The corresponding probabilities for two independent sourceless currents in~$V_0$ and in the free half~$H$ are~$W_D(Z_{V_0\setminus D}/Z_{V_0})^2$ and~$W_D(Z_{H\setminus D}/Z_H)^2$. The folded probability is at most their geometric mean, since
+\begin{equation*}
+ \frac{Z_{V_0\setminus(D\cup\theta D)}}{Z_{V_0\setminus D}}
+ \le \frac{Z_{H\setminus D}}{Z_H}\,.
+\end{equation*}
+Indeed, first remove the bonds incident to~$\theta D$ within its half. The loss of log partition sum is at least the loss in that free half by Griffiths comparison of the bond expectations. Removing the remaining incident bonds only increases the loss. Summing over~$D$ and using Cauchy--Schwarz gives
+\begin{equation*}
+ (1-C(i,\theta i))^2\le\PP_{V_0}(D_i\cap\Pi=\varnothing)\,.
+\end{equation*}
+Every detailed component contained in~$Q_{r-1}(i)$ has at least as large a probability in the given free box as in a torus containing the box, by the same partition ratio comparison. Apply the torus estimate at each of the six faces at distance~$r$, let the torus grow and use uniqueness and~\eqref{eq:infra}.
+\end{proof}
+
+\subsection{A mean value inequality}
+
+We need an estimate averaged over possible second sources. For a subset~$U$ of the vertex set write~$R_i=\sum_{y\in U} C(i,y)$.
+
+\begin{lemma}\label{lem:twomarks}
+Let~$v\ge0$ be nonzero. If~$0<L\le R_i\le H$ for every~$i\in\supp v$, then for every vertex~$w$,
+\begin{equation}\label{eq:twomarks}
+ C(w,v)\le \frac{2H}{L^2}\,R_w\max_{j\in\supp v}(Cv)_j\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Sum the two-current measures with sources~$(wy,\varnothing)$ over~$y\in U$, retaining the label~$y$. Write~$\mathcal A$ for integration against this measure of total mass~$R_w$. Let~$N_v$ be the~$v$-mass of the component of~$w$ in the union. For fixed~$y$, the mass with~$i$ in this component is~$C(w,i)C(i,y)$ by switching. Hence
+\begin{equation*}
+ \mathcal A(N_v)=\sum_i v_i C(w,i)R_i\ge L C(w,v)\,.
+\end{equation*}
+For fixed~$y$ the mass with~$i$ in the component and~$j$ outside is~$\E[C'(w,i)C'(i,y)]$ for the sourceless deletion rooted at~$j$. Indeed, expose the component of~$j$ first, then switch in the complement. Subtract this mass from~$C(w,i)C(i,y)$ and use~\eqref{eq:deletecurrent} and~$0\le C'\le C$ entrywise. The mass with both marks present is at most
+\begin{equation*}
+ C(w,j)C(j,i)C(i,y)+C(w,i)C(i,j)C(j,y)\,.
+\end{equation*}
+Sum over~$y$ before applying Cauchy--Schwarz. Exchanging~$i,j$ in the first term gives
+\begin{align*}
+ L^2 C(w,v)^2
+ &\le \mathcal A(N_v)^2\le R_w\mathcal A(N_v^2)\\
+ &\le 2R_w\sum_{i,j}v_i v_j C(w,i) C(i,j)R_j\\
+ &\le 2H R_w C(w,v)\max_{i\in\supp v}(Cv)_i\,.
+\end{align*}
+This proves~\eqref{eq:twomarks}, including the case~$C(w,v)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:mean}
+Let~$C$ be the covariance on any finite weakened lattice subgraph with all internal bonds of~$Q_{2r}(z)$ present at~$\beta_c$. If~$h\ge0$ is supported outside that cube, then~$U=Ch$ satisfies
+\begin{equation}\label{eq:mean}
+ \max_{Q_r(z)}U\lesssim r^{-3}\sum_{Q_{2r}(z)}U\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By addition take~$h=e_w$. For~$Q_{2t}(i)\subset Q_{2r}(z)$ put~$T=\partial Q_t(i)$. Cover~$T$ by a bounded number of patches of radius a sufficiently small fixed multiple of~$t$. By~\eqref{eq:interior} on each patch,~\eqref{eq:infra} and subadditivity, $\rho_C(i,T)^2\lesssim b_t$. For bounded~$t$ use singleton patches and~$C(j,j)=1$. Take the optimizer~$v$ of~\eqref{eq:opt} for~$f=e_w$ on~$T$. For~$y\in T$ the row from~$y$ to~$Q_{2t}(i)$ has sum comparable to~$X_t$. The upper bound follows from the bulk row bound. For the lower bound use~\eqref{eq:interior} on~$Q_{\lfloor t/(2K_0)\rfloor}(y)$, or use the diagonal when~$t$ is bounded. Apply Lemma~\ref{lem:twomarks} with endpoint set~$Q_{2t}(i)$ and~$L,H\asymp X_t$. Since~$Cv=U$ on~$\supp v$, we get
+\begin{equation*}
+ X_t\,\rho_C(w,T)^2=X_t\,v^\tr U
+ \lesssim (\max_T U)\sum_{Q_{2t}(i)}U\,.
+\end{equation*}
+This is immediate when~$v=0$. Since deleting~$T$ separates~$i,w$,~\eqref{eq:del2} gives
+\begin{equation*}
+ U(i)^2\lesssim (\max_T U)t^{-3}\sum_{Q_{2t}(i)}U\,.
+\end{equation*}
+Let~$M_j=\max_{Q_{r(2-2^{-j})}(z)}U$ and~$A=r^{-3}\sum_{Q_{2r}(z)}U$. At a maximizer take~$t=\lfloor r2^{-j-2}\rfloor$. While~$t\ge1$ we have~$M_j^2\lesssim 2^{3j}A M_{j+1}$. Iteration proves~\eqref{eq:mean}, since~$\sum_{j\ge0}(1+j)2^{-j}<\infty$ and the last bound~$r^3 A$ enters with exponent~$O(1/r)$.
+\end{proof}
+
+\subsection{A fourth cumulant estimate from one current}
+
+We write~$\kappa_4$ for the joint fourth cumulant and use a single argument when all four coincide. For four indexed vertices~$a,b,c,d$ the finite-volume form of the four-point identity~\cite[(3.7) and (3.11)]{ADC} reads
+\begin{equation}\label{eq:joined}
+ -\tfrac12\kappa_4(\sigma_a,\sigma_b,\sigma_c,\sigma_d)
+ =\text{mass with sources }(ab,cd)\text{ and all four vertices connected}\,.
+\end{equation}
+This form includes repeated labels. In the~$(abcd,\varnothing)$ measure the three pairings count each configuration with two separate pairs once and each fully connected configuration three times, with sources taken modulo two.
+
+\begin{proposition}\label{prop:four}
+Take~$L=2^mR$, $m\ge4$, and a free cube centered at zero of radius at least~$K L$ for a sufficiently large absolute~$K$. With~$f=\ind_{Q_R}$, $F=f\cdot\sigma$ and~$S=\langle F^2\rangle$,
+\begin{equation}\label{eq:four}
+ 0\le\frac{-\kappa_4(F)}{S^2}\lesssim \frac{R}{L}+\frac{B_R}{I_R}\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Draw~$a,b$ with probabilities~$f_af_b C(a,b)/S$, then a single current with sources~$ab$. Denote by~$P$ the component of~$a$ and by~$C_{-P}$ the covariance on its complement. We have
+\begin{equation}\label{eq:one}
+ -\kappa_4(F)\le 3S\,\E_P[S-C_{-P}(f,f)]\,.
+\end{equation}
+For one current with sources~$abcd$, the mass of the partition~$ab\mid cd$ into distinct components is~$C(a,b)\E^{ab}C_{-P}(c,d)$ by exposure. Sum the three disjoint pair partitions over the labels to bound~$\langle F^4\rangle$ from below. Use~$-\kappa_4(F)=3S^2-\langle F^4\rangle$.
+
+For deterministic~$T$ write~$q_i(T)=\PP(D_i\cap T\ne\varnothing)$ for an independent sourceless pair. If~$T\subset Q_{2l}$ and~$U\subset Q_{4l}$ contains~$Q_{\lfloor l/8\rfloor}(z)$ for every~$z\in T$, $l\le L$, then
+\begin{equation}\label{eq:hitcap}
+ I_l\,\cp(T)\lesssim\sum_{i\in U}q_i(T)\,.
+\end{equation}
+Indeed, let~$\nu\ge0$ be supported on~$T$ and~$Z_i=\sum_{z\in D_i}\nu_z$. By~\eqref{eq:deletecurrent},~\eqref{eq:pointwise} and~\eqref{eq:interior}, $\sum_{i\in U}\E Z_i\gtrsim I_l\|\nu\|_1$. Exposing~$D_i$ gives
+\begin{equation*}
+ \PP(z,w\in D_i)=C(z,w)^2-\E[C_{-D_i}(z,w)^2]
+ \le 2 C(z,w) C(z,i)C(i,w)\,.
+\end{equation*}
+Cauchy--Schwarz on the two rows therefore gives~$\sum_{i\in U}\E Z_i^2\lesssim I_l G(\nu,\nu)$. Apply Cauchy--Schwarz to the first moment with the indicator of a hit, then optimize over~$\nu$.
+
+For the single random component we claim
+\begin{equation}\label{eq:mixed}
+ \E_P q_i(P)\le 2(Cf)_i^2/S\,.
+\end{equation}
+Add an independent full sourceless current to the current with sources~$ab$. Given the latter's detailed source component~$P$, its exterior is sourceless on the complement of~$P$. For~$i\notin P$ the conditional probability of any detailed union component of~$i$ avoiding~$P$ is the geometric mean of its probabilities for two full currents and for two currents on the complement. This follows by factoring the two exterior partition ratios. Summing by Cauchy--Schwarz bounds the conditional avoidance probability by~$\sqrt{1-q_i(P)}$. Thus the probability of joining~$i$ to the augmented source component is at least~$q_i(P)/2$, also for~$i\in P$. Before conditioning, the probability is~$(Cf)_i^2/S$ by switching and averaging over~$a,b$. This proves~\eqref{eq:mixed}.
+
+To bound the loss in~\eqref{eq:one} we may delete~$(P\cap Q_L)\cup\partial Q_L$, since the surface isolates the interior. Put~$n_R=R^3$. By~\eqref{eq:del1} and subadditivity, the surface contributes at most~$C n_R^2 b_L$ using~\eqref{eq:interior} and~$Cf\lesssim n_R b_L$ there. Split the interior into~$Q_{4R}$ at scale~$l=2R$ and annuli~$Q_{2l}\setminus Q_l$ at successive dyadic multiples~$4R\le l\le L/2$. Write~$T_l$ for the part of~$P$ in each piece. Take~$U=Q_{3l}$ for the first piece and~$U=Q_{3l}\setminus Q_{\lfloor l/2\rfloor}$ for the others. On each such~$U$, $Cf\lesssim n_R b_l$ by~\eqref{eq:infra}. Hence~\eqref{eq:hitcap},~\eqref{eq:mixed} and~\eqref{eq:interior} give
+\begin{equation*}
+ \E\cp(T_l)\lesssim \frac{l^3(n_R b_l)^2}{S I_l}\,,
+ \qquad \rho_C(f,T_l)^2\lesssim (n_R b_l)^2\cp(T_l)\,.
+\end{equation*}
+Use~$S\asymp n_R X_R$ and~$l^3 b_l^4\le (R/l)R^3 b_R^4$ to conclude
+\begin{equation*}
+ \frac{-\kappa_4(F)}{S^2}\lesssim
+ \frac{R}{L}+\frac{n_R^4}{S^2}\sum_l\frac{l^3 b_l^4}{I_l}
+ \lesssim \frac{R}{L}+\frac{B_R}{I_R}\,.\qedhere
+\end{equation*}
+\end{proof}
+\section{The sum of squared correlations}\label{sec:limit}
+
+\begin{proposition}\label{prop:bubble}
+There is an absolute~$C$ such that~$I_R\le C B_R$ for every integer~$R\ge1$.
+\end{proposition}
+
+We prove that every sequence along which~$I_R/B_R\to\infty$ satisfies
+\begin{equation}\label{eq:ratio}
+ x_{2R}/x_R\longrightarrow 4\,.
+\end{equation}
+Indeed, the estimate~\eqref{eq:four} in Proposition~\ref{prop:four} then makes the fluctuations of a random deletion process negligible. This gives a family of deterministic limits for covariances after deletion. By leaving a thin region around a separating surface intact we will show that the inverse of the limiting covariance is a local operator. Its Fourier multiplier is then determined by symmetry and growth.
+
+\subsection{Scaling and random deletion}
+
+Fix such a sequence and put~$\chi=x_R$, $n_R=R^3$. Pass to a subsequence on which the measures
+\begin{equation*}
+ \frac1\chi\sum_{z\in\Z^3}G(z)\delta_{z/R}
+ \quad\text{converge vaguely to}\quad C(x)\,\dd x\,.
+\end{equation*}
+Here~$C$ denotes the limiting convolution kernel. To justify this choice,~\eqref{eq:pointwise} bounds the atom at~$z\ne0$ by~$C_0 n_R^{-1}$ times~$|z/R|^{-2}$ for~$|z|\le R$ and~$|z/R|^{-1}$ otherwise. The mass in~$Q_\rho$ is~$O(\rho)$ for fixed~$0<\rho<1$ and large~$R$. Thus the limit exists along a subsequence, is absolutely continuous and satisfies
+\begin{equation}\label{eq:envelope}
+ 0\le C(x)\lesssim
+ \begin{cases}|x|^{-2}& (0<|x|\le1),\\ |x|^{-1}&(|x|\ge1).\end{cases}
+ \qquad Y(s):=\int_{Q_s} C(x)\,\dd x\,.
+\end{equation}
+In particular~$Y(1)=1$ and~$c v/u\le Y(v)/Y(u)\le C_0(v/u)^2$ for~$v\ge u>0$ by~\eqref{eq:pointwise} and~$\chi\asymp X_R$. Convergence also holds in tempered distributions by the polynomial growth bounds.
+
+Let~$M=Q_m\subset\R^3$ for a fixed positive integer~$m$. Write~$M_R=Q_{mR}$ on the lattice and~$C_M$ for convolution by~$C$ compressed to~$L^2(M)$. Start with free lattice cubes whose radii divided by~$R$ tend to infinity. Use the spatial inner product~$(f,g)_R=n_R^{-1}\sum_{i\in M_R}f_i g_i$ and identify lattice functions with functions constant on cells of side~$1/R$ centered at~$i/R$. Extend by zero, so that convergence in~$L^2$ includes the boundary cells. Use cell averages to discretize~$L^2$ tests.
+
+For the initial covariance~$G_0$ of the free cube, $C_0^R=G_0|_{M_R\times M_R}/\chi$ converges strongly to~$C_M$. Indeed, the free boundary error in each entry of~$G_0$ is~$O(b_D)$ if the free radius is~$D\ge 2mR$, by deleting its boundary as in Lemma~\ref{lem:scale}. Thus the normalized row error tends to zero. For the bulk kernel, vague convergence gives uniform convergence of convolutions on compact sets for smooth compactly supported tests in the interior, by equicontinuity. The row bound~$O_m(1)$ and density give strong convergence. In particular~$C_M$ is a bounded positive semidefinite operator.
+
+Let~$W$ be multiplication by the indicator of a subset of~$M$ with boundary of measure zero. Use the same letter for the diagonal matrix of sampled values on~$M_R$. Sample a pair of sourceless currents on the whole free cube and run independent clocks at rates~$W_w/\chi$ on~$M_R$. At a surviving site's ring, reveal and remove its entire union component, including its part outside~$M_R$. The filtration contains only the clock history and the components exposed so far. Thus the unobserved currents are a fresh sourceless pair on the remaining graph. Denote its spin covariance by~$G_t$, with zero extension, and put~$C_t^R=G_t|_{M_R\times M_R}/\chi$.
+
+\begin{lemma}\label{lem:det}
+For every fixed~$t>0$ and every~$f\in L^2(M)$, in probability in spatial~$L^2$,
+\begin{equation}\label{eq:det}
+ C_t^R f\longrightarrow K_{t,W} f\,,\qquad
+ K_{t,W}=C_M(\mathrm{Id}+t W C_M)^{-1}\,.
+\end{equation}
+In particular~$K_{t,W}$ maps nonnegative functions to nonnegative functions.
+\end{lemma}
+
+\begin{proof}
+The drift from~\eqref{eq:deletecurrent} is
+\begin{equation}\label{eq:drift}
+ \dd C_t^R=-C_t^R W C_t^R\,\dd t+\dd\mathcal M_t
+\end{equation}
+for a matrix martingale~$\mathcal M$. We estimate the fluctuations in a single deletion, conditionally on the graph just before it. Suppress~$t$ in~$G_t$ and, in spin expectations on this graph, put
+\begin{equation*}
+ F=\sum_{i\in M_R}\sigma_i\,,\quad S=\langle F^2\rangle\,,\quad
+ d_i=\langle\sigma_i F\rangle\,,\quad
+ L_{iw}=-\kappa_4(\sigma_i,\sigma_w,F,F)\,,\quad
+ \Lambda=-\kappa_4(F)\,.
+\end{equation*}
+Take missing spins to be zero. For the deletion rooted at~$w$ use primes for the new quantities and~$\Delta$ for old minus new. With~$g=G_t(i,w)$ we claim
+\begin{equation}\label{eq:fluct}
+ \E[(\Delta d_i)^2]+\E[\ind_{\{i\in D_w\}}\Delta S]=g L_{iw}\,.
+\end{equation}
+Here the expectations average only the new component. First,
+\begin{equation}\label{eq:fluctaux}
+ d_i^2-\E[(d_i')^2]=g\langle\sigma_i\sigma_w F^2\rangle
+                    -\E[\ind_{\{i\in D_w\}}S']\,.
+\end{equation}
+The left side counts the mass of~$(ia,ib)$ pairs with~$w$ in the component of~$i$, summed over~$a,b\in M_R$. Switch~$b,w$ to obtain~$(iabw,iw)$ with all four labels connected. The unrestricted mass is the first term on the right. When the four are not connected, $a,b$ lie outside the common component of~$i,w$. Switching~$i,w$ in their common component and exposing it gives the subtracted term. These operations respect coincident labels. Now~$\E\Delta d_i=g d_w$ and~$\PP(i\in D_w)=g^2$ by~\eqref{eq:deletecurrent}. Expanding the square on the left of~\eqref{eq:fluct} using~\eqref{eq:fluctaux} gives
+\begin{equation*}
+ 2g d_i d_w-g\langle\sigma_i\sigma_w F^2\rangle+g^2 S=g L_{iw}\,.
+\end{equation*}
+
+By~\eqref{eq:joined} with pairs~$(ia,wb)$ and the initial row bound,
+\begin{equation*}
+ 0\le L_{iw}\le2d_i d_w\lesssim_m\chi^2\,,\qquad
+ \sum_{i,w\in M_R} L_{iw}=\Lambda\,.
+\end{equation*}
+Furthermore~$\E\Lambda_t\le\Lambda_0$. For each four-label term, averaging its connected mass after a deletion retains exactly the original connected mass with the root outside the common component, by exposure of the root component. Proposition~\ref{prop:four} applied at radius~$mR$ gives
+\begin{equation*}
+ \lambda_R:=\Lambda_0/(n_R\chi)^2\longrightarrow0\,.
+\end{equation*}
+Indeed~$I_{mR}/B_{mR}\to\infty$ and we may take~$L/(mR)$ tending to infinity in dyadic steps within the free cube.
+
+For a predictable vector~$z_s$ with~$\|z_s\|_\infty\le1$, the jump applied to it is bounded coordinatewise in absolute value by~$\Delta d_i/\chi$, by Griffiths. The martingale isometry, the clock rates and~\eqref{eq:fluct} give, for each fixed~$0<\rho<1$ and all sufficiently large~$R$,
+\begin{align}
+ \E\left\|\int_0^t\dd\mathcal M_s\,z_s\right\|_{2,R}^2
+ &\le\int_0^t\frac{\E\sum_{i,w\in M_R}G_s(i,w)L_{iw}(s)}
+                        {n_R\chi^3}\,\dd s
+ \lesssim_m t(\rho+\rho^{-2}\lambda_R)\,.\label{eq:bracket}
+\end{align}
+For~$|i-w|\le\rho R$ use the row bound~$O(\rho\chi)$ from~\eqref{eq:pointwise}. For the other entries use~$G_s(i,w)\lesssim_m\rho^{-2}\chi/n_R$. Taking~$R\to\infty$ and then~$\rho\downarrow0$ proves convergence to zero.
+
+For bounded deterministic~$g$ put~$v=C_0^R g$, $z_s=g+sWv$ and~$e_s=C_s^R z_s-v$. By~\eqref{eq:drift},
+\begin{equation*}
+ \dd e_s=-C_s^R W e_s\,\dd s+\dd\mathcal M_s\,z_s\,,\qquad e_0=0\,.
+\end{equation*}
+The row bounds control both~$\|z_s\|_\infty$ and~$\|C_s^R\|_{2\to2}$ on bounded time intervals. By~\eqref{eq:bracket}, the martingale maximal inequality and Gronwall's inequality, $\E\|e_t\|_{2,R}^2\to0$. Initial strong convergence and convergence of the sampled multipliers now give~\eqref{eq:det} for~$f=(\mathrm{Id}+t W C_M)g$. This operator has a bounded inverse, since the equation prescribes the solution off~$W$ and on~$W$ reduces to the positive operator~$\mathrm{Id}+tW C_M W\ge\mathrm{Id}$. Thus such~$f$ are dense, and the uniform operator bounds finish the proof.
+\end{proof}
+
+\subsection{The spectral density}
+
+Use the Fourier transform~$\widehat f(k)=\int e^{-\ii k\cdot x}f(x)\,\dd x$ and write~$\dd\bar k=(2\pi)^{-3}\dd k$. The Fourier transform of~$C$ is a density~$m_*(k)$ satisfying
+\begin{equation}\label{eq:sandwich}
+ \frac{c}{1+|k|^2}\le m_*(k)\le C_1(1+|k|^{-2})\quad\text{a.e.}
+\end{equation}
+To see this choose~$\beta_R<\beta_c$ tending to~$\beta_c$ so that the sum of the errors in replacing~$G$ by~$G_{\beta_R}$ on~$Q_{R^2}$ is~$o(\chi)$. This is possible by monotonicity and critical uniqueness. The tail bound in~\eqref{eq:envelope} for the scaled measures still holds, so the replacements have the same tempered limit. Their Fourier transforms
+\begin{equation*}
+ m_R(k)=\chi^{-1}\widehat G_{\beta_R}(k/R)
+\end{equation*}
+are nonnegative functions by summability and positive definiteness. Put~$U_R=m_R(e_1)$. For~$0<|k|\le\pi R/4$,~\cite[Proposition~5.4 and Corollary~5.5]{ADC} give
+\begin{equation*}
+ \frac{c U_R}{1+|k|^2}-\frac{C_1}{\chi}
+       \le m_R(k)\le C_1(1+|k|^{-2})U_R\,.
+\end{equation*}
+Indeed the upper axial comparison uses~$|k|$ and the lower one uses~$\|k\|_1$ with an additive error~$O(1/\chi)$. On the axis~$m_R(se_1)$ is nonincreasing and~$s^2 m_R(se_1)$ is nondecreasing for~$0<s\le\pi R$. Since~$\widehat C$ is a nonzero positive distribution, testing the two bounds against one nonnegative smooth compactly supported function of positive limiting integral gives~$U_R\asymp1$. The upper bound is locally integrable in dimension three, including at zero. Passing to the limit proves~\eqref{eq:sandwich} with no singular part.
+
+\subsection{Preserving a separating surface}
+
+Take nonnegative~$f,h\in C_c^\infty(\R^3)$ on opposite sides of the boundary~$\Sigma$ of an axis-aligned cube, at positive distance from it. Write~$L_\delta=\{x:\dist_\infty(x,\Sigma)<\delta\}$, disjoint from the supports for~$\delta$ small. Choose~$M$ containing the supports and the closed neighborhood in its interior. Put~$P_\delta=\ind_{L_\delta}$ as a multiplication operator.
+
+\begin{lemma}\label{lem:surface}
+For~$K^o=K_{t,\ind_{M\setminus L_\delta}}$ and~$t>0$,
+\begin{equation}\label{eq:surface}
+ 0\le2\langle f,K^o h\rangle\le
+ \frac{C_\Sigma}{Y(\delta)}\|P_\delta K^o(f+h)\|_2^2\,.
+\end{equation}
+The constant is independent of~$M,t,\delta$ for all sufficiently small~$\delta$.
+\end{lemma}
+
+\begin{proof}
+Use the clocks of Lemma~\ref{lem:det} outside~$L_\delta$. In the initial pair, count the sites in the clock region whose components meet~$R L_{\delta/2}$. By~\eqref{eq:hit} in Lemma~\ref{lem:hit} and~\eqref{eq:pointwise} the expected count is at most~$C_{M,\delta} n_R b_R\lesssim_{M,\delta}\chi$, since a component must travel at least~$\delta R/2$. Given the pair, the chance none of these sites rings before~$t$ is the exponential of~$-t/\chi$ times the count. Jensen's inequality gives a positive lower bound for fixed~$M,t,\delta$, uniform in large~$R$. On this event all bonds within~$R L_{\delta/2}$ remain intact. Convergence in probability in~\eqref{eq:det} still holds conditional on this event, since its probability stays bounded below.
+
+On this event delete a lattice approximation of~$R\Sigma$ separating the supports. The loss in the quadratic form of~$f+h$ is at least~$2G_t(f,h)$ by Griffiths and separation. By~\eqref{eq:del1} with reference covariance~$G_t$ we can bound the loss by summing~$\rho_{G_t}(f+h,T)^2$ over patches~$T$ covering the surface. Take patches in cubes of radius~$l=\lfloor c_0\delta R\rfloor$, with~$c_0$ sufficiently small that the enlargements required by~\eqref{eq:interior} and~\eqref{eq:mean} are inside~$R L_{\delta/2}$. A grid on each face gives bounded overlap of the enlarged cubes. Each term is at most
+\begin{equation*}
+ \frac{C_1}{b_l}\max_T |G_t(f+h)|^2
+ \lesssim \frac{1}{l^3 b_l}\sum_{i\text{ in the enlarged cube}}
+                         |G_t(f+h)(i)|^2
+\end{equation*}
+by~\eqref{eq:interior},~\eqref{eq:mean} and Cauchy--Schwarz. Dividing the sum by~$n_R\chi$ gives
+\begin{equation*}
+ 2(f,C_t^R h)_R\lesssim_\Sigma
+ \frac{\chi}{X_l}\|\ind_{R L_\delta}C_t^R(f+h)\|_{2,R}^2\,.
+\end{equation*}
+Use~\eqref{eq:det} and~$X_l/\chi\asymp Y(\delta)$ in the limit. Both limiting sides are deterministic, proving~\eqref{eq:surface}.
+\end{proof}
+
+\subsection{Locality of the inverse}
+
+Let~$K^0=C_M(\mathrm{Id}+t C_M)^{-1}$. The resolvent identity gives
+\begin{equation}\label{eq:resdiff}
+ K^o=K^0+t K^0 P_\delta K^o\,.
+\end{equation}
+Both operators preserve nonnegativity by Lemma~\ref{lem:det}, so~$\langle f,K^0 h\rangle\le\langle f,K^o h\rangle$. Separately, $0\le K^0\le C_M$ as quadratic forms. By the row bound for integral operators and~\eqref{eq:envelope},
+\begin{equation*}
+ \|P_\delta K^0 P_\delta\|_{2\to2}
+ \le\|P_\delta C_M P_\delta\|_{2\to2}\lesssim_\Sigma\delta\log(e/\delta)\,.
+\end{equation*}
+Indeed a ball of radius~$\delta$ costs~$O(\delta)$, and every dyadic annulus of radius~$u\ge\delta$ meets the neighborhood in volume~$O_\Sigma(\delta u^2)$ up to its bounded diameter. Choose~$\delta=t^{-3/2}$. For all sufficiently large~$t$,~\eqref{eq:resdiff} gives~$\|P_\delta K^o a\|_2\le 2\|P_\delta K^0 a\|_2$ for~$a=f+h$. Consequently
+\begin{equation}\label{eq:fullsurface}
+ 0\le 2\langle f,K^0 h\rangle\le
+ \frac{4C_\Sigma}{Y(\delta)}\|P_\delta K^0 a\|_2^2\,.
+\end{equation}
+
+Put~$Q=1/m_*$. For fixed~$t$, as~$M$ increases to all space, the zero extensions of~$K^0 a$ converge in~$L^2(\R^3)$ to~$K_t a$ with multiplier~$(Q+t)^{-1}$, and likewise for~$h$. Here are details accounting for the possible unboundedness of~$m_*$. Use the norm
+\begin{equation*}
+ \|u\|_t^2=\int (1+t m_*(k))|\widehat u(k)|^2\,\dd\bar k\,.
+\end{equation*}
+The subspace of functions supported in~$M$ is closed and the norm there is equivalent to~$L^2$ by boundedness of~$C_M$. Indeed Parseval's identity for this form extends from smooth tests by~$\|u\|_t^2\lesssim_t\|u\|_2^2+\|u\|_1^2$ from~\eqref{eq:sandwich}. The union of these subspaces is dense. First approximate on the Fourier side by smooth compactly supported functions in the weighted space, then truncate their inverse Schwartz transforms in physical space using the same bound. Now~$(\mathrm{Id}+t C_M)^{-1}a$ extended by zero is the orthogonal projection in this norm of the function with transform~$\widehat a/(1+t m_*)$, by testing against functions supported in~$M$. The convergence follows from~$t K^0 a=a-(\mathrm{Id}+t C_M)^{-1}a$.
+
+Pass to all space in~\eqref{eq:fullsurface} for each fixed large~$t$. Since~$Q(k)\lesssim1+|k|^2$, the identity
+\begin{equation*}
+ tK_t a=a-\mathcal F^{-1}\left(\frac{Q}{t+Q}\widehat a\right)
+\end{equation*}
+gives~$\|t K_t a\|_{L^\infty(L_\delta)}\lesssim_a t^{-1}$ by Fourier inversion and the vanishing of~$a$ there. Hence after multiplication by~$t^2$ the right side of~\eqref{eq:fullsurface} is at most
+\begin{equation*}
+ C_{\Sigma,a}\frac{\delta}{t^2 Y(\delta)}
+ \lesssim_{\Sigma,a}(\delta t^2)^{-1}\longrightarrow0\,,
+\end{equation*}
+using~$Y(\delta)\gtrsim\delta^2$. Since~$\langle f,h\rangle=0$, dominated convergence on the left gives
+\begin{equation}\label{eq:local}
+ 0=\lim_{t\to\infty}t^2\langle f,K_t h\rangle
+   =-\int \overline{\widehat f(k)}\,Q(k)\widehat h(k)\,\dd\bar k\,.
+\end{equation}
+
+By partition of unity into small supports, any two disjoint compact supports reduce to pairs separated by such cubes. Linearity removes the sign restriction by writing each real test as a difference of nonnegative tests in the same open neighborhood. Testing~\eqref{eq:local} with an approximate identity at zero and a test supported away from zero shows that~$\mathcal F^{-1}Q$ is supported at zero. By the structure theorem for distributions supported at a point, $Q$ is a polynomial. Its growth, nonnegativity and the signed coordinate symmetries give~$Q(k)=c_0+c_2\|k\|_2^2$ with~$c_0,c_2\ge0$. If~$c_0>0$, then~$m_*$ is bounded. For a nonnegative smooth compactly supported~$\phi\ge1$ on~$Q_1$,
+\begin{equation*}
+ Y(s)\le \int C(x)\phi(x/s)\,\dd x
+ \le \|m_*\|_\infty\int|\widehat\phi(k)|\,\dd\bar k\,.
+\end{equation*}
+This contradicts~$Y(s)\gtrsim s$ for~$s\ge1$. Thus~$c_0=0$ and~$c_2>0$ by~\eqref{eq:sandwich}. The three-dimensional Newton kernel gives~$C(x)=(4\pi c_2\|x\|_2)^{-1}$. In particular~$Y(2)=4Y(1)=4$. Every subsequential limit has this ratio, proving~\eqref{eq:ratio}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:bubble}]
+Let~$J_R=x_R^2/R^3\asymp B_R$. There exists~$A<\infty$ such that~$I_R/J_R>A$ implies~$J_{2R}\ge(3/2)J_R$. Otherwise~\eqref{eq:ratio} would give~$J_{2R}/J_R\to2$ along a sequence violating this implication. By~\eqref{eq:pointwise}, $I_{2R}-I_R\lesssim J_{2R}\asymp J_R$. Therefore~$I_{2R}/J_{2R}\le(2/3)I_R/J_R+C$ above the threshold, and~$I_{2R}/J_{2R}\le C(A+1)$ when~$I_R/J_R\le A$. Iterate on dyadic scales and use fixed-dilation comparison.
+\end{proof}
+\section{Locating the second source of a current}\label{sec:marking}
+
+Fix~$V=Q_R$ with free boundary conditions, and~$x\in V$. Write~$\PP_V^{xy}$ for the law of one current with sources~$xy$ and~$P$ for its component at~$x$, also when~$x=y$. We will bound the total weight of connections for which the part of~$P$ in an inner cube has small capacity.
+
+\begin{proposition}\label{prop:terminal}
+There exists~$c_0>0$ with the following property. For every~$q\ge1$ let~$d$ be the first dyadic integer~$2^k$, $k\ge0$, satisfying~$b_d q\le c_0$. Then
+\begin{equation}\label{eq:terminal}
+ \sum_{y\in Q_{R/4}} C_V(x,y)\,
+       \PP_V^{xy}\big(\cp(P\cap Q_{R/2})\le q\big)
+ \lesssim X_d\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We may suppose~$d<R/16$, since otherwise the full row sum is at most~$C X_R\lesssim X_d$. Put~$L=\max\{2^k:2^k\le R/8\}$. All sums over radii~$t$ in this proof are over dyadic integers starting at one.
+
+\emph{The conditional law of the endpoint.}
+Choose~$Y\in V$ with probability proportional to~$C_V(x,Y)$ and draw a current with sources~$xY$. The joint weight of an endpoint and the set of odd edges is proportional to the product of~$\tanh J_e$ over the odd edges, subject to the specified parity boundary. This follows by summing the series on each edge, since the choice of~$Y$ cancels the source-dependent normalization.
+
+Start at~$x$. At each tip~$w$, test whether~$w=Y$. On failure inspect the uninspected incident edges in a fixed order up to and including the first odd edge. Remove the inspected edges and follow the odd one. The residual parity forces such an edge on each failure. Hence there are at most~$|E(V)|+1$ tests, and every tip belongs to~$P$.
+
+Just before a test let~$D$ be the set of tips previously tested, and~$H$ the graph of uninspected edges on~$V$. Every removed edge is incident to~$D$. Given the history before the test, the law of~$Y$ is
+\begin{equation}\label{eq:posterior}
+ \pi_i=\frac{\ind_{\{i\notin D\}} C_H(w,i)}
+             {\sum_{y\notin D} C_H(w,y)}\,.
+\end{equation}
+In fact earlier failures exclude~$D$, the inspected weights are common, and the residual edge set for endpoint~$i$ has boundary~$\{w\}\mathbin{\triangle}\{i\}$. This also accounts for repeated tips.
+
+\emph{A lower bound on the row at a possible endpoint.}
+For~$i\in Q_{R/4}$ and a set of tips~$D$ define
+\begin{equation*}
+ s_i(D)=\sum_{t\le L} b_t\,\cp(D\cap Q_t(i))\,.
+\end{equation*}
+Fix a sufficiently small absolute~$\epsilon\in(0,b_1)$. Call~$i$ unmarked if~$s_i(D)\le\epsilon$. Such an~$i$ is outside~$D$ because a singleton has capacity one. We claim
+\begin{equation}\label{eq:row}
+ \sum_{y\in V\setminus D} C_H(i,y)\gtrsim X_R\qquad(i\text{ unmarked})\,.
+\end{equation}
+Before deleting any sites the row from~$i$ in the free cube~$Q_L(i)$ has sum at least~$cX_L$, by~\eqref{eq:interior} on a fixed smaller cube. Delete~$D\cap Q_L(i)$ in shells~$T_t=D\cap(Q_t(i)\setminus Q_{t/2}(i))$, using all of~$D\cap Q_1(i)$ at the first scale. At every deletion apply~\eqref{eq:capdel} to~$e_i$ and~$\ind_{Q_L(i)}$. The bound allows the second test to meet~$T_t$ and uses the same bulk matrix after earlier deletions. The cost is at most
+\begin{equation*}
+ C X_L b_t\,\cp(D\cap Q_t(i))\,,
+\end{equation*}
+since the two bulk potentials on~$T_t$ are bounded by~$C b_t$ and~$C X_L$, respectively. The total cost is~$O(\epsilon X_L)$. The remaining graph is contained in~$H$, so Griffiths comparison and~$X_L\asymp X_R$ prove~\eqref{eq:row}.
+
+For a nonempty set~$W$ of currently unmarked sites in any cube of radius~$u\ge1$, use Lemma~\ref{lem:twomarks} on the graph~$H$ with~$v=\ind_W$ and endpoint set~$V\setminus D$. The row sums to this set are comparable to~$X_R$ on~$W$ by~\eqref{eq:row} and bulk domination. The row sum from~$w$ is the denominator of~\eqref{eq:posterior}, and~$\max_W C_H v\lesssim X_u$. Thus
+\begin{equation}\label{eq:spread}
+ \pi(W)\lesssim X_u/X_R\,.
+\end{equation}
+
+\emph{Assigning mass before the test.}
+Before testing~$w$, set~$D^+=D\cup\{w\}$. If~$\cp(D^+\cap Q_{R/2})>q$, stop assigning mass for the rest of the exploration. Otherwise, for each~$i\in Q_{R/4}$ with~$s_i(D)\le\epsilon<s_i(D^+)$ assign mass~$\pi_i$ to a probability measure~$\nu_i$ as follows. Put~$T_{i,t}=D^+\cap Q_t(i)$ and let~$\nu_{i,t}$ minimize~$G(\nu,\nu)$ among probability measures on~$T_{i,t}$ when nonempty. Define
+\begin{equation}\label{eq:mixture}
+ \nu_i=\frac{1}{s_i(D^+)}
+       \sum_{\substack{t\le L\\ T_{i,t}\ne\varnothing}}
+                   b_t\,\cp(T_{i,t})\,\nu_{i,t}\,.
+\end{equation}
+All choices are measurable before the test. Each label receives mass at most once by monotonicity of~$s_i$. Let~$\nu$ be the sum of the measures~$\pi_i\nu_i$ so obtained, and let~$Z$ be its mass. Its support has capacity at most~$q$ by nesting and the inclusion~$Q_t(i)\subset Q_{R/2}$.
+
+By conditional expectation,
+\begin{equation}\label{eq:mass}
+ \E Z=\PP(Y\text{ is assigned mass})
+ \ge\PP\big(Y\in Q_{R/4},\ \cp(P\cap Q_{R/2})\le q\big)\,.
+\end{equation}
+Here assignment means inclusion in the sum, with the weight specified before the test. On the event on the right the capacity rule never stops assignment and the addition of~$Y$ itself forces~$s_Y(D^+)\ge b_1$. More generally, for any set~$W$ of unmarked labels measurable before a test, the conditional expected total mass assigned to labels in~$W$ from this test onward is at most~$\pi(W)$. Indeed, in each future summand replace~$\pi_i$ under conditional expectation by~$\ind_{\{Y=i\}}$ at the time of assignment. At most one of these indicators contributes. The assertion concerns the labels, regardless of where their measures are supported.
+
+\emph{Energy of the assigned measures.}
+For any two assigned labels, allowing~$i=j$, we have
+\begin{equation}\label{eq:interaction}
+ G(\nu_i,\nu_j)\le C_\epsilon b_l\,,\qquad l=1\vee|i-j|\,.
+\end{equation}
+For a minimizing probability on~$T$ its potential equals~$1/\cp(T)$ on its positive support by first variation. At any other point the potential is at most~$C/\cp(T)$. Indeed move to a nearest support point, which increases each distance by at most a factor two, and use~\eqref{eq:pointwise}. For the terms of~\eqref{eq:mixture} with~$t\ge l/4$, this potential bound cancels the capacity in the numerator. Their combined potential is at most
+\begin{equation*}
+ \frac{C}{\epsilon}\sum_{t\ge l/4} b_t\lesssim_\epsilon b_l
+\end{equation*}
+by~\eqref{eq:infra}. Treat the corresponding terms for~$j$ the same way. The remaining supports have distance at least~$l/2$, proving~\eqref{eq:interaction}.
+
+Choose~$c_0$ sufficiently small depending on~$\epsilon$. The contribution of ordered pairs with~$l>d$ to~$G(\nu,\nu)$ is at most~$Z^2/(2q)$ by~\eqref{eq:interaction}. For~$l\le d$ order the two assignments by time, counting ties in both orders for an upper bound. Given the history just before the earlier test and an earlier label~$i$, apply~\eqref{eq:spread} and the conditional mass bound to the currently unmarked labels in~$Q_u(i)$. The expected interaction per unit of earlier mass with assignments at this or later tests at distances~$l\le d$ is at most
+\begin{equation*}
+ \frac{C_\epsilon}{X_R}\sum_{u\le d,\ u\ {\rm dyadic}}b_u X_u
+ \lesssim_\epsilon\frac{I_d}{X_R}\lesssim_\epsilon\frac{B_d}{X_R}
+\end{equation*}
+by~\eqref{eq:pointwise} and Proposition~\ref{prop:bubble}. We used the distance between the two labels, so this estimate allows a new tip to affect a label far from it. Summation and the capacity bound for the support yield
+\begin{equation*}
+ \frac{\E Z^2}{q}\le \E G(\nu,\nu)
+ \le \frac{\E Z^2}{2q}+C_\epsilon\frac{B_d}{X_R}\E Z\,.
+\end{equation*}
+Thus~$\E Z\lesssim q B_d/X_R\lesssim X_d/X_R$ by Jensen's inequality. Multiply~\eqref{eq:mass} by the initial row sum, at most~$C X_R$, to obtain~\eqref{eq:terminal}.
+\end{proof}
+\section{From a positive field to plus boundary conditions}\label{sec:field}
+
+Let~$m(h)$ be the infinite-volume mean in a homogeneous field~$h>0$ at~$\beta_c$. For a finite free box~$V$, write~$m_{V,h}(x)$ and~$\tau_{V,h}(x,y)$ for the mean and covariance at field~$h$. Write~$w(R)$ for the mean at zero in~$Q_R$ with the exterior fixed plus and no bulk field. Our goal is the following comparison.
+
+\begin{proposition}\label{prop:wired}
+For every integer~$R\ge1$,
+\begin{equation}\label{eq:wired}
+ w(R)^2\lesssim b_R\,.
+\end{equation}
+\end{proposition}
+
+\subsection{The mean in a positive field}
+
+For~$0<v\le1$ let~$s(v)$ be the first dyadic integer~$s$ with~$b_s\le c_0 v^2$, where~$c_0$ is from Proposition~\ref{prop:terminal}. We take~$c_0<b_1$. Then~$b_{s(v)}\asymp v^2$ and~$s(v/2)\le4s(v)$ by~\eqref{eq:infra} and fixed-dilation comparison.
+
+\begin{lemma}\label{lem:field}
+For every~$h>0$,
+\begin{equation}\label{eq:field}
+ m(h)/h\lesssim X_{s(m(h))}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a finite free box~$V=Q_R$ add a ghost spin~$g$ with coupling~$h$ to every site. Conditioning this spin to be plus gives the field law. Let~$D_g$ be its component in a sourceless pair on the augmented graph. For~$T\subset V$ let~$p(\xi)$ be the field probability of configuration~$\xi$ on~$T$. We first show, for any vector~$v$ supported on~$T$,
+\begin{equation}\label{eq:affinity}
+ \PP(D_g\cap T=\varnothing)
+ \le\left(\sum_{\xi}\sqrt{p(\xi)p(-\xi)}\right)^2
+ \le 4\PP_{V,h}(v\cdot\sigma\le0)\,.
+\end{equation}
+
+Expand~$p(\xi)$ as the expectation of~$2^{-|T|}\prod_{i\in T}(1+\xi_i\sigma_i\sigma_g)$ in the augmented graph. In~$p(\xi)p(-\xi)$ a pair of subsets~$A,B\subset T$ has coefficient~$2^{-2|T|}(-1)^{|B|}\prod_{i\in A\triangle B}\xi_i$, with the ghost added to each source list of odd cardinality. If a union connection joins~$T$ to~$g$, choose a path from the totals and switch along it. This toggles one label in both subsets and reverses the sign. Otherwise the component of~$g$ is sourceless in both colors. Exposing it and using spin symmetry on its complement gives
+\begin{equation*}
+ p(\xi)p(-\xi)=\sum_{D\cap T=\varnothing}
+   \PP(D_g=D)\,p_{V\setminus D,0}(\xi)^2\,,
+\end{equation*}
+where the last probability is at zero field. The triangle inequality for the vectors indexed by~$D$ with entries~$\sqrt{\PP(D_g=D)}\,p_{V\setminus D,0}(\xi)$ gives the first bound in~\eqref{eq:affinity}. Split the sum over~$\xi$ according to the sign of~$v\cdot\xi$ and apply Cauchy--Schwarz to get the second.
+
+For fixed~$h>0$ and large enough~$R$, all means in~$Q_{R/2}$ are at least~$m(h)/2$, by comparison with a centered free cube of radius~$\lfloor R/2\rfloor$ around each site and uniqueness at positive field~\cite[Theorems~3.34 and~3.40]{FV}. For nonempty~$T\subset Q_{R/2}$ use the minimizing probability~$v$ for~$\cp(T)$. Under every real tilt by~$v\cdot\sigma$ the second derivative of the log moment generating function is at most~$G(v,v)=1/\cp(T)$ by~\eqref{eq:dss}, Griffiths and~$v\ge0$. The exponential Markov inequality, optimized at tilt~$-m(h)\cp(T)/2$, gives
+\begin{equation}\label{eq:avoid}
+ \PP(D_g\cap T=\varnothing)\le4\exp(-m(h)^2\cp(T)/8)\,.
+\end{equation}
+
+By switching, $\tau_{V,h}(x,y)$ is the mass for sources~$(xy,\varnothing)$ on the augmented graph with~$x$ disconnected from~$g$. On this event expose the component~$P$ of~$x$ in the first color. It contains no ghost and has no incident ghost strands. For a fixed detailed~$P$, its weight before imposing avoidance in the union is at most its single-current weight at zero field. Indeed the exterior factor is~$Z_{V\setminus P,h}/Z_{V,h}$, nonincreasing in~$h\ge0$ by Griffiths comparison of the magnetizations.
+
+It remains to avoid~$P$ from the ghost in a pair with one sourceless current on~$V\setminus P$ and the other on~$V$, both with the ghost. As in~\eqref{eq:mixed}, for each detailed ghost component avoiding~$P$ the probability is the geometric mean of its probabilities in the two full and the two restricted currents. Thus avoidance is at most the square root of the full-pair probability of avoiding~$P$. Applying~\eqref{eq:avoid} to~$T=P\cap Q_{R/2}$, with the trivial bound if empty, gives
+\begin{equation}\label{eq:fieldP}
+ \tau_{V,h}(x,y)\le
+ 2 C_V(x,y)\,\E_V^{xy}
+ \exp\big(-m(h)^2\cp(P\cap Q_{R/2})/16\big)\,.
+\end{equation}
+The expectation is for precisely the single zero-field current of Proposition~\ref{prop:terminal}.
+
+Write~$m=m(h)$, $s=s(m)$. Split the capacity into intervals~$[j/m^2,(j+1)/m^2)$, $j\ge0$. For~$q=(j+1)/m^2$,~\eqref{eq:infra} gives~$d\le2(j+1)s$ in~\eqref{eq:terminal}, hence~$X_d\lesssim(j+1)^2 X_s$. Sum~\eqref{eq:fieldP} over~$y\in Q_{R/4}$ at~$x=0$. Proposition~\ref{prop:terminal} gives, for all sufficiently large~$R$ depending on~$h$,
+\begin{equation}\label{eq:finitesum}
+ \sum_{y\in Q_{R/4}}\tau_{Q_R,h}(0,y)
+ \le C X_s\sum_{j\ge0}e^{-j/16}(j+1)^2\lesssim X_s\,.
+\end{equation}
+
+Critical uniqueness gives~$m(0+)=0$, and Lee--Yang analyticity gives continuity for~$h>0$. Choose~$0<h'<h$ with~$m(h')=m(h)/2$. Start with field~$h'$ on~$Q_R$ and increase it to~$h$ only on~$Q_{R/4}$. The final mean at zero dominates the free mean on the smaller cube by Griffiths. The GHS inequality~\cite[Theorem~3.6]{CGN} gives concavity along this nonnegative field increment. Thus by~\eqref{eq:finitesum} at~$h'$,
+\begin{equation*}
+ m_{Q_{R/4},h}(0)-m_{Q_R,h'}(0)
+ \le(h-h')\sum_{y\in Q_{R/4}}\tau_{Q_R,h'}(0,y)
+ \lesssim h X_{s(m/2)}\,.
+\end{equation*}
+Let~$R\to\infty$ and use~$s(m/2)\le4s(m)$ to conclude~$m/2\lesssim h X_s$.
+\end{proof}
+
+\subsection{Separating two nonnegative fields}
+
+For a finite ferromagnet set~$F_J(h)=\log Z_J(h)-\log Z_J(0)$. In the next lemma the field vectors~$l,r\ge0$ have supports separated by a nonempty vertex set~$T$ disjoint from both supports. This means every path between the supports meets~$T$.
+
+\begin{lemma}\label{lem:pressure}
+Put~$h=l+r$ and~$M=2\max_{i\in T}m_i(h/2)$. Then
+\begin{equation}\label{eq:pressure}
+ F_J(h)-F_J(l)-F_J(r)\le
+ \sup_{\lambda\ge0,\ \supp\lambda\subset T}
+             \{M\|\lambda\|_1-F_J(\lambda)\}\,.
+\end{equation}
+If~$T$ is covered by~$k$ cubes of radius~$u$ each contained concentrically in a free lattice cube of radius~$K_1u$ present as a subgraph at coupling~$\beta_c$, then the right side is at most
+\begin{equation}\label{eq:patch}
+ C k\,M^2/b_u\qquad\text{provided }M\le c\sqrt{b_u}\,,
+\end{equation}
+for absolute~$K_1,C,c>0$.
+\end{lemma}
+
+\begin{proof}
+Let~$J^0$ be obtained by removing the bonds incident to~$T$. In this graph the field costs add. By Griffiths, $F_J(l)\ge F_{J^0}(l)$ and the same holds for~$r$, so the left side of~\eqref{eq:pressure} is at most~$F_J(h)-F_{J^0}(h)$. We claim
+\begin{equation}\label{eq:envel}
+ \min_{\lambda\ge0,\ \supp\lambda\subset T} F_J(h-\lambda)\le F_{J^0}(h)\,.
+\end{equation}
+Allow the incident couplings~$J'_e$ to vary in~$[0,J_e]$ and maximize
+\begin{equation*}
+ \min_{\lambda\ge0,\ \supp\lambda\subset T} F_{J'}(h-\lambda)
+       -\epsilon\sum_{e\text{ incident to }T}J'_e
+\end{equation*}
+for~$\epsilon>0$. The minimizing field exists and is unique by uniform coercivity and strict convexity. Indeed one spin configuration aligning with the field gives a uniform linear lower bound up to an additive constant, and full support gives a positive definite Hessian. The minimizer is therefore continuous in~$J'$, and the derivative of the minimum is the partial derivative at that minimizer, by comparing the values at the two optimizing fields before and after a perturbation.
+
+At the minimizer the means on~$T$ are nonpositive and vanish wherever~$\lambda_i>0$. If the mean at~$i$ vanishes, the derivative of the minimum in a bond~$ij$ equals
+\begin{equation*}
+ \langle \sigma_i\sigma_j\rangle_{h-\lambda}
+       -\langle \sigma_i\sigma_j\rangle_0\le0
+\end{equation*}
+by~\eqref{eq:dss}. The penalty makes the derivative strictly negative. Thus at a maximum all bonds at such sites are zero. The other sites of~$T$ now belong to components with nonnegative fields, so their means must also vanish. All incident bonds are therefore zero. At~$J^0$ the minimum occurs at~$\lambda=0$. Letting~$\epsilon\downarrow0$ proves~\eqref{eq:envel}.
+
+By~\eqref{eq:dss}, $m_i(h-t\lambda)-m_i(-t\lambda)\le2m_i(h/2)\le M$ on~$T$. Integrating against~$\lambda_i\,\dd t$ from zero to one and summing gives
+\begin{equation*}
+ F_J(h)-F_J(h-\lambda)+F_J(\lambda)\le M\|\lambda\|_1\,.
+\end{equation*}
+Use the minimizer in~\eqref{eq:envel} to get~\eqref{eq:pressure}.
+
+For~\eqref{eq:patch}, split~$\lambda$ among the covering cubes. The FKG inequality for the increasing exponentials gives~$F_J(\sum_a\lambda_a)\ge\sum_a F_J(\lambda_a)$. By Griffiths each term dominates the corresponding cost in the isolated enlarged free cube. Thus it suffices to treat one cube~$Q_u$ in~$Q_{K_1u}$.
+
+In the enlarged cube put a field~$z=(u^3 X_u)^{-1/2}$ on~$Q_{2u}$. Every site in~$Q_u$ then has mean at least~$c\sqrt{b_u}$. To verify this, first tilt only the spin sum~$S$ of~$Q_{\lfloor u/4\rfloor}$ in a reference free cube of radius~$K_0 u$. By symmetry and~\eqref{eq:interior},
+\begin{equation*}
+ \log\langle e^{z S}\rangle\ge
+ \log(1+z^2\langle S^2\rangle/2)\ge c'>0\,.
+\end{equation*}
+For~$u<4$ the same bound follows from the variance one of the single spin in~$Q_0$. Convexity gives a tilted mean of at least~$c'/(z|Q_{\lfloor u/4\rfloor}|)\gtrsim\sqrt{b_u}$ at some site of the small cube. Translate this site to any desired point of~$Q_u$. The translated field lies in~$Q_{2u}$ and the translated reference cube fits for large enough~$K_1$. Griffiths gives the assertion.
+
+In the isolated enlarged cube set~$a=z\ind_{Q_{2u}}$, $\psi(t)=F(ta)$ and~$\theta=M/(c\sqrt{b_u})\le1$. At field~$\theta a$ the means on~$Q_u$ are at least~$M$ by GHS concavity. Also~$\psi''(t)\lesssim z^2u^3 X_u=1$ by~\eqref{eq:dss} and the bulk row bound. For any~$\lambda\ge0$ supported on~$Q_u$, the tangent inequality for~$F$ at~$\theta a$ gives
+\begin{align*}
+ F(\lambda)&\ge M\|\lambda\|_1+\psi(\theta)-\theta\psi'(\theta)\\
+ &=M\|\lambda\|_1-\int_0^\theta t\psi''(t)\,\dd t
+ \ge M\|\lambda\|_1-C\theta^2\,.
+\end{align*}
+This proves~\eqref{eq:patch}.
+\end{proof}
+
+\subsection{Bounding the mean at the center}
+
+\begin{proof}[Proof of Proposition~\ref{prop:wired}]
+Put~$s_R=s(w(R))$. Consider the free cube~$Q_{\lfloor R/2\rfloor}$ with field~$l$ from a fixed plus exterior, and take~$r=\lambda\ind_{Q_{\lfloor R/8\rfloor}}$ with~$m(\lambda)=w(R)/2$. Such a~$\lambda$ exists by continuity and~$m(h)\to1$ as~$h\to\infty$. Each site in the smaller cube has mean at least~$w(R)$ under~$l$ by comparison with a radius-$R$ plus cube centered at that site. Under~$r$ alone its mean is at most~$m(\lambda)$. Integrating these bounds, or using convexity at the two endpoints, gives
+\begin{equation}\label{eq:pressurelow}
+ F(l+r)-F(l)-F(r)\gtrsim R^3\lambda w(R)
+ \gtrsim \frac{R^3w(R)^2}{X_{s_R}}\gtrsim (R/s_R)^3\,.
+\end{equation}
+The second inequality uses~\eqref{eq:field} and~$s(w(R)/2)\le4s_R$.
+
+On~$\partial Q_{\lfloor R/4\rfloor}$ the means under~$(l+r)/2$ are at most~$w(R')$ with~$R'=\lfloor R/20\rfloor$. Indeed condition outside a field-free radius-$R'$ cube around each site and increase the exterior spins to plus. If~$s_R<R$ then~$s_{R'}\le s_R<R$. Take the patch radius~$u=\lfloor c_* s_{R'}\rfloor$ with~$c_*>0$ a sufficiently small absolute constant. We have~$w(R')^2\asymp b_{s_{R'}}$ and~$b_u/b_{s_{R'}}\ge s_{R'}/u$. Thus the condition of~\eqref{eq:patch} holds and the enlarged cubes fit. For all sufficiently large~$R$ the rounding is harmless, since~$w(R')\to0$ by critical continuity. Covering the surface by~$O((R/s_{R'})^2)$ patches and comparing Lemma~\ref{lem:pressure} with~\eqref{eq:pressurelow} gives
+\begin{equation*}
+ (R/s_R)^3\lesssim (R/s_{R'})^2\,.
+\end{equation*}
+
+Choose~$j$ maximizing~$j/s_j$ over~$1\le j\le R$. If~$j$ is bounded or~$s_j\ge j$ the maximum is bounded. Otherwise~$s_j/s_{\lfloor j/20\rfloor}\le j/\lfloor j/20\rfloor\le40$ by the choice of~$j$. The preceding inequality at~$j$ gives~$j/s_j\lesssim(s_j/s_{\lfloor j/20\rfloor})^2\lesssim1$. Hence~$s_R\gtrsim R$, and~$w(R)^2\asymp b_{s_R}\lesssim b_R$.
+\end{proof}
+\section{The cylinder estimate}\label{sec:cylinder}
+
+We return to the transverse torus~$H$ of Proposition~\ref{prop:cyl} with~$P\le K\min(P_1,P_2)$. The proof first bounds the probability of returning to the plus layer, relative to its equilibrium probability. A transfer matrix argument then gives a lower bound for the opposite layer. Constants in this section may depend on~$K$.
+
+\subsection{Return to a constant layer}
+
+Let~$U$ be the symmetric zero-field transfer matrix of the cylinder divided by its largest eigenvalue. Before normalization its entry at two configurations~$x,y\in\{-1,1\}^H$ is
+\begin{equation*}
+ \exp\left(\tfrac12 E_H(x)+\beta_c\sum_{i\in H}x_i y_i+\tfrac12 E_H(y)\right),
+ \qquad E_H(x)=\beta_c\sum_{\{i,l\}\in E(H)}x_i x_l\,.
+\end{equation*}
+Its spectrum after normalization lies in~$(0,1]$, since the interlayer matrix is a tensor product of positive definite two-state matrices and the other two factors are positive diagonal matrices. Write~$v$ for the positive unit Perron vector. The infinite cylinder obtained by free axial exhaustion has the stationary Markov law of layers with stationary probabilities~$v(x)^2$ and transition probabilities~$U(x,y)v(y)/v(x)$. This follows by taking powers of~$U$ on both sides of any fixed segment. The transition preserves increasing functions by boundary monotonicity on a finite forward cylinder and passage to the limit. Spin symmetry gives~$v(+)=v(-)$.
+
+Starting at the largest configuration~$+$, the distribution of the layer after~$j$ steps decreases stochastically to stationarity. Thus both
+\begin{equation*}
+ A_j=\log\frac{(U^j)_{++}}{v(+)^2}\,,\qquad
+ D_j=-\log\frac{(U^j)_{+-}}{v(+)^2}
+\end{equation*}
+are nonnegative and nonincreasing for integers~$j\ge1$.
+
+\begin{lemma}\label{lem:return}
+For each~$a>0$, for all sufficiently large~$P$ depending only on~$a,K$,
+\begin{equation}\label{eq:return}
+ A_j\lesssim_{a,K} b_j/b_P\qquad(j\ge aP)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a finite cylinder with free axial ends containing layers~$0$ through~$j$, put fields~$l,r$ of strength~$s>0$ on layers~$0,j$, respectively. Use the layer at~$\lfloor j/2\rfloor$ as the separator in Lemma~\ref{lem:pressure}. As~$s\to\infty$, the left side of~\eqref{eq:pressure} converges to the log ratio of the joint probability of two plus layers to the product of their probabilities, by dividing each exponential moment by its leading exponential factor. Sending the free ends to infinity then gives~$A_j$ by the stationary chain formula.
+
+For the right side of~\eqref{eq:pressure} we need the means under~$(l+r)/2$ on the separating layer. Increase both transverse periods by integer multiples until a cube of radius~$\lfloor j/5\rfloor$ embeds about any chosen lift of a midpoint site. This is a finite graph cover with the nonnegative field pulled back from the original cylinder. By Watanabe's magnetization comparison~\cite[Theorem~6.9]{W}, the mean at each lift is at least the original mean. Its cube sees no applied field, so conditioning outside the cube and increasing all exterior spins to plus gives, by~\eqref{eq:wired} in Proposition~\ref{prop:wired},
+\begin{equation*}
+ M=2\max_{i\text{ on the middle layer}}m_i((l+r)/2)
+ \le2 w(\lfloor j/5\rfloor)\lesssim \sqrt{b_j}\,.
+\end{equation*}
+
+On the original cylinder cover the middle layer by~$O_{a,K}(1)$ patches of radius~$u=\lfloor c_{a,K}P\rfloor$. Choose~$c_{a,K}>0$ sufficiently small so that each enlarged cube embeds and~$M\le c\sqrt{b_u}$, using~$b_j\le (u/j)b_u$. The cost in~\eqref{eq:patch} is then at most~$C_{a,K} b_j/b_P$, uniformly in the field strength and the axial ends. The two limits give~\eqref{eq:return}.
+\end{proof}
+
+\subsection{Opposite end conditions}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cyl}]
+Bounded transverse periods can be handled by positivity and monotonicity in~$j$, so consider~$P\to\infty$. Lemma~\ref{lem:return} bounds~$A_j$ uniformly for~$j\ge aP$. Applied with~$a=1$, it gives~$A_{kP}\le C_K/k$ for every positive integer~$k$. The matrix~$U^j-vv^\tr$ is positive semidefinite and has equal diagonal entries at~$+$ and~$-$. Cauchy--Schwarz gives
+\begin{equation*}
+ \left|\frac{(U^j)_{+-}}{v(+)^2}-1\right|\le e^{A_j}-1\,.
+\end{equation*}
+Fix an integer~$k$ large enough that~$(U^{kP})_{+-}/v(+)^2\ge1/2$ for all sufficiently large~$P$.
+
+If~$D_j$ were unbounded for~$j\ge aP$, take a sequence with~$P\to\infty$ and~$D_j\to\infty$. Consider the holomorphic functions
+\begin{equation*}
+ f_P(z)=\frac{(U^{Pz})_{+-}}{v(+)^2}\,,\qquad \Re z>0\,,
+\end{equation*}
+using the real logarithms of the positive eigenvalues, with the two periods implicit. Spectral Cauchy--Schwarz bounds their moduli by~$(U^{P\Re z})_{++}/v(+)^2$. This diagonal entry is nonincreasing in the real exponent. Rounding down and using Lemma~\ref{lem:return} gives local uniform boundedness. By Montel's theorem take a locally uniformly converging subsequence. For every~$0<x<a$, monotonicity gives
+\begin{equation*}
+ 0<f_P(\lfloor Px\rfloor/P)=e^{-D_{\lfloor Px\rfloor}}\le e^{-D_j}\longrightarrow0\,.
+\end{equation*}
+The limit vanishes on~$(0,a)$ and hence identically by the identity theorem. This contradicts its value of at least~$1/2$ at~$k$. Therefore~$D_j$ is uniformly bounded as well.
+
+The half-layer energies at the two constant configurations agree. Thus~$\log(Z_j^{++}/Z_j^{+-})=A_j+D_j$, proving~\eqref{eq:cyl} and completing the proof of Theorem~\ref{thm:mix}.
+\end{proof}
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{ADC}
+M.~Aizenman and H.~Duminil-Copin.
+Marginal triviality of the scaling limits of critical 4D Ising and~$\varphi^4_4$ models.
+\emph{Annals of Mathematics} \textbf{194} (2021), 163--235.
+\href{https://arxiv.org/abs/1912.07973}{arXiv:1912.07973}.
+
+\bibitem{ADS}
+M.~Aizenman, H.~Duminil-Copin and V.~Sidoravicius.
+Random currents and continuity of Ising model's spontaneous magnetization.
+\emph{Communications in Mathematical Physics} \textbf{334} (2015), 719--742.
+\href{https://arxiv.org/abs/1311.1937}{arXiv:1311.1937}.
+
+\bibitem{CGN}
+F.~Camia, C.~Garban and C.~M.~Newman.
+Planar Ising magnetization field I. Uniqueness of the critical scaling limit.
+\href{https://arxiv.org/abs/1205.6610}{arXiv:1205.6610}.
+
+\bibitem{CE}
+Y.~Chen and R.~Eldan.
+Localization schemes\hspace{0.15em}---\hspace{0.15em}a framework for proving mixing bounds for Markov chains.
+\href{https://arxiv.org/abs/2203.04163v2}{arXiv:2203.04163v2}.
+
+\bibitem{DSS}
+J.~Ding, J.~Song and R.~Sun.
+A new correlation inequality for Ising models with external fields.
+\emph{Probability Theory and Related Fields} \textbf{186} (2023), 477--492.
+\href{https://arxiv.org/abs/2107.09243}{arXiv:2107.09243}.
+
+\bibitem{DP}
+H.~Duminil-Copin and R.~Panis.
+New lower bounds for the (near) critical Ising and~$\varphi^4$ models' two-point functions.
+\href{https://arxiv.org/abs/2404.05700}{arXiv:2404.05700}.
+
+\bibitem{DT}
+H.~Duminil-Copin and V.~Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model.
+\emph{Communications in Mathematical Physics} \textbf{343} (2016), 725--745.
+\href{https://arxiv.org/abs/1502.03050}{arXiv:1502.03050}.
+\href{https://doi.org/10.1007/s00220-018-3118-8}{Correction}, \textbf{359} (2018), 821--822.
+
+\bibitem{FV}
+S.~Friedli and Y.~Velenik.
+\emph{Statistical Mechanics of Lattice Systems. A Concrete Mathematical Introduction}.
+Cambridge University Press, 2017.
+\href{https://www.unige.ch/~velenik/smbook/Ising_Model.pdf}{Chapter~3, The Ising model}.
+
+\bibitem{LS}
+E.~Lubetzky and A.~Sly.
+Critical Ising on the square lattice mixes in polynomial time.
+\href{https://arxiv.org/abs/1001.1613}{arXiv:1001.1613}.
+
+\bibitem{W}
+Y.~Watanabe.
+A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model.
+\href{https://arxiv.org/abs/2612.02542}{arXiv:2612.02542}.
+\end{thebibliography}
+\end{document}

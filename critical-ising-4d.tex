@@ -1,0 +1,2621 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,
+  linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,
+  pdftitle={Polynomial mixing for critical Ising on the four-dimensional torus}}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Critical Ising on the four-dimensional torus}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\date{}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\lref}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\ind}{\mathbf1}
+
+\newcommand{\cF}{\mathcal F}
+
+\newcommand{\cE}{\mathcal E}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\gap}{gap}
+\DeclareMathOperator{\law}{Law}
+\DeclareMathOperator{\KL}{D_{KL}}
+
+\title{Polynomial mixing for critical Ising\\on the four-dimensional torus}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proposed proof of polynomial mixing for rate-one heat-bath dynamics on the four-dimensional torus at the critical inverse temperature and zero field. We apply variance annealing by revealing every spin outside one random color class. The remaining spins are conditionally independent. We prove approximate conservation of variance by induction on the number of free spins. For each increasing event we choose a spin to reveal by measuring where the two conditional mean spin profiles differ and how far those differences extend. The main equilibrium argument compares a local magnetic response with the interaction across a free slab. For events of probability bounded away from zero and one, this comparison rules out the simultaneous concentration of two separated spin sums around their respective class means.
+\end{abstract}
+\tableofcontents
+\newpage
+\section{Introduction}\label{sec:intro}
+Let~$\cV=(\Z/N\Z)^4$, $N\ge3$, and~$n=N^4$. Write~$E$ for the unordered nearest-neighbor edges and~$\beta_c$ for the critical inverse temperature on~$\Z^4$ with unit nearest-neighbor couplings. On~$\cX=\{-1,1\}^{\cV}$ consider
+\begin{equation*}
+ \mu(x)=Z^{-1}\exp\left(\beta_c\sum_{\{i,j\}\in E}x_i x_j\right)\,.
+\end{equation*}
+Independently at rate one, each site resamples its spin from its conditional law given all other spins. Let~$P_t$ be the corresponding semigroup, $\gap_{\rm site}$ the smallest positive eigenvalue of minus its generator, and
+\begin{equation*}
+ t_{\rm mix}(\varepsilon)=\inf\left\{t\ge0:
+ \max_{x\in\cX}\|P_t(x,\cdot)-\mu\|_{\rm TV}\le\varepsilon\right\}\,.
+\end{equation*}
+
+\begin{theorem}\label{thm:main}
+There exist constants~$c,C>0$ such that for every integer~$N\ge3$,
+\begin{equation*}
+ \gap_{\rm site}\ge cN^{-C},\qquad
+ t_{\rm mix}(1/4)\le c^{-1}N^{C+4}\,.
+\end{equation*}
+\end{theorem}
+
+\subsection{Variance annealing}
+Fix a proper coloring of the graph with $k\le9$ nonempty classes, possible by the degree bound. Sample $X\sim\mu$ and independently choose a uniformly random class~$\mathcal C$. At time one reveal the class and all spins outside it. At time two reveal everything. Thus the posterior process is
+\begin{equation}\label{eq:obs}
+ \mu_0=\mu,\qquad
+ \mu_1=\law(X\mid\cF_1),\qquad
+ \cF_1=\sigma(\mathcal C,X_{\mathcal C^c}),\qquad
+ \mu_2=\delta_X\,.
+\end{equation}
+The coordinates of~$\mu_1$ are independent because there are no edges within~$\mathcal C$. Coordinates outside~$\mathcal C$ are fixed.
+
+\begin{proposition}[Approximate conservation of variance]\label{prop:var}
+For absolute constants~$c,C>0$, all~$N\ge3$ and every~$f:\cX\to\R$,
+\begin{equation}\label{eq:target}
+ \E\big[\Var_{\mu_1}(f)\big]\ge cN^{-C}\Var_\mu(f)\,.
+\end{equation}
+\end{proposition}
+
+Apply the variance-annealing theorem of Chen and Eldan~\cite[Theorem~46]{CE} with the scheme~\eqref{eq:obs} stopped at~$1$ and the Doob scheme revealing the coordinates in an independent uniform order, stopped at~$n-1$. The second scheme resamples one uniformly chosen spin. Its gap under each~$\mu_1$ is~$1/n$ by tensorization on the free coordinates, with updates of fixed sites doing nothing. Thus~\eqref{eq:target} gives gap at least~$cN^{-C}/n$ for the uniform-site chain under~$\mu$. Running the updates at total rate~$n$ gives the claimed bound on~$\gap_{\rm site}$.
+
+There are~$4n$ edges, so $\log(1/\min_x\mu(x))\le n(\log2+8\beta_c)$. Reversible~$L^2$ contraction and Cauchy--Schwarz give
+\begin{equation*}
+ \max_x\|P_t(x,\cdot)-\mu\|_{\rm TV}
+ \le\tfrac12(\min_x\mu(x))^{-1/2}e^{-t\gap_{\rm site}}\,.
+\end{equation*}
+Adjusting constants yields Theorem~\ref{thm:main}.
+
+\subsection{How the variance is retained}
+Call~$A\subseteq\cX$ increasing if $x\in A$ and $x\le y$ coordinatewise imply~$y\in A$. It suffices to prove~\eqref{eq:target} for indicators of increasing events, by monotonicity of the chain that resamples one color class and the level-set proof of Cheeger's inequality.
+
+Fix such an event. Revealing extra spins can only reduce the expected conditional variance. We choose which spin to reveal by comparing the mean spin vectors inside and outside the event. Their difference is nonnegative and defines a mass distribution on space. We track its total mass and its mean distance to a center minimizing that distance. A single conditional covariance identity then gives the induction in Section~\ref{sec:pin}.
+
+For events of probability bounded away from zero and one, the difficulty is to show that the weighted spin sum still fluctuates within the classes unless one spin is frequently decisive. Otherwise two separated spin sums would each predict the event almost perfectly. A comparison at two frequencies bounds the gap between the class means of the local sum. At this scale the free-slab estimate bounds the relative entropy of the independent predictions with respect to their joint law. This contradicts their near-perfect agreement.
+
+Sections~\ref{sec:tools}--\ref{sec:finish} give the argument from three equilibrium bounds. Appendix~\ref{app:A} bounds the decrease of correlations when sites are deleted. Appendix~\ref{app:B} uses reflection to relate the bulk two-point function to its squared sum. Appendix~\ref{app:C} proves the magnetic bound, Appendix~\ref{app:D} controls interaction across cylinders, and Appendix~\ref{app:E} gives the free-slab estimate.
+
+\section{Equilibrium estimates}\label{sec:tools}
+Throughout, $c,C$ denote positive constants whose values can change. We write~$f\lesssim g$ if~$f\le Cg$, and~$f\asymp g$ for the two inequalities. Indicated subscripts allow dependence on fixed parameters. Use $Q_r(o)=\{z\in\Z^4:\|z-o\|_\infty\le r\}$ and~$Q_r=Q_r(0)$. Unless a norm is specified, lattice distances in box estimates are in the sup norm. In subscripts indexing integer scales, round down to at least one.
+
+\subsection{Correlation inequalities and normalization}
+We use the FKG inequality, the Griffiths inequalities, GHS for nonnegative fields, and the current switching identity~\cite[Lemma~2.5]{DT}. In particular arbitrary real fields preserve association for ferromagnetic bonds. At nonnegative fields, spin expectations increase under addition of ferromagnetic bonds, and covariances decrease as fields increase. Below criticality the bulk two-point function is summable~\cite[Theorem~2.1]{DT}. For the nearest-neighbor model on~$\Z^4$, continuity of the plus magnetization at criticality~\cite[Corollaries~1.4 and~1.5]{ADS} gives~$m^+(\beta_c)=0$. The ordered plus and minus states then have identical single-site means, so they agree by monotone coupling. This gives uniqueness, identifies the free and periodic bulk limits and gives decay of the plus boundary mean. At positive constant fields uniqueness follows from Lee--Yang.
+
+For a finite ferromagnet write~$m_i(h)$ for a site mean and~$C_h(i,j)$ for a covariance. The field comparison of Ding, Song and Sun~\cite[Theorem~1.1 and Corollary~1.3]{DSS} gives, for arbitrary real~$h$ and~$b\ge0$,
+\begin{equation*}
+  m_i(h+b)-m_i(h-b)\le2m_i(b),\qquad C_h(i,j)\le C_0(i,j)\,.
+\end{equation*}
+The second inequality implies
+\begin{equation*}
+ \kappa_4(\sigma_i,\sigma_j,L,L)
+ =\left.\frac{\dd^2}{\dd t^2}C_{t v}(i,j)\right|_{t=0}\le0
+ \qquad (L=v\cdot\sigma,\ v\text{ real})\,,
+\end{equation*}
+since zero is a maximum. We also use the entrywise Lebowitz inequality~$\kappa_4(\sigma_i,\sigma_j,\sigma_k,\sigma_l)\le0$ at zero field, including repeated sites~\cite[Theorem~1 and Remark~1]{CJNerr}.
+
+Write $g(z)=\langle\sigma_0\sigma_z\rangle_{\beta_c,\Z^4}$. For integers~$s\ge1$ define
+\begin{equation}\label{eq:scales}
+ \begin{aligned}
+ a_s&=\sup_{t\ge s}t^{-2}\sum_{z\in Q_t}g(z),&
+ X_s&=s^2a_s,& p_s&=a_s/s^2\,,\\
+ I_s&=\sum_{z\in Q_s}g(z)^2,&
+ D_s&=I_s/a_s^2,& T_s&=c_0\sqrt{I_s/X_s^3}.
+ \end{aligned}
+\end{equation}
+The supremum uses integer~$t$. Here~$X_s$ denotes a deterministic scale when indexed by a radius, and~$X_i$ denotes a spin when indexed by a site. Fix~$c_0>0$ sufficiently small as in Section~\ref{app:C5}. Appendices~\ref{app:A} and~\ref{app:B} prove $g(z)\asymp p_{1\vee\|z\|_\infty}$ and~$D_s\asymp\log(2s)$. In particular all these scales vary by bounded factors when~$s$ varies by a bounded factor.
+
+\subsection{The three estimates used in the dynamics}
+For~$a\in\cV$ set $L(a)=\bigcup_{j=1}^4\{i\in\cV:i_j=a_j\}$. Pin all spins in~$L(a)$, and possibly further spins, to arbitrary signs. The remaining graph is contained in an open box. More precisely, consider every
+\begin{equation*}
+ a\in\cV,\quad I\subseteq\cV\setminus L(a),\quad
+ \tau\in\{-1,1\}^{\cV\setminus I},\quad
+ \pi=\mu(\,\cdot\mid X_{\cV\setminus I}=\tau)\,.
+\end{equation*}
+Write $z_i=(i-a)\bmod N$ for every~$i\in\cV$, using residues from zero to~$N-1$. For $i\in I$ we have $z_i\in\{1,\ldots,N-1\}^4$. For a free spin, even after conditioning on any collection of other spins,
+\begin{equation}\label{eq:energy}
+ b\le\pi(X_i=1\mid X_{I\setminus\{i\}})\le 1-b,\qquad
+ b=(1+e^{16\beta_c})^{-1}\,.
+\end{equation}
+This follows from the eight-neighbor bound and averaging.
+
+\paragraph{(M) Magnetic width.}
+For every integer~$s\ge1$, $o\in\Z^4$ and $U\subseteq\{i\in I:z_i\in Q_s(o)\}$, put $F=\sum_{i\in U}X_i$. Then
+\begin{equation}\label{eq:M}
+ t\longmapsto |\E_\pi e^{\ii tF}|
+ \quad\text{is nonincreasing on }[0,T_s).
+\end{equation}
+Here~$\ii^2=-1$. The pins give real fields on the free graph. Section~\ref{app:C5} proves this assertion for every such field and support.
+
+\paragraph{(S) Interaction across an open slab.}
+Take~$s\ge16$ and any two parallel coordinate layers at integer separation~$d\in[s/4,s]$ in the open box. Write~$\pi_{UV}$ for the joint law of their free spin vectors~$U,V$. For~$i$ on~$U$ and~$l$ on~$V$,
+\begin{equation}\label{eq:S}
+ \|\partial_i\partial_l\log\pi_{UV}\|_\infty\le C s^2 T_s^2,\qquad
+ \partial_i h=\tfrac12(h|_{x_i=1}-h|_{x_i=-1})\,.
+\end{equation}
+Indeed, only the log partition function between the layers depends on both boundary spins. Each spin induces a field of magnitude~$\beta_c$ at its inward neighbor, if present. The mixed difference is one quarter of the double integral over~$[-\beta_c,\beta_c]^2$ of the covariance of the two inward neighbors. It vanishes if either is absent. Field comparison removes the fields, and Griffiths allows all missing sites and bonds to be added within the infinite transverse slab with free faces. The last step of Section~\ref{app:E5} bounds this opposite-face covariance, uniformly in the transverse displacement, by
+\begin{equation*}
+ C s^{-4}I_s/a_s^3=C c_0^{-2}s^2T_s^2\,.
+\end{equation*}
+Here the number of interior layers is~$d-1\asymp s$. This proves~\eqref{eq:S}.
+
+\paragraph{(P) Opening a periodic direction.}
+In directions~$1,\ldots,4$ successively, take the two profiles~$U,V$ of still free spins at residues~$0,\lfloor N/2\rfloor$ of the next direction. At each previous step one of the two profiles has been pinned. Uniformly in all such histories, with~$\pi$ the current conditional law,
+\begin{equation}\label{eq:P}
+ \pi_{UV}(x,y)\ge\alpha_N\pi_U(x)\pi_V(y)
+ \quad\text{for all profiles }x,y,\qquad 1>\alpha_N\ge cN^{-C}\,.
+\end{equation}
+
+To prove this, split the log weight into two single-profile terms and the log partition functions~$L(x,y)$ of the two intervening slabs. Each slab has log-supermodular weight by ferromagnetism and marginalization. Equivalently, mixed differences of~$L$ are nonnegative by the same integration as above, with direct boundary bonds contributing nonnegative terms. Denote the two constant assignments to the free entries of each profile by~$+,-$. Then
+\begin{equation*}
+ 0\le L(x,y)-L(-,y)-L(x,-)+L(-,-)
+ \le L(+,+)-L(-,+)-L(+,-)+L(-,-)=:\Delta\,.
+\end{equation*}
+Identify the free entries of each end layer with a terminal spin. Choose a field at each terminal to cancel the two linear terms in the logarithm of their joint law. The interaction is unchanged and equals~$\Delta/4$, so the terminal covariance is~$\tanh(\Delta/4)$. Field comparison removes all fields. By Griffiths, filling in the transverse periods can only increase the resulting correlation. The enlarged cylinder of axial length $j\in\{\lfloor N/2\rfloor,\lceil N/2\rceil\}$ has terminal correlation~$\tanh(K_j(N)/2)$, where~$K_j$ is the logarithm of the ratio of the equal-sign to opposite-sign weights. Indeed at zero field the two weights of each type coincide. By~\eqref{e:D6:1},
+\begin{equation*}
+ \Delta\le2 K_j(N)\lesssim D_N\lesssim\log(2N)\,.
+\end{equation*}
+Boundedly many small~$N$ can also be covered by full support. The single-profile terms cancel in each log cross ratio. The last two displays for the two slabs therefore imply
+\begin{equation*}
+ \pi_{UV}(x,y)\pi_{UV}(x',y')\ge cN^{-C}\pi_{UV}(x,y')\pi_{UV}(x',y)\,.
+\end{equation*}
+Sum over~$x',y'$ to obtain~\eqref{eq:P}.
+
+\section{Two separated predictions}\label{sec:geom}
+We now work in an arbitrarily pinned open box. Our goal is to quantify the fluctuations of a spin sum within each of the two classes determined by an increasing event. We first bound the relative entropy in the direction needed for comparing two predictions.
+
+\subsection{Relative entropy of two spin profiles}
+Write $\KL(P\|Q)=\sum_x P(x)\log(P(x)/Q(x))$.
+
+\begin{lemma}[Reverse relative entropy]\label{lem:entropy}
+Let~$U,V$ be disjoint spin vectors in a pinned open box. For their joint law and marginal laws,
+\begin{equation*}
+ \KL(\pi_U\otimes\pi_V\,\|\,\pi_{UV})
+ \ \le\sum_{i\text{ on }U,\ l\text{ on }V}
+      \|\partial_i\partial_l\log\pi_{UV}\|_\infty
+      \Cov_\pi(X_i,X_l)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Put~$P=\pi_{UV}$ and~$Q=\pi_U\otimes\pi_V$. For any function~$H(U,V)$ with all cross differences~$\partial_i\partial_l H\ge0$, we claim~$\E_P H\ge\E_Q H$.
+
+Reveal~$U$ one spin at a time. After each prefix take the product of the two conditional marginals, including the fixed prefix in~$U$. These laws start at~$Q$ and end, on average, at~$P$. Given a prefix, let~$a$ be the next plus probability. By FKG, the plus branch stochastically dominates the minus branch in each marginal. Take independent ordered couplings~$U^+\ge U^-$ and~$V^+\ge V^-$. The expected increment of the integral of~$H$ is
+\begin{equation*}
+ a(1-a)\E\big[H(U^+,V^+)+H(U^-,V^-)-H(U^+,V^-)-H(U^-,V^+)\big]\ge0
+\end{equation*}
+by summing cross differences. This proves the claim.
+
+Apply it to $H=\sum_{i,l}\|\partial_i\partial_l\log P\|_\infty X_iX_l-\log P$. Since~$P,Q$ have the same marginals,
+\begin{equation*}
+ \KL(Q\|P)\le\KL(Q\|P)+\KL(P\|Q)
+ =\E_P\log P-\E_Q\log P\,.
+\end{equation*}
+The claim bounds the last difference by the stated sum.
+\end{proof}
+
+\subsection{Within-class fluctuations}
+Let~$A$ be an increasing event in a pinned open box. For~$L=\ind_A(X)$ write
+\begin{align*}
+ p&=\E_\pi L,\qquad q=p(1-p),\qquad W=\E_\pi[\Cov_\pi(X\mid L)],\\
+ \delta&=\E_\pi[X\mid L=1]-\E_\pi[X\mid L=0]\qquad(q>0),\\
+ \Cov_\pi(X)&=W+q\delta\delta^\top,\qquad \Cov_\pi(X,L)=q\delta\,.
+\end{align*}
+Keep the original indices, with zeros in~$\delta$ on pinned sites. Set~$\delta=0$ when~$q=0$. Let~$\pi_i^{\rm dec}$ be the probability that the two choices of spin~$i$ give different labels with all other spins fixed.
+
+Suppose~$q>0$. By FKG the law given~$L=1$ dominates that given~$L=0$. An ordered coupling differs in at least one spin, so~$\delta\ge0$ and $2\le D:=\sum_i\delta_i\le2n$. Write~$d$ for sup distance. Choose a lattice center~$z_*$ minimizing the mean distance
+\begin{equation*}
+ r=\min_{z\in\Z^4}\frac1D\sum_i\delta_i d(z_i,z)\,.
+\end{equation*}
+Our potential and weights are
+\begin{equation}\label{eq:potential}
+ V(\delta)=\log\!\big[D^2(1+r)\big],\qquad
+ u_i=\frac1D+\frac{1+d(z_i,z_*)}{D(1+r)}\,.
+\end{equation}
+Thus $u\cdot\delta=2$, $0\le V\le C\log N$, and for every nonzero~$\delta'\ge0$,
+\begin{equation}\label{eq:tangent}
+ V(\delta')-V(\delta)\le u\cdot(\delta'-\delta)\,.
+\end{equation}
+Indeed, keep the old center as a candidate for~$\delta'$ and use the tangent bound for the logarithms of~$D$ and~$\sum_i\delta_i(1+d(z_i,z_*))$.
+
+\begin{lemma}[A balanced event]\label{lem:geometry}
+For each~$q_*\in(0,1/4)$ there is~$c_*>0$, uniform in the pins and the increasing event, such that
+\begin{equation*}
+ q\ge q_*,\quad \max_{i\in I}\pi_i^{\rm dec}<1/2
+ \quad\Longrightarrow\quad u^\top W u\ge c_*\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Suppose there is a sequence of pinned laws and increasing events with
+\begin{equation*}
+ q\ge q_*,\qquad\max_i\pi_i^{\rm dec}<1/2,\qquad u^\top Wu\longrightarrow0\,.
+\end{equation*}
+\emph{Smaller weights.} Uniformly over $0\le w\le u$, we have
+\begin{equation}\label{eq:hinge}
+ w^\top Ww=o(1).
+\end{equation}
+Indeed, put~$S=u\cdot X$, $H=w\cdot X$, $K=S-H$, and use primes for an independent copy. Both~$H$ and~$K$ are increasing. For~$a=\E_\pi[S\mid A]$,
+\begin{equation*}
+ \E_\pi(H+K'-a)_+^2\le\E_\pi(S-a)_+^2\le u^\top Wu\,.
+\end{equation*}
+The first inequality follows by integrating the nonnegative mixed derivative of~$(x+y-a)_+^2$ against the FKG differences
+$\pi(H>x,K>y)-\pi(H>x)\pi(K>y)$. The second uses that~$a$ is the larger class mean. Thus
+\begin{align*}
+ p^2\Var_\pi(H\mid A)
+ &=\E_\pi[\ind_{A\cap A'}(H-H')_+^2] \\
+&\le 2\E_\pi(H+K'-a)_+^2+2p^2\Var_\pi(S\mid A)
+ \le 4u^\top Wu\,.
+\end{align*}
+The squared negative part at the smaller mean gives the same estimate for~$A^c$ with~$1-p$ in place of~$p$. Both class probabilities are bounded below.
+
+\emph{Two separated predictors.} On a nondecisive configuration of the other spins, the label supplies no information about~$X_i$. Hence, for every free~$i$,
+\begin{equation*}
+ W_{ii}\ge\E_\pi\Var_\pi(X_i\mid X_{I\setminus\{i\}},L)
+ \ge4b(1-b)(1-\pi_i^{\rm dec})\ge 2b(1-b).
+\end{equation*}
+Since $u_i\ge1/D$, taking $w=e_i/D$ in~\eqref{eq:hinge} gives $D\to\infty$. The probability weights $\rho_i=\delta_i/D$ then put vanishing mass on every bounded cube, uniformly in its center. At least half the mass lies in $Q_{2r}(z_*)$, so~$r\to\infty$.
+
+Set~$s=\lfloor r/2\rfloor$. By a covering with boundedly many cubes, some~$Q_{s/10}(o)$ meeting~$Q_{2r}(z_*)$ has mass at least a constant. Since $d(o,z_*)\le3r$, minimality of~$r$ gives
+\begin{equation*}
+ r-s\le\sum_{z_i\notin Q_s(o)}\rho_i d(z_i,o)
+ \le 3(1+r)\sum_{z_i\notin Q_s(o)}u_i\delta_i\,.
+\end{equation*}
+One of the eight exterior coordinate half-spaces therefore has~$\sum u_i\delta_i\ge c$. After permuting and reflecting axes, define
+\begin{equation*}
+ F_0=\sum_{z_i\in Q_{s/10}(o)}X_i,\qquad
+ F_1=\sum_{z_{i,1}-o_1\ge s}D u_i X_i\,,
+\end{equation*}
+where both sums range over free sites. Their coefficients divided by~$D$ are bounded by~$u$. For~$a\in\{0,1\}$ we have
+\begin{align*}
+ cD\le\E_\pi[F_a\mid A]-\E_\pi[F_a\mid A^c]&\le 2D\,,\\
+ \E_\pi\Var_\pi(F_a\mid L)&=o(D^2)\,.
+\end{align*}
+Thresholding each sum midway between its two class means recovers the label with error~$o(1)$ by Chebyshev's inequality.
+
+\emph{Two frequencies.} Put~$\Delta=\E_\pi[F_0\mid A]-\E_\pi[F_0\mid A^c]$. For fixed~$t$, the preceding variance bound and the Lipschitz property of~$x\mapsto e^{\ii t x}$ give
+\begin{equation*}
+ \left|\E_\pi e^{\ii t F_0/\Delta}\right|
+ =\big|1-p+p e^{\ii t}\big|+o(1).
+\end{equation*}
+At $t=\pi$ the right side is at most $\sqrt{1-4q_*}+o(1)$, and at $t=2\pi$ it tends to one. By~(M), $T_s\Delta\le2\pi$ eventually. Consequently, using~\eqref{eq:hinge} with $w=\ind/D$,
+\begin{equation*}
+ \sum_{i,l\in I}\Cov_\pi(X_i,X_l)=\ind^\top W\ind+qD^2
+ \lesssim D^2\lesssim T_s^{-2}.
+\end{equation*}
+
+\emph{Decoupling the predictors.} Take layers~$U_j,V_k$ at first-coordinate offsets~$j\in[s/4,s/3]$, $k\in[2s/3,3s/4]$ from~$o$. The Cartesian products of the two site sets are disjoint as~$(j,k)$ varies. By nonnegativity,
+\begin{equation*}
+ \sum_{j,k}\ \sum_{i\text{ on }U_j,\ l\text{ on }V_k}
+       \Cov_\pi(X_i,X_l)\le\sum_{i,l\in I}\Cov_\pi(X_i,X_l)\,.
+\end{equation*}
+Apply~\lref{entropy} and (S), then average over order~$s^2$ integer pairs. For some pair,
+\begin{align*}
+ \KL(\pi_{U_j}\otimes\pi_{V_k}\,\|\,\pi_{U_j V_k})
+ &\le C s^2 T_s^2\,\frac{\sum_{i,l\in I}\Cov_\pi(X_i,X_l)}{s^2}\\
+ &\le C T_s^2D^2\le C\,.
+\end{align*}
+
+The two exterior regions are conditionally independent given these layers. Their conditional laws depend only on the respective nearer layer, by the nearest-neighbor Markov property. Apply these same two independent kernels to the joint and product layer laws, then record whether the threshold decisions disagree. The product law makes the decisions independent while preserving each positive decision probability~$p+o(1)$. Hence
+\begin{equation*}
+ d_{\rm joint}=o(1),\qquad d_{\rm prod}=2q+o(1)\ge 2q_*+o(1)\,.
+\end{equation*}
+Data processing lower-bounds the displayed entropy by
+$d_{\rm prod}\log(1/d_{\rm joint})-\log 2\to\infty$.
+This proves~\lref{geometry}.
+\end{proof}
+
+\section{Induction on the free spins}\label{sec:pin}
+For $X\sim\pi$, keep the same independent choice of color class as in~\eqref{eq:obs}. Write
+\begin{equation*}
+ Q_\pi(A)=\E_\pi\Var_\pi(\ind_A(X)\mid\cF_1).
+\end{equation*}
+For any set of sites~$S$, conditioning further on~$X_S$ gives
+\begin{equation}\label{eq:reveal}
+ Q_\pi(A)\ge \E_\pi Q_{\pi(\cdot\mid X_S)}(A).
+\end{equation}
+Here and below, events on the right are restricted to the given signs. This inequality lets us choose a different set~$S$ for each event.
+
+\begin{lemma}\label{lem:induction}
+For all pinned open boxes and increasing events with~$q>0$,
+\begin{equation}\label{eq:induction}
+ Q_\pi(A)\ge c\, q\,\exp\{8q-KV(\delta)\}
+\end{equation}
+for some absolute~$c,K>0$, with~$V$ from~\eqref{eq:potential}.
+\end{lemma}
+
+\begin{proof}
+Fix $q_*=b/8$, let $c_*$ be as in~\lref{geometry}, and set $K=2/c_*$. Use induction on~$|I|$, with right side zero for~$q=0$. If~$\pi_i^{\rm dec}\ge1/2$, condition further on all spins except~$i$. When~$\mathcal C$ contains~$i$, this leaves the spin at~$i$ unobserved. By independence of the choice of class and~\eqref{eq:energy},
+\begin{equation*}
+ Q_\pi(A)\ge\frac1k\E_\pi\Var_\pi(L\mid X_{\cV\setminus\{i\}})
+ \ge \frac{b(1-b)}{k}\pi_i^{\rm dec}\ge\frac{b(1-b)}{18}\,.
+\end{equation*}
+Since $q\le1/4$ and $V\ge0$, this proves~\eqref{eq:induction} in this case and covers one free spin.
+
+\emph{Choosing a site.} Suppose now that $\max_i\pi_i^{\rm dec}<1/2$. There is a free site~$i$ with
+\begin{equation}\label{eq:choice}
+ (Wu)_i\ge\tfrac12\delta_i\,u^\top Wu\,.
+\end{equation}
+Indeed, summing both sides against the positive weights~$u_i$ gives equality since $u\cdot\delta=2$.
+
+Use primes for the quantities after revealing~$X_i$. Set $v_i=\Var_\pi(X_i)$ and $C_\pi=\Cov_\pi(X)$. Since functions of one spin are affine,
+\begin{align*}
+ p'-p&=q\delta_i(X_i-\E_\pi X_i)/v_i,\\
+ \E_\pi[X\mid X_i]-\E_\pi X&=C_\pi e_i(X_i-\E_\pi X_i)/v_i\,.
+\end{align*}
+Total variance and total covariance yield
+\begin{align*}
+ \ell&:=q-\E_\pi q'=\E_\pi(p'-p)^2=q^2\delta_i^2/v_i,\\
+ \E_\pi[q'\delta']&=q\delta-(q\delta_i/v_i)C_\pi e_i,\\
+ \E_\pi[q'(\delta'-\delta)]&=-(q\delta_i/v_i)We_i\,,
+\end{align*}
+where the last line uses $C_\pi=W+q\delta\delta^\top$. By~\eqref{eq:tangent} and~\eqref{eq:choice},
+\begin{equation}\label{eq:drift}
+ \E_\pi[q'(V'-V)]
+ \le-\frac{q\delta_i}{v_i}(Wu)_i
+ \le-\frac{\ell}{2q}u^\top Wu\,.
+\end{equation}
+Here $V'=V(\delta')$ when $q'>0$ and we set $V'=0$ otherwise.
+
+\emph{Rare events.} To see the role of~$8q$ in~\eqref{eq:induction}, write
+\begin{equation*}
+ \E_\pi[q'(q'-q)]=\E_\pi(q'-q)^2-q\ell\,.
+\end{equation*}
+If $q\le q_*$, the less likely label has probability at most $2q$ before the reveal and at most $2q/b$ afterwards by~\eqref{eq:energy}. Thus $|1-p-p'|\ge1/2$ and
+$\E_\pi(q'-q)^2=\E_\pi[(p'-p)^2(1-p-p')^2]\ge\ell/4$.
+If $q>q_*$, \lref{geometry} gives $u^\top Wu\ge c_*$. With $H=8q-KV$, we obtain from~\eqref{eq:drift} in either case
+\begin{equation*}
+ \E_\pi[q'(H'-H)]\ge
+ \begin{cases}
+  8(1/4-q)\ell,& q\le q_*,\\
+  (Kc_*/(2q)-8q)\ell,&q>q_*
+ \end{cases}
+ \ \ge\ell\,.
+\end{equation*}
+By~\eqref{eq:reveal}, the inductive hypothesis and $e^x\ge1+x$,
+\begin{align*}
+ Q_\pi(A)&\ge c\,\E_\pi[q'e^{H'}]\\
+ &\ge c e^H\big(\E_\pi q'+\E_\pi[q'(H'-H)]\big)
+ \ge c\, q e^H\,.\qedhere
+\end{align*}
+\end{proof}
+
+\section{Approximate conservation at time one}\label{sec:finish}
+\subsection{Opening the torus}
+For an increasing event on an open box, \lref{induction} and $V\le C\log N$ give $Q_\pi(A)\ge cN^{-C}q$. We extend this to the torus, one period at a time.
+
+At any opening in~(P), let $f=\ind_A-\pi(A)$, $h=\E_\pi[f\mid U]$, $k=\E_\pi[f\mid V]$. For the sum~$R$ of the expected variances remaining after revealing each of the two possible layers, we have
+\begin{align*}
+ 2R&=2\E_\pi[(f-h)^2+(f-k)^2]\ge \E_\pi(h-k)^2\\
+ &\ge \alpha_N\big(\E_\pi h^2+\E_\pi k^2\big)=\alpha_N(2q-R).
+\end{align*}
+The second inequality uses~(P) and centering. At least one layer therefore retains expected variance at least~$\alpha_N q/3$. Apply~\eqref{eq:reveal} with that layer. Restrictions preserve monotonicity, so after four applications the open-box bound gives
+\begin{equation}\label{eq:increasing}
+ \E[\Var_{\mu_1}(\ind_A)]=Q_\mu(A)
+ \ge cN^{-C}(\alpha_N/3)^4\Var_\mu(\ind_A).
+\end{equation}
+
+\subsection{From increasing events to arbitrary functions}
+
+\begin{lemma}[Increasing level sets]\label{lem:upgrade}
+Suppose~$0<\eta\le1$ and for every increasing~$A\subseteq\cX$,
+\begin{equation*}
+ \E\big[\Var_{\mu_1}(\ind_A)\big]\ge\eta\Var_\mu(\ind_A)\,.
+\end{equation*}
+Then for every~$f:\cX\to\R$,
+\begin{equation*}
+ \E\big[\Var_{\mu_1}(f)\big]\ge\tfrac18\eta^2\Var_\mu(f)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let~$P$ resample a uniformly chosen color class given its complement. If~$X\sim\mu$ and~$X'$ is the next state, then conditional on~$\cF_1$ these configurations are independent with law~$\mu_1$. Thus~$P$ is reversible and
+\begin{align*}
+ \langle f,Pf\rangle_\mu&=\E\big[\E[f(X)\mid\cF_1]^2\big]\ge0,\\
+ \cE_P(f):=\langle f,(I-P)f\rangle_\mu
+ &=\tfrac12\E(f(X)-f(X'))^2=\E\big[\Var_{\mu_1}(f)\big].
+\end{align*}
+
+The chain is irreducible since one can visit all classes and assign any requested signs. The conditional plus probabilities increase in the exterior signs. Using the same class and the same uniform random variables at its sites therefore preserves the order. Let~$\lambda$ be the second eigenvalue. By Levin and Peres~\cite[Lemma~22.17]{LP} there is an increasing eigenfunction~$f$ for~$\lambda$. Choose~$u=f$ or~$u=-f$ so that~$g=u_+$ has support of mass at most~$1/2$. Then~$\mu(g^2)>0$ by centering.
+
+Use the level sets in the proof of the Cheeger inequality~\cite[Theorem~13.10]{LP}. For~$t>0$, $A_t=\{g^2>t\}$ is increasing or decreasing, so the hypothesis applies by complementation. Also~$\cE_P(g)\le\langle g,(I-P)u\rangle_\mu=(1-\lambda)\mu(g^2)$ since truncation can only reduce each increment in absolute value and preserves its sign. Consequently
+\begin{align*}
+ \tfrac\eta2\mu(g^2)&\le\int_0^\infty\cE_P(\ind_{A_t})\,\dd t
+ =\tfrac12\E |g(X)^2-g(X')^2|\\
+ &\le\sqrt{2\cE_P(g)\mu(g^2)}
+ \le\sqrt{2(1-\lambda)}\,\mu(g^2)\,.
+\end{align*}
+Thus~$1-\lambda\ge\eta^2/8$. The variational characterization gives the claim.
+\end{proof}
+
+Taking~$\eta=cN^{-C}(\alpha_N/3)^4$ from~\eqref{eq:increasing} in~\lref{upgrade} proves Proposition~\ref{prop:var} since~$\alpha_N\ge cN^{-C}$.
+
+\appendix
+
+\section{Deletion and local estimates}\label{app:A}
+
+We will need a bound for the effect of deleting a set~$T$ even when other interactions have already been reduced. The bound uses the original covariance, so that successive deletions can be estimated in one fixed geometry. The same comparison gives an interior mean value estimate and a lower bound for the growth of the bulk susceptibility in a cube.
+
+\subsection{Current conventions, deletion and the mean value bound}\label{app:A1}
+
+Write~$G=g$ at criticality. In applications at~$\beta_c/2\le\beta<\beta_c$, use~$G=G_\beta$, $x_{\beta,r}=\sum_{z\in Q_r}G_\beta(z)$, and replace~$X_r,p_r$ by $x_{\beta,r},b_{\beta,r}=x_{\beta,r}/r^4$ in local estimates. Write~$b_r=p_r$ at criticality. The elementary bounds in~\eqref{e:B1:3} of Section~\ref{app:B1} follow directly from the reflection inequalities and the sliding-scale infrared bound~\cite[Proposition~5.1 and Theorem~5.6]{ADC}. They do not use any of the deletion estimates below. In particular~$x_{\beta_c,r}\asymp X_r$ and $r^4b_{\beta,Kr}\lesssim K^{-2}x_{\beta,r}$ for~$K\ge1$.
+
+On finite graphs use normalized spin sums, so a free isolated spin has zero-field partition function one. Write~$C(f,g)=f^\top Cg$ for coefficient vectors, identifying the vectors with the associated linear spin sums. On a deleted graph use zero extension at missing vertices. A current has weight~$\prod_e J_e^{n_e}/n_e!$ and sources given by the odd-degree set. Sources in a list are counted modulo two. The sum of weights divided by the sourceless partition sum equals the corresponding spin moment. Unless expressly giving a probability under fixed sources, normalize each color by the \emph{sourceless} sum. Conditional on the totals of two currents, labeled strands admit equally weighted allocations to the two colors. Switching colors along a path chosen from their totals toggles its two endpoints in both source lists. Exposing a whole component of the union leaves independent currents on the complement with the remaining sources.
+
+\subsubsection*{A deletion inequality valid after earlier weakenings}
+
+For~$f\ge0$ put
+\begin{equation*}
+ \rho_C(f,T)=\sup_{0\ne v\ge0,\ \mathrm{supp}(v)\subset T}
+             C(f,v)/\sqrt{C(v,v)}\,.
+\end{equation*}
+
+Use zero for the empty set. If~$J$ is any weakening of a finite ferromagnet with covariance~$C$, then for~$f,g\ge0$ supported off~$T$,
+\begin{equation}\label{e:A1:3}
+ 0\le (C_J-C_{J-T})(f,f)\le\rho_C(f,T)^2,\qquad
+ 0\le (C_J-C_{J-T})(f,g)\le 2\rho_C(f,T)\rho_C(g,T)\,.
+\end{equation}
+
+The second bound follows by applying the first to~$\alpha f+g$ and optimizing~$\alpha>0$, since both diagonal losses are nonnegative. All three matrices are at zero field.
+
+First take~$f$ supported off~$T$. Maximize~$2C(f,v)-C(v,v)$ over the cone in the definition. The optimizer satisfies~$C v\ge Cf$ on~$T$ with equality on its positive support. Set~$z=Cv$. The initial energy~$z^\top C^{-1}z$ is~$\rho_C(f,T)^2$.
+
+During a bond decrease write~$C$ for the moving matrix, $a=Cf$, $V=C(f,f)$ and~$E=z^\top C^{-1}z$. Retain positive bonds until taking limits and work on connected components with~$a>0$. For a selected endpoint~$w$ of the bond~$uw$, evolve~$\dot z=\alpha\dot a$ with~$\alpha=z_w/a_w$. It stays constant during this decrease, and
+\begin{equation*}
+ \frac{z_i(t)}{a_i(t)}-\alpha
+ =\left(\frac{z_i(0)}{a_i(0)}-\alpha\right)\frac{a_i(0)}{a_i(t)}\,.
+\end{equation*}
+
+For unit speed, with primes denoting increase of this bond and~$Y=(C^{-1}z)\cdot\sigma$ frozen at the current coefficients,
+\begin{equation*}
+ \dot E=\langle (Y-\alpha f\cdot\sigma)^2\rangle'-\alpha^2 V'
+       \le-\alpha^2 V'\le0\,.
+\end{equation*}
+
+The derivative of the square is its fourth cumulant with the two bond spins plus twice the product of its two linear covariances. The product vanishes at~$w$, and the fixed-pair fourth-cumulant sign in Section~\ref{sec:tools} gives the sign. Also~$V'\ge0$ by Griffiths.
+
+First implement changes toward~$J$ while some remaining endpoint has ratio below one. At each step choose a smallest such ratio and complete an incident change. Remaining relevant ratios cannot decrease, and ratios on~$T$ stay at least one. At the end of this phase the graph dominates~$J$. Complete all remaining decreases, including isolating~$T$. In this phase the selectable endpoints are both ends of unfinished initial changes and the endpoints in~$T$ of the extra isolations. Always select a smallest ratio among these, which is at least one. An edge subject to both changes may be taken directly to its final strength in this phase. Thus the remaining energy pays the whole remaining variance decrease. Approximation by strictly positive final strengths and then continuity justify zero couplings. This proves the first estimate off~$T$.
+
+For~$T$ finite in the lattice use the bulk capacity
+\begin{equation*}
+ \mathrm{cap}(T)=\sup_{\nu\ge0,\ \mathrm{supp}(\nu)\subset T,\ \nu\ne0}
+                    \frac{\|\nu\|_1^2}{\nu^\top G\nu},\qquad
+ \mathrm{cap}(\varnothing)=0\,.
+\end{equation*}
+
+For nonempty~$T$ the equilibrium probability minimizes~$\nu^\top G\nu$ over probabilities on~$T$. The equilibrium measure is this probability multiplied by~$\mathrm{cap}(T)$. We use the same conventions with any specified covariance in place of~$G$.
+
+Applying~\eqref{e:A1:3} with the comparison graph exhausting the full lattice gives, even after arbitrary weakenings, for~$f,g$ off~$T$,
+\begin{equation}\label{e:A1:4}
+ (C_J-C_{J-T})(f,g)\le
+ 2\mathrm{cap}(T)\max_T(G f)\max_T(G g)\,.
+\end{equation}
+
+The finite variational formula passes to the limit by compactness on the probability simplex. Missing vertices may be included as isolated spins. Also~$\rho_C(f,T)^2$ is subadditive in~$T$ by decomposing a test into disjoint pieces, using nonnegative cross terms and Cauchy--Schwarz.
+
+We record a consequence at criticality. For~$u(t)=g(te_1)$ and~$r=1\vee\|z\|_\infty$,
+\begin{equation}\label{e:A1:4a}
+ g(z)\asymp p_r\,.
+\end{equation}
+
+Indeed, reflection gives~$u(4r)\le g(z)\le u(r)$ for~$z\ne0$, and the upper bound follows by summing inward. For any~$T\subset Q_r$, test a nonnegative charge on~$T$ against~$\mathbf1_{Q_{2r}}$. The cross term is at least~$c X_r$ times its mass, while the variance of the test is at most~$Cr^4X_r$. Thus~$\mathrm{cap}(T)\le C/p_r$. Apply~\eqref{e:A1:4} to the boundary of~$Q_r$, between~$0$ and~$3re_1$. Each maximum is at most~$u(r)$. Since~$p_{3r}\gtrsim p_r$, we get
+\begin{equation*}
+ \frac{u(3r)}{p_{3r}}\le C\left(\frac{u(r)}{p_r}\right)^2\,.
+\end{equation*}
+
+If the ratio were ever below~$1/(2C)$, iteration at~$3^k r$ and monotonicity of~$u$ would make the susceptibility finite, contradicting critical divergence~\cite[Proposition~2.2]{DT}. This proves~\eqref{e:A1:4a}, since fixed scale ratios change~$p_r$ by bounded factors.
+
+\subsubsection*{Reflection and a free interior}
+
+In a reflection-symmetric box with site plane~$\Pi$ and reflection~$\theta$, let~$i$ be on one open side. The component~$D_i$ of~$i$ in two sourceless currents satisfies
+\begin{equation}\label{e:A1:5}
+ \Pr(D_i\cap\Pi\ne\varnothing)\le 2C(i,\theta i)\,.
+\end{equation}
+
+To see this, fold a \emph{single} sourceless current across~$\Pi$, using its two halves as colors and ignoring edges within the plane. In the fold the probability of reaching~$\Pi$ from~$i$ is~$C(i,\theta i)$. Given the folded strand totals, exchange the halves along a path to the first plane site chosen from these totals. The switch changes just the source parities at~$i,\theta i$ in the unfolded graph. A current with those sources must reach the plane.
+
+For a detailed folded component~$D$ avoiding~$\Pi$ with internal two-color weight~$W_D$, the probability is~$W_D Z_{V-(D\cup\theta D)}/Z_V$. In a pair of independent currents in~$V$, the same detailed component has probability~$W_D(Z_{V-D}/Z_V)^2$. In the free open half~$H$ the pair gives~$W_D(Z_{H-D}/Z_H)^2$. The folded weight is at most the geometric mean of the latter two. Indeed
+\begin{equation*}
+ \frac{Z_{V-(D\cup\theta D)}}{Z_{V-D}}\le \frac{Z_{H-D}}{Z_H}
+\end{equation*}
+by first dropping just the bonds touching~$\theta D$ within its open half, applying Griffiths to compare the loss to the free half, and then dropping the remaining incident bonds. Sum by Cauchy--Schwarz. This gives $(1-C(i,\theta i))^2\le\Pr(D_i\cap\Pi=\varnothing)$.
+
+The argument works on an even torus with two fixed planes. For the event~$D_i\subset Q_{r-1}(i)$, every detailed probability increases on restricting the surrounding graph to a free box containing that cube with its neighbors. The internal weights stay fixed, and the exterior partition ratios increase by Griffiths. Comparing to a large even torus, using~\eqref{e:A1:5} on eight faces and sending the torus to infinity gives
+\begin{equation}\label{e:A1:6}
+ \Pr(D_i\not\subset Q_{r-1}(i))\lesssim b_r
+\end{equation}
+in such free boxes. This assertion only uses an intact starting region.
+
+A related bound for the free covariance follows by folding a single current with sources~$i,j$ on the same side. If its actual source component reaches the plane then the folded component of~$j$ does too. The path exchange from~$j$ to the plane bounds the normalized weight of this event by~$C(i,\theta j)$. For a fixed source component staying in an inner box, its normalized weight only increases on restriction to that box, by the same exterior ratio argument with one color. Thus for~$i,j\in Q_r$ the free covariance in~$Q_{Kr}$ is at least $G(i,j)-C b_{\lfloor Kr/2\rfloor}$ for~$K\ge 4$. For this comparison use a large even torus and eight planes at distance about~$Kr/2$ from zero. By the sliding-scale estimate, for large fixed~$K$ summing the error over an~$r$-cube costs a small fraction of~$x_{\beta,r}$. In particular a site in a clean neighborhood of radius~$Kr$ has row sum at least~$c x_{\beta,r}$ to its~$r$-cube. For a patch~$T$ of diameter~$r$ inside such a neighborhood, Cauchy--Schwarz against an enlarged local spin sum gives
+\begin{equation}\label{e:A1:7}
+ C(v,v)\ge c b_r\|v\|_1^2\qquad(v\ge0,\ \mathrm{supp}(v)\subset T)\,.
+\end{equation}
+
+Here we may take just the free local graph for the lower bound, where the variance of the enlarged sum is~$O(r^4 x_{\beta,r})$, and use Griffiths. A clean neighborhood means that all its internal bonds are present at the reference strength.
+
+\subsubsection*{Two marked sites}
+
+On a zero-field graph, deleting~$D_w$ from a sourceless pair gives a fresh graph with covariance~$C'$. Switching gives
+\begin{equation}\label{e:A1:9}
+ E(C-C')(i,j)=C(i,w)C(w,j),\qquad
+ \Pr(i\in D_w)=C(i,w)^2\,.
+\end{equation}
+
+Indeed~$E C'(i,j)$ counts the~$(ij,\varnothing)$ weights with~$w$ outside the source component, and switching on a connection to~$w$ gives the lost mass. Use the rooted component at~$i$ for~$i=j$.
+
+Another consequence, valid for~$v\ge0$, is
+\begin{equation}\label{e:A1:10}
+ \sum_i v_i C(w,i)C(i,y)\le 2 C(w,y)
+                       \max_{j\in\mathrm{supp}(v)}(Cv)_j\,.
+\end{equation}
+
+For a pair with sources~$(wy,\varnothing)$ let~$N$ be the~$v$-mass of its joint source component. The left side is~$C(w,y) E N$. The normalized mass of~$i$ present and~$j$ absent is~$E[C'(w,i) C'(i,y)]$ where the deletion is rooted at~$j$. Subtract this from~$C(w,i)C(i,y)$ and use monotonicity of each factor and~\eqref{e:A1:9} to get an upper bound on the two-mark mass of
+\begin{equation*}
+ C(w,j)C(j,i)C(i,y)+ C(w,i)C(i,j)C(j,y)\,.
+\end{equation*}
+
+Thus $E N^2\le 2 E N\max_{\mathrm{supp}(v)} Cv$, proving~\eqref{e:A1:10}. If~$C(w,y)=0$ it holds by disconnection.
+
+\subsubsection*{Mean value inequality}
+
+If~$Q_{2r}(z)$ is clean and~$w$ lies outside it, then~$U(i)=C(w,i)$ satisfies
+\begin{equation}\label{e:A1:11}
+ \max_{Q_r(z)}U\lesssim r^{-4}\sum_{Q_{2r}(z)}U\,.
+\end{equation}
+
+Here the graph is a weakened finite lattice subgraph. At any~$i$ with~$Q_{2t}(i)$ in the clean cube take~$T=\partial Q_t(i)$. Partition~$T$ into boundedly many patches of diameter a small multiple of~$t$. Then~$\rho_C(i,T)^2\lesssim b_t$ by the spatial upper bound and~\eqref{e:A1:7}. Optimize~$2v\cdot U-C(v,v)$ on~$T$ with~$v\ge0$. The optimizer obeys~$Cv=U$ on its positive support and~$v\cdot U=\rho_C(w,T)^2$. Sum~\eqref{e:A1:10} over~$y\in Q_{2t}(i)$. Using the lower local row to this cube at every site of~$T$ gives
+\begin{equation*}
+ X_t\,\rho_C(w,T)^2\lesssim \max_T U\sum_{Q_{2t}(i)}U\,.
+\end{equation*}
+
+Apply~\eqref{e:A1:3} at the separating surface to get $U(i)^2\lesssim (\max_T U)t^{-4}\sum_{Q_{2t}(i)}U$. For bounded~$t$ one may instead use the trivial bound with the maximum over~$Q_{2t}(i)$. Write $M_j=\max_{Q_{r(2-2^{-j})}(z)}U$ and~$A=r^{-4}\sum_{Q_{2r}(z)} U$. At a maximizer use~$t=\lfloor r2^{-j-2}\rfloor$ to obtain $M_j^2\lesssim 2^{4j} A M_{j+1}$ until~$t<1$. Iteration gives~\eqref{e:A1:11}, since~$\sum (1+j)2^{-j}<\infty$ and the last bound~$r^4 A$ enters with exponent~$O(1/r)$. The estimate adds over nonnegative source profiles outside the clean cube.
+
+\subsection{The signed Schur complement estimate}\label{app:A2}
+
+For a finite zero-field ferromagnetic Ising graph, let~$G$ be its covariance matrix and~$G_H$ the free covariance after deleting~$D=V\setminus H$. Write~$G_H^\circ$ for its zero extension. Then
+\begin{equation}\label{e:A2:1}
+ G_H\succeq \big[(G^{-1})_{HH}\big]^{-1},
+ \qquad
+ G-G_H^\circ\preceq K_D=G_{\cdot D}(G_{DD})^{-1}G_{D\cdot}\,.
+\end{equation}
+
+Begin with the couplings incident to~$D$ set to zero and restore them. The fixed-pair fourth-cumulant bound gives $\partial_{J_e}G^{-1}\succeq-A_e$, where~$A_e$ is the matrix with entries one at the two directed versions of~$e$ and zero elsewhere. The~$HH$ block of~$A_e$ vanishes for every restored edge. Integrating the principal-block derivative and inverting proves the first inequality in~\eqref{e:A2:1}. The second follows from the Schur complement formula and zero extension.
+
+\subsection{Power growth of the shell susceptibility}\label{app:A3}
+
+We strengthen the lower growth bound for~$X_r$ using~\eqref{e:A1:4a} of Section~\ref{app:A1}.
+
+Let~$S=\partial Q_R$ and $\mathcal S_R=\sum_{s\le R,\ s\ {\rm dyadic}}s a_s$, first for dyadic~$R$. All row sums of~$G$ on~$S$ are comparable to~$\mathcal S_R$. Indeed, use the face containing the row site for lower bounds on each shell and sum over the eight faces for upper bounds. Testing against the counting measure on~$S$ gives
+\begin{equation*}
+ \lambda^\top G\lambda\gtrsim R^{-3}\mathcal S_R\|\lambda\|_1^2
+             \qquad(\lambda\ge0\text{ on } S)\,.
+\end{equation*}
+
+Delete~$S$ between~$0$ and~$3Re_1$. The positive projection bound for the sum of the two spins and Griffiths give
+\begin{equation*}
+ p_R\lesssim R^3 p_R^2/\mathcal S_R\,.
+\end{equation*}
+
+Consequently~$\mathcal S_R\lesssim R a_R=\mathcal S_R-\mathcal S_{R/2}$, so~$\mathcal S_{R/2}\le(1-c)\mathcal S_R$. Iteration and fixed-ratio comparability imply, for some~$\delta>0$ and~$k\ge1$,
+\begin{equation}\label{e:A3:2}
+ a_{kR}\gtrsim k^{-1+\delta}a_R,\quad
+ X_{kR}\gtrsim k^{1+\delta}X_R\,.
+\end{equation}
+
+\section{The four-dimensional bulk normalization}\label{app:B}
+
+This appendix relates the squared sum~$I_r$ to the amplitude~$a_r$ in~\eqref{eq:scales}. The key quantity is the difference between the free half-space correlation and the bulk correlation minus its reflection. Folding a current represents this difference as the expected loss from deleting a random set. An estimate of the capacity of that set bounds the change of amplitude between consecutive scales. We then compare successive planes to obtain the factor needed for the surface iteration in Section~\ref{app:E1}.
+
+\subsection{The folded comparison and logarithmic bubble bound}\label{app:B1}
+
+We prove~$I_r\asymp a_r^2\log(2r)$ and~$I_r\gtrsim(\log(2r))^\eta$ for some~$\eta>0$. We work below criticality until the continuity argument for the matrix of layer responses is complete.
+
+\subsubsection*{Notation and inputs}
+
+Work on the nearest-neighbor lattice~$\mathbb Z^4$, with sup distance. Write~$G_\beta$ for the infinite-volume two-point function, write~$\chi_\beta=\sum_{z\in\Z^4}G_\beta(z)$ for~$\beta<\beta_c$, and suppress~$\beta$ at criticality. Put
+\begin{equation*}
+ \begin{aligned}
+ x_{\beta,r}&=\sum_{Q_r}G_\beta(z),
+ &\alpha_{\beta,r}&=x_{\beta,r}/r^2,
+ &b_{\beta,r}&=x_{\beta,r}/r^4\,,\\
+ I_{\beta,r}&=\sum_{Q_r}G_\beta(z)^2,
+ &a_r&=\sup_{u\ge r}x_{\beta_c,u}/u^2,
+ &X_r&=r^2a_r.
+\end{aligned}
+\end{equation*}
+
+Use~$I_r=I_{\beta_c,r}$ and~$b_r=a_r/r^2$.
+
+Throughout the proof involving subcritical parameters, take
+\begin{equation*}
+ \beta_c/2\le\beta<\beta_c\,.
+\end{equation*}
+
+The reflection inequalities and the sliding-scale infrared bound~\cite[Proposition~5.1 and Theorem~5.6]{ADC} give, uniformly in this interval,
+\begin{equation}\label{e:B1:3}
+ \begin{split}
+ G_\beta(z)&\lesssim b_{\beta,|z|}\,,\\
+ \alpha_{\beta,R}&\lesssim\alpha_{\beta,r}\quad(R\ge r)\,,\\
+ I_{\beta,r}&\asymp
+ \sum_{\substack{u\le r\\u\ {\rm dyadic}}}\alpha_{\beta,u}^2 .
+\end{split}
+\end{equation}
+
+For the lower bound in the last comparison, use Cauchy--Schwarz on successive annuli and sum the resulting geometric convolution for~$x_{\beta,u}/u^2$.
+
+In particular, for every fixed~$0<\delta<1$,
+\begin{equation}\label{e:B1:4}
+ I_{\beta,r^\delta}\asymp_\delta I_{\beta,r},
+ \qquad
+ I_{\beta,r}\gtrsim\alpha_{\beta,r}^2\log(2r)\,.
+\end{equation}
+
+These estimates do not require comparability of the subcritical and critical two-point functions.
+
+At criticality, Appendix~\ref{app:A} gives
+\begin{equation}\label{e:B1:5}
+ G(z)\asymp b_{|z|},\qquad
+ cR/r\le X_R/X_r\le (R/r)^2\,.
+\end{equation}
+
+We also use the deletion inequality, including its earlier-weakening version, and the clean-region mean value inequality. The latter holds uniformly at subcritical parameters with their own local rows. Indeed, in the proof of that inequality the clean interior row and local lower quadratic form can be taken to be~$x_{\beta,r}$ and~$b_{\beta,r}$, respectively. The sliding-scale bound suffices for the padding argument.
+
+\subsubsection*{Folding and the free half-space}
+
+Let
+\begin{equation*}
+ H=\{x_1>0\},\qquad \Pi=\{x_1=0\}\,,
+\end{equation*}
+and let~$\theta$ reflect the first coordinate. Write~$F_\beta$ for the free covariance on~$H$. Define
+\begin{equation*}
+ D_\beta(x,y)=G_\beta(x-y)-G_\beta(x-\theta y),
+ \qquad x,y\in H\,.
+\end{equation*}
+
+In symmetric finite boxes fold a single sourceless current onto~$H$. Let~$T$ consist of the sites in folded components meeting the reflecting plane. In the limit use a tangentially stationary weak limit of these indicator fields. For instance, average the origin over a tangential cube of half the box radius before taking a subsequence. Every fixed translated window is then far from the outer faces. For covariances with a random set removed, one can first restrict to a deterministic window. The effect of its remote boundary is bounded uniformly by the plus versus minus influence in the intact box, by signed comparison and Griffiths. This tends to zero by uniqueness~\cite[Corollary~1.4]{ADS}. Thus local identities extend by increasing the window, without any assumption about infinite paths in a limiting current.
+
+At criticality take~$T$ along a weakly convergent subsequence of these stationary laws as~$\beta\uparrow\beta_c$. The approximation just given is uniform for~$\beta\le\beta_c$, since the intact critical plus boundary mean bounds the errors. Thus fixed-window occupation bounds and identities involving finitely many entries of the remaining covariance hold for this same~$T$. We do not require uniqueness of its law.
+
+The two basic identities are
+\begin{equation}\label{e:B1:6}
+ \Pr(z\in T)=G_\beta(z,\theta z)
+\end{equation}
+and
+\begin{equation}\label{e:B1:7}
+ D_\beta(x,y)=E F_{\beta,H\setminus T}(x,y)\,.
+\end{equation}
+
+The covariance on a deletion graph is extended by zero.
+
+For~\eqref{e:B1:7}, expose the plane-connected components. The unexplored two halves are independent sourceless currents on the surviving graph. Inserting the two sources in one color and switching a path to the plane identifies the excluded weight with the reflected two-point function.
+
+Consequently,
+\begin{equation*}
+ E_\beta:=F_\beta-D_\beta
+\end{equation*}
+is entrywise nonnegative.
+
+The estimate we need on~$T$ is substantially stronger than its one-site probability.
+
+For a finite set~$P\subset H$, use the half-space capacity
+\begin{equation*}
+ \operatorname{cap}_{F_\beta}(P)
+ =\sup_{0\ne\nu\ge0,\ \operatorname{supp}\nu\subset P}
+ \frac{\|\nu\|_1^2}{\nu^\top F_\beta\nu}\,.
+\end{equation*}
+
+Take the capacity to be zero on the empty set.
+
+We will show that if~$P$ is a cube of side comparable to~$s$ at depth comparable to~$s$, then
+\begin{equation}\label{e:B1:15}
+ E\operatorname{cap}_{F_\beta}(T\cap P)
+ \lesssim \frac{s^4 b_{\beta,s}}{I_{\beta,s}}\,.
+\end{equation}
+
+The gain over the expected cardinality is~$I_{\beta,s}$.
+
+\subsubsection*{Comparing folded occupation with ordinary source occupation}
+
+Here and in the next two sections, the calculations can first be made in finite symmetric exhaustions and passed to the limit. The marked regions are finite. At~$\beta<\beta_c$, all the exterior comparisons needed for the limit are summable.
+
+Fix~$z$ at depth~$z_1\asymp s$ (all bounds below are uniform for fixed comparison constants), put~$y=\theta z$, and write
+\begin{equation*}
+ h=G_\beta(z,y),\qquad b=b_{\beta,s}\,.
+\end{equation*}
+
+Let~$A$ be the joint source component in an ordinary pair of currents with sources~$(zy,\varnothing)$ on the full lattice.
+
+If~$U\subset Q_\ell(z)$, where~$\ell\le z_1/10$, we have
+\begin{equation}\label{e:B1:9}
+ \Pr(z\in T,\ T\cap U=\varnothing)
+ \le h\,\Pr^{zy,\varnothing}(A\cap U=\varnothing)
+       +C h\,|U|b\,.
+\end{equation}
+
+This comparison is useful because the ordinary source occupation admits an exact one-mark formula and a particularly good two-mark upper bound.
+
+\subsubsection*{Proof of~\eqref{e:B1:9}}
+
+Switch a folded path from~$z$ to the plane in~\eqref{e:B1:6}. Conditional on the folded hit, this produces the ordinary single current with sources~$z,y$. The folded totals, and hence~$T$, are unchanged.
+
+Condition on the crossing strands incident to the fixed plane. The two open halves are independent currents with prescribed source sets. Each source set is contained in the union of~$z$ and the sites carrying crossing strands, after reflection to the positive half.
+
+On the event that~$U$ avoids~$T$, the folded components meeting~$U$ avoid all these source sites. Expose those components. Replacing the second half current by a sourceless current on~$H$ can only increase their total avoiding weight. For each detailed exposed set~$B$, the additional factor in the original law is a correlation ratio
+\begin{equation*}
+ \frac{\langle\sigma_S\rangle_{H-B}}
+      {\langle\sigma_S\rangle_H}\le1
+\end{equation*}
+by Griffiths, where~$S$ is its prescribed source set.
+
+Drop the requirement of avoidance of the second half's crossing sites and average the first half and its exterior back together. We have reduced the probability to avoidance of~$z$ and the plane in a mixed pair consisting of a~$zy$-sourced full current and a free-half sourceless current.
+
+For each detailed avoiding collection~$B\subset H$ disjoint from~$z$, use superscripts for the first source set. The exterior partition ratios give
+\begin{equation*}
+ P_{\rm mix}^{zy}(B)-P_{\rm full}^{zy}(B)
+ =\frac{G_{\beta,V-B}(z,y)}{G_{\beta,V}(z,y)}
+    [P_{\rm mix}^{0}(B)-P_{\rm full}^{0}(B)]\,.
+\end{equation*}
+
+The difference in brackets is nonnegative by Griffiths and the prefactor is at most one. The sum of the sourceless differences is at most the probability that an ordinary sourceless double current connects~$U$ to the plane.
+
+The planar estimate~\eqref{e:A1:5} bounds the latter by
+\begin{equation*}
+ 2\sum_{w\in U}G_\beta(w,\theta w)\lesssim |U|b\,.
+\end{equation*}
+
+Multiplication by~$h$ proves~\eqref{e:B1:9}.
+
+The estimate remains true after averaging over an independently chosen~$U$.
+
+\subsubsection*{Occupation in two ranges}
+We test avoidance with Poisson marks. One range gives an error of order~$1/I$ for the ordinary source cluster. Testing two separated ranges gives~$1/I^2$, leaving room to pass from avoidance to occupation for the fold.
+
+Write~$u_\beta(n)=G_\beta(ne_1)$ and~$p(v)=u_\beta(8|v|)$. For $2\le R_0\le s$ set~$I=I_{\beta,R_0}$ and $\ell=\lfloor R_0^{1/40}\rfloor$. By reflection monotonicity~\cite[Proposition~5.1]{ADC},
+\begin{equation}\label{e:B1:10}
+ J(l):=\sum_{|v|\le l}p(v)G_\beta(v)\asymp I_{\beta,l}.
+\end{equation}
+Indeed $p\le G_\beta$, and the sum of~$p^2$ controls the bubble inside a fixed fraction of the radius.
+
+By~\eqref{e:B1:4} and~\eqref{e:B1:10}, $J(\ell)\gtrsim I$. Assume~$I$ exceeds a large absolute constant. Otherwise~\eqref{e:B1:14} follows from the one-site hit probability.
+
+We can choose an integer~$M\le \ell^{1/4}$ such that, putting~$R=M^3$, the two weights
+\begin{equation*}
+ p_1(v)=p(v)\mathbf1_{\{|v|\le M\}},\qquad
+ p_2(v)=p(v)\mathbf1_{\{R<|v|\le\ell\}}
+\end{equation*}
+satisfy
+\begin{equation}\label{e:B1:11}
+ J_i:=\sum_v p_i(v)G_\beta(v)\asymp I,\qquad i=1,2\,.
+\end{equation}
+
+To do this, choose~$M$ at the first dyadic scale with~$J(M)\ge c_0I$, for sufficiently small fixed~$c_0$. Equations~\eqref{e:B1:3}--\eqref{e:B1:4} show that~$J(M^3)\le C J(M)$, with a bounded overshoot at the first scale. The same equations allow the upper restriction~$M\le\ell^{1/4}$.
+
+Since $I_{\beta,M}\lesssim\log(2M)$, we also have $M\ge\exp(cI)$.
+
+We need the coefficient one in the leading second-moment term. For either~$q=p_i$, with~$J_q=\sum q(v)G_\beta(v)$, one has
+\begin{equation}\label{e:B1:13}
+ 2\sum_{v,w}q(v)q(w)G_\beta(v)G_\beta(v-w)
+ \le J_q^2+CJ_q\,.
+\end{equation}
+
+Here is the estimate. Fix~$v$, of radius~$m$. The sum over~$|w|\le2m$ of~$q(w)G_\beta(v-w)$ is bounded by an absolute constant, by the four-dimensional spatial infrared bound. Over~$|w|>2m$, translation by~$v$ changes the radial weight by a summable error of bounded total cost. More explicitly, the error is bounded by a constant times
+\begin{equation*}
+ \sum_{n\ge 2m} n\big(u_\beta(8(n-m))-u_\beta(8(n+m))\big)\lesssim1\,.
+\end{equation*}
+
+The last estimate follows by telescoping and~$u_\beta(n)\lesssim(1+n)^{-2}$. The endpoints of the radial support cost a bounded amount as well. For the outer weight, its lower cutoff causes no difficulty since~$m>R$.
+
+The remaining sum is bounded by
+\begin{equation*}
+ \sum_{|w|>|v|} q(w)G_\beta(w)\,.
+\end{equation*}
+
+Sum against~$2q(v)G_\beta(v)$. The strict radial ordering counts each pair of different radii once. This proves~\eqref{e:B1:13}.
+
+\emph{A common second-moment bound.} Put $Z_i=\sum_v p_i(v)\ind_{\{z+v\in A\}}$. For marks~$U$ independent of the currents let $\mathcal B=\{A\cap U=\varnothing\}$. In a fresh sourceless pair let~$B$ be the union of components meeting~$U$ and~$K$ the covariance after deleting~$B$. Write $\bar h=\E K(z,y)=h\Pr^{zy,\varnothing}(\mathcal B)$. Indeed, exposing those components leaves the source pair in the complement with the corresponding partition weights. By the one- and two-mark bounds of Section~\ref{app:A1}, for $q=p_i$ and $z_v=z+v$,
+\begin{align*}
+ h E^{zy,\varnothing}[\ind_{\mathcal B} Z_i]
+ &=\sum_v q(v)\E[K(z,z_v)K(z_v,y)],\\
+ h E^{zy,\varnothing}[\ind_{\mathcal B} Z_i^2]
+ &\le 2\sum_{v,w}q(v)q(w)G_\beta(v)G_\beta(v-w)\E K(z_w,y).
+\end{align*}
+Define errors on the support of $q$ by
+\begin{equation*}
+ a=\sup_v|\E K(z_v,y)-\bar h|,\qquad
+ d=\sum_v q(v)\E[G_\beta(v)-K(z,z_v)].
+\end{equation*}
+As $K(z_v,y)\lesssim b$, the first moment is at least $J_i(\bar h-a)-Cbd$. The second is at most $(J_i^2+CJ_i)(\bar h+a)$ by~\eqref{e:B1:13}. Consequently
+\begin{equation}\label{eq:two-ranges}
+ h E^{zy,\varnothing}[\ind_{\mathcal B}(Z_i-J_i)^2]
+ \lesssim I\bar h+I^2a+b I d.
+\end{equation}
+First take~$i=2$, $U=\varnothing$. Then $\bar h=h$, $d=0$, and $a\lesssim b\ell/s$ by~\eqref{e:B2:3} with the subcritical bound. Thus the right side is $O(bI)$.
+
+\subsubsection*{Clearing the outer marks}
+For $i=1,2$ let $U_i$ be the sites~$z_v$ receiving at least one independent Poisson mark of intensity $\lambda_i p_i(v)$, where $\lambda_i=8\log I/J_i$. Take $U=U_2$. Splitting at $Z_2=J_2/2$, the preceding estimate gives
+\begin{equation*}
+ \bar h=h E^{zy,\varnothing}e^{-\lambda_2 Z_2}\lesssim b/I.
+\end{equation*}
+To apply~\eqref{eq:two-ranges} with~$i=1$, we first show
+\begin{equation}\label{e:B1:14a}
+ \sup_{|v|\le M}
+ \left|E K(z+v,y)-\bar h\right|
+ \lesssim b I^{-4}\,.
+\end{equation}
+
+First, translating the outer mark profile by a vector of norm at most~$M$ changes a source avoidance weight by at most
+\begin{equation*}
+ \lambda_2\sum_w
+ |p_2(w)-p_2(w-v)|
+ G_\beta(w-v)G_\beta(z+w,y)
+ \lesssim b\lambda_2 M/R\,.
+\end{equation*}
+
+This is the one-mark union bound applied to the difference in Poisson intensities. Radial telescoping, as in~\eqref{e:B1:13}, gives the last estimate. The two cutoff shells contribute the same order.
+
+After this translation, translation invariance changes the comparison into one between~$E K(z,y-v)$ and~$E K(z,y)$, with the original mark profile.
+
+The holes~$B$ are contained in~$Q_{s^{1/4}}(z)$, except on an event of probability at most
+\begin{equation*}
+ C\ell^4 (s^{1/4})^{-2}\lesssim s^{-2/5}\,.
+\end{equation*}
+
+This follows by a union bound and \eqref{e:A1:6}. The contribution of the exceptional event to the covariance comparison is~$O(bs^{-2/5})$.
+
+For a deterministic hole set~$B\subset Q_{s^{1/4}}(z)$, the needed remote spatial difference bound is
+\begin{equation}\label{e:B1:14b}
+ |G_{\beta,V-B}(z,y-v)-G_{\beta,V-B}(z,y)|
+ \lesssim b\,|v|/s\,.
+\end{equation}
+
+To see this, represent the punctured measure in the full measure by the normalized density~$W_B$ that deletes the bonds touching~$B$. Use a reflection plane midway between the holes and the remote insertion. For an axial or diagonal step~$e$ having projection on the displacement comparable to~$s$, reflected Cauchy--Schwarz bounds the first difference by the product of two reflection norms.
+
+The first squared norm obeys
+\begin{equation*}
+ \langle W_B\sigma_z\,\theta'(W_B\sigma_z)\rangle
+ \le \exp(C|B|^2 b^2)\, Cb\lesssim b\,.
+\end{equation*}
+
+Indeed the logarithm of the partition-function ratio is the interaction of the two deleted bond sets. Integrating the mixed bond derivative and using the four-point inequality bounds it by~$C|B|^2 b^2$. Here~$|B|\lesssim s$.
+
+The second squared norm is a second spatial difference at distance comparable to~$s$, bounded by~$Cb/s^2$. This follows from reflection positivity of the even differences along the permitted lattice direction and summation by parts. The normal direction and the diagonal directions~$e_1\pm e_j$ span the lattice with bounded coefficients. This proves~\eqref{e:B1:14b}.
+
+Combining the profile translation, \eqref{e:B1:14b}, and the exceptional-event estimate proves~\eqref{e:B1:14a}, since~$M/R=M^{-2}$, $M\ge\exp(cI)$, and~$I\lesssim\log s$.
+
+We also have, for~$|v|\le M$,
+\begin{equation}\label{e:B1:14c}
+ E\big[G_\beta(v)-K(z,z+v)\big]
+ \lesssim \lambda_2 R^{-2}\,.
+\end{equation}
+
+Indeed the one-mark sum for the loss is bounded by
+\begin{equation*}
+ \lambda_2\sum_{|w|>R}
+ p(w)G_\beta(w)G_\beta(w-v)
+ \lesssim\lambda_2 R^{-2}\,.
+\end{equation*}
+
+Now~$a\lesssim bI^{-4}$ by~\eqref{e:B1:14a}, and~$d\lesssim\lambda_2 M^2/R^2$ by~\eqref{e:B1:14c} and the infrared bound. Thus~\eqref{eq:two-ranges} for the inner range gives
+\begin{align*}
+ h E^{zy,\varnothing}[\ind_{\mathcal B}(Z_1-J_1)^2]&\lesssim b,\\
+ h\Pr^{zy,\varnothing}(A\cap(U_1\cup U_2)=\varnothing)
+ &\le h\Pr^{zy,\varnothing}(\mathcal B,\ Z_1\le J_1/2)+h I^{-4}
+ \lesssim b/I^2.
+\end{align*}
+Apply~\eqref{e:B1:9} with $U_1\cup U_2$ and average the marks. The additive error is $O(b^2\ell^4)=O(b/I^2)$, so
+\begin{equation*}
+ \E\left[\ind_{\{z\in T\}}
+  \exp\left(-\sum_{i=1}^2\lambda_i
+              \sum_v p_i(v)\ind_{\{z_v\in T\}}\right)\right]\lesssim b/I^2.
+\end{equation*}
+By~\eqref{e:B1:11}, $\lambda_i\lesssim(\log I)/I$ and the ranges are disjoint. Thus the exponential is at least $I^{-1/2}$ on the event below for sufficiently small~$c$. This proves
+\begin{equation}\label{e:B1:14}
+ \boxed{\displaystyle
+ \Pr\left(z\in T,\
+      \sum_{\substack{w\in T\\|w-z|\le\ell}}p(w-z)<cI\right)
+ \lesssim b/I^{3/2} .}
+\end{equation}
+
+\subsubsection*{From occupation to capacity}
+
+Take~$R_0\le s$ and a cube~$P$ of side $r\in[R_0^{1/40},s]$ at depths comparable to~$s$. Write~$P^+$ for its enlargement by~$\ell$. We claim
+\begin{equation}\label{eq:smallcap}
+ \E\operatorname{cap}_{F_\beta}(T\cap P)
+ \lesssim r^4 b_{\beta,s}/I_{\beta,R_0}.
+\end{equation}
+Taking~$R_0=r=s$ gives~\eqref{e:B1:15}. For the sites failing~\eqref{e:B1:14} use the cardinality bound on capacity. Their expected count is $O(r^4 b_{\beta,s}/I^{3/2})$. For the remaining sites let~$\nu$ be their equilibrium measure for~$F_\beta$. Then $F_\beta\nu=1$ on its positive support, so~$\nu_z\le1$.
+
+For any~$w\in T\cap P^+$ within distance~$\ell$ of this support, take a nearest support point~$z_0$. For each support point~$z$ with~$|z-w|\le\ell$, we have $|z-z_0|\le2|z-w|$. Hence, by~\eqref{e:B1:7} and reflection monotonicity,
+\begin{align*}
+ F_\beta(z_0,z)&\ge p(z-w)-C b_{\beta,s},\\
+ \sum_{|z-w|\le\ell}\nu_z p(z-w)&\le 1+C b_{\beta,s}\ell^4\lesssim1.
+\end{align*}
+Multiply the occupation lower bound at~$z$ by~$\nu_z$ and sum in the other order to get
+$c I\|\nu\|_1\lesssim |T\cap P^+|$.
+Expectations,~\eqref{e:B1:6} and subadditivity give~\eqref{eq:smallcap}. The same argument bounds the capacity of any subset of the good sites using only the points~$w$ contributing to their occupation.
+
+\subsubsection*{Summing parallel to the reflecting plane}
+
+Define the three-dimensional tangential sums
+\begin{equation*}
+ \begin{aligned}
+ c_\beta(n)&=\sum_{z\in\mathbb Z^3}G_\beta(n,z)\,,\\
+ \mathcal F_\beta(n,m)
+ &=\sum_{z\in\mathbb Z^3}F_\beta((n,0),(m,z))\,,\\
+ d_\beta(n)&=c_\beta(0)-c_\beta(n).
+\end{aligned}
+\end{equation*}
+
+All these sums are finite below criticality. Put
+\begin{equation*}
+ \mathcal D_\beta(n,m)
+   =d_\beta(n+m)-d_\beta(|n-m|),
+ \qquad
+ \mathcal E_\beta=\mathcal F_\beta-\mathcal D_\beta\,.
+\end{equation*}
+
+The axial moment representation in Section~\ref{app:B2}, obtained directly from site and bond reflection positivity below criticality, makes~$d_\beta$ increasing and concave. Moreover
+\begin{equation}\label{e:B1:16}
+ 0\le d_\beta(n+1)-d_\beta(n)\lesssim a_n \qquad(n\ge1)\,.
+\end{equation}
+
+Indeed, $d_\beta(n)\lesssim n a_n$. In the spatial sum, the part at tangential distance at most~$2n$ is bounded by $C\sum_{u\le 2n,\ u\ {\rm dyadic}}u a_u\lesssim n a_n$ by Section~\ref{app:A3}. For larger dyadic distances~$u$, evenness in the axial coordinate and the elementary second-difference bound~\eqref{e:B2:3} in Section~\ref{app:B2} give~$C n^2 a_u/u^4$ per site, summing to~$O(n a_n)$. This argument uses only the spatial upper bound at comparable distances in the reflection norms. Concavity now gives~\eqref{e:B1:16}. The same tail estimate gives uniform convergence of the spatial difference series at any fixed~$n$, so the critical limit is its termwise limit. At~$n=0$ the first increment is bounded by the estimate for~$d_\beta(1)$.
+
+For~$j\ge0$, write~$t_j=2^j$, $L_j=[t_j,2t_j)\cap\mathbb Z$, and define
+\begin{equation*}
+ v_j(n)=\frac{\mathbf1_{L_j}(n)}
+                  {\sqrt{t_j X_{t_j}}}\,.
+\end{equation*}
+
+Introduce the positive matrices
+\begin{equation*}
+ A_{jk}=\langle v_j,\mathcal F_\beta v_k\rangle,\qquad
+ D_{jk}=\langle v_j,\mathcal D_\beta v_k\rangle,\qquad
+ E_{jk}=A_{jk}-D_{jk}\,.
+\end{equation*}
+
+A direct consequence of~\eqref{e:B1:16} and~\eqref{e:B1:5} is
+\begin{equation}\label{e:B1:17}
+ 0\le D_{jk}\lesssim 2^{-|j-k|/2}\,.
+\end{equation}
+
+For example, when~$t_j\ll t_k$, the unnormalized double sum costs at most
+\begin{equation*}
+ C t_j^2t_k a_{t_k}\,.
+\end{equation*}
+
+After division by the two normalization factors this gives~\eqref{e:B1:17}. At comparable scales, sum the increments in~\eqref{e:B1:16} by their multiplicities and use
+\begin{equation*}
+ \sum_{r\le Ct_j}r a_r\lesssim X_{t_j}\,.
+\end{equation*}
+
+This last estimate follows by dyadic summation using~\eqref{e:B1:5}.
+
+The task is to prove a corresponding bound for~$A$ and to keep the small coefficient in the estimate for~$E$.
+
+\subsubsection*{An operator bound for the free half-space}
+
+Fix a large base scale~$t_J=2^J$, using indices~$j,k\ge J$. Choose a small dyadic~$\delta$, and set~$h_0=\delta t_J$.
+
+The folded set in the first~$h_0$ layers can be handled by translating the entire free boundary inward. For sources in the retained bands, its bilinear deletion cost is at most the corresponding pairing with
+\begin{equation*}
+ \mathcal F_\beta(n,m)-\mathcal F_\beta(n-h_0,m-h_0)\,.
+\end{equation*}
+
+Indeed the surviving graph after only these removals still contains the free half-space above depth~$h_0$.
+
+For the dyadic band sums this difference satisfies
+\begin{equation}\label{e:B1:18}
+ \mathrm{cost}_{jk}^{\rm shallow}
+ \le C\frac{h_0}{\min(t_j,t_k)}
+       \sum_{\substack{j'=j,j+1\\k'=k,k+1}}A_{j'k'}\,.
+\end{equation}
+
+To verify this, telescope the shifted rectangles of summation. Only their upper strips of width~$h_0$ contribute to the upper bound. The kernel~$\mathcal F_\beta(n,m)$ is nondecreasing under simultaneous positive translation of both arguments by Griffiths. Averaging the translation from zero to~$\min(t_j,t_k)$ bounds each upper strip by the indicated fraction of the enlarged rectangle.
+
+\subsubsection*{The interior contribution}
+
+For dyadic depth~$s=2^i\ge h_0$, set
+\begin{equation*}
+ U_j(s)=\max_{s\le n<2s}(\mathcal F_\beta v_j)(n)\,.
+\end{equation*}
+
+Tile this depth band by patches of tangential side~$s$.
+
+Apply the deletion inequality with the original free half-space as comparison graph, charging all previous removals as earlier weakenings. For a single patch the bilinear loss is at most
+\begin{equation*}
+ C\, U_j(s) U_k(s)\operatorname{cap}_{F_\beta}(T\cap P)\,.
+\end{equation*}
+
+For an overlapping source split off its restriction to the actual deletion set~$D=T\cap P$. With~$C=F_\beta$, its whole contribution is bounded by
+\begin{equation*}
+ C(f_D,g)\le \sqrt{C(f_D,f_D)}\,\rho_C(g,D)
+ \le \rho_C(f,D)\rho_C(g,D)\,.
+\end{equation*}
+
+The last inequality tests with~$f_D$. Treat the other restriction in the same way and apply Section~\ref{app:A1} off~$D$.
+
+Per unit tangential volume there are~$s^{-3}$ such patches. Thus~\eqref{e:B1:15} gives
+\begin{equation}\label{e:B1:19}
+ \mathrm{cost}_{jk}^{\rm interior}
+ \lesssim
+ \sum_{\substack{s\ge h_0\\s\ {\rm dyadic}}}
+ \frac{s b_{\beta,s}}{I_{\beta,s}}U_j(s)U_k(s)\,.
+\end{equation}
+
+For details, restrict the tangential sources to a cube~$\Lambda$. The maximum~$r_{P,j}$ of~$F_\beta(v_j\mathbf1_\Lambda)$ on a patch satisfies~$r_{P,j}\le U_j(s)$ and $\sum_P r_{P,j}\le s|\Lambda|U_j(s)$, by bounding the maximum by the sum over patch sites. At fixed~$s$, patches outside a fixed enlargement of~$\Lambda$ by a growing distance~$o(|\Lambda|^{1/3})$ contribute~$o(|\Lambda|)$ by summability. Inside, the density tends to~$s^{-3}$. For~$s>4t_j$, $U_j(s)\le C_j c_\beta(\lfloor s/2\rfloor)$, so $\sum_{s\ {\rm dyadic}}sU_j(s)<\infty$ by monotonicity and finite susceptibility. Since $s^4b_{\beta,s}/I_{\beta,s}\le\chi_\beta$, these estimates dominate the depth tails before the limit.
+
+Normalize the responses by
+\begin{equation*}
+ W_{ji}=\sqrt{\frac{2^i}{X_{2^i}}}U_j(2^i)\,.
+\end{equation*}
+
+Then~\eqref{e:B1:19} becomes
+\begin{equation}\label{e:B1:20}
+ \mathrm{cost}_{jk}^{\rm interior}
+ \lesssim\sum_{i\ge J+\log_2\delta}
+ \eta_{\beta,i} W_{ji}W_{ki},
+ \qquad
+ \eta_{\beta,i}
+   =\frac{a_{2^i}\alpha_{\beta,2^i}}{I_{\beta,2^i}}\,.
+\end{equation}
+
+By~\eqref{e:B1:4}, the infrared bound, and~$I_{\beta,s}\ge1$,
+\begin{equation}\label{e:B1:21}
+ \sup_\beta\eta_{\beta,i}\lesssim (1+i)^{-1/2}\,.
+\end{equation}
+
+At criticality the coefficient is comparable to the smaller quantity
+\begin{equation*}
+ g_i=\frac{a_{2^i}^2}{I_{2^i}}\,.
+\end{equation*}
+
+\subsubsection*{Controlling maximum responses by the matrix~$A$}
+
+Apply the clean-region mean value inequality at radius a small fixed fraction of~$s$. For the source portion outside that neighborhood it gives the average over neighboring depth bands. For the portion inside, the full bulk row bounds its contribution by~$Cx_{\beta,s}\|v_j\|_\infty$, and this term occurs only for neighboring source bands.
+
+Consequently for~$i\ge J+1$,
+\begin{equation}\label{e:B1:22}
+ W_{ji}\le C
+ \left(\mathbf1_{\{|i-j|\le2\}}
+       +\sum_{|k-i|\le1}A_{jk}\right)\,,
+\end{equation}
+where the averaging radius is less than~$s/4$.
+
+For~$J+\log_2\delta\le i\le J$, average simultaneous translations by~$t_J\le d<2t_J$, which increase the free kernel. At fixed response depth~$n$ the map~$(d,m)\mapsto(n+d,m+d)$ is injective into $(L_J\cup L_{J+1})\times(L_j\cup L_{j+1})$. With the indicated normalizations this yields
+\begin{equation*}
+ W_{ji}\le C\delta^{-1/2}\sum_{a=J}^{J+1}\sum_{b=j}^{j+1}A_{ab}\,.
+\end{equation*}
+
+The uniform subcritical mean value inequality used here requires no assumption on the ratio~$x_{\beta,s}/X_s$. Its normalization uses the subcritical row on both sides of the clean-region argument before applying~$x_{\beta,s}\le X_s$.
+
+\subsubsection*{Closing the operator bound}
+
+Choose~$0<\gamma<1/2$ and put
+\begin{equation*}
+ \|M\|_\gamma
+ =\sup_j\sum_k 2^{\gamma|j-k|}|M_{jk}|\,.
+\end{equation*}
+
+For the symmetric matrices used below, this norm also controls the weighted column sums. It is submultiplicative.
+
+Combining~\eqref{e:B1:17}--\eqref{e:B1:22} gives
+\begin{equation}\label{e:B1:23}
+ \|A\|_\gamma
+ \le C_0+C_1\delta\|A\|_\gamma
+ +C_\delta
+   \sup_{i\ge J+\log_2\delta}\eta_{\beta,i}
+       (1+\|A\|_\gamma)^2\,.
+\end{equation}
+
+There is a point about this inequality worth making explicit. A quadratic inequality alone permits a large solution. We rule out that branch by varying the temperature.
+
+First choose~$\delta$ sufficiently small that~$C_1\delta<1/4$, and then choose~$J$ sufficiently large, using~\eqref{e:B1:21}. The right side of~\eqref{e:B1:23} is then strictly less than~$K$ at some fixed~$K>4(C_0+1)$, uniformly in the subcritical interval.
+
+For every~$\beta<\beta_c$, the norm is finite and continuous locally in~$\beta$. For the entries, Lebowitz gives $\sum_v|\partial_\beta F_\beta((n,0),(m,v))|\le8\chi_{\beta^\prime}^2$ on a compact interval with upper endpoint~$\beta^\prime<\beta_c$, by summing the two products of correlations over oriented bonds. For the tails,
+\begin{equation*}
+ A_{jk}\le
+ \frac{\chi_\beta}{\sqrt{X_{t_j}X_{t_k}}}\,,
+\end{equation*}
+and the lower growth bound in~\eqref{e:B1:5} makes this an admissible tail bound for the weighted norm on every compact subcritical interval.
+
+At~$\beta=\beta_c/2$, increasing~$J$ if necessary gives~$\|A\|_\gamma<K$. Continuity and~\eqref{e:B1:23} prevent reaching~$K$ anywhere in the interval.
+
+Pass to criticality. We have proved
+\begin{equation}\label{e:B1:24}
+ \boxed{\displaystyle A_{jk}\le C2^{-\gamma|j-k|}.}
+\end{equation}
+
+In particular all the critical free half-space tangential sums at positive depths are finite.
+
+Return to the diagonal version of~\eqref{e:B1:18}--\eqref{e:B1:20}, using this uniform bound and taking~$\beta\uparrow\beta_c$. We obtain
+\begin{equation}\label{e:B1:25}
+ \boxed{\displaystyle
+ E_{jj}\lesssim
+ 2^{-(j-J)}+
+ \sum_{i\ge J+\log_2\delta}2^{-2\gamma|i-j|}g_i .}
+\end{equation}
+
+Since~$g_i\lesssim(1+i)^{-1}$, the right side tends to zero.
+
+\subsubsection*{Measuring the change of amplitude by the reflected deficit}
+
+Below criticality apply the Schur bound~\eqref{e:A2:1} to the plane at zero. The loss from deleting the plane is bounded by the variance explained by optimal linear prediction from the plane spins. At tangential frequency zero this gives
+\begin{equation}\label{e:B1:26}
+ \mathcal F_\beta(n,m)
+ \succeq
+ c_\beta(|n-m|)
+ -\frac{c_\beta(n)c_\beta(m)}{c_\beta(0)}
+\end{equation}
+in quadratic-form order on the positive depths.
+
+Indeed, exhaust the lattice by free boxes, extending their covariances by independent spins. Subcritical summability gives strong operator convergence. Conditioning on one parity and then the other gives a uniform positive lower bound in quadratic-form order, so the plane inverses also converge strongly. Fourier transformation in the tangential coordinates gives the Schur bound at every frequency by continuity. At zero the plane multiplier is~$c_\beta(0)$.
+
+Subtract the reflected kernel. For~$v_j$ we get
+\begin{equation}\label{e:B1:27}
+ E_{jj}\ge
+ \sum_{n,m}v_j(n)v_j(m)
+ \left[
+ d_\beta(n)+d_\beta(m)-d_\beta(n+m)
+ -\frac{d_\beta(n)d_\beta(m)}{c_\beta(0)}
+ \right]\,.
+\end{equation}
+
+As~$\beta\uparrow\beta_c$, $c_\beta(0)\to\infty$. Indeed the contribution at tangential distances of order~$t$ in the critical sum is at least~$c t a_t$ by~\eqref{e:B1:5}, and Section~\ref{app:A3} gives power growth of this quantity. The uniform tail bound used for~\eqref{e:B1:16} gives pointwise convergence of~$d_\beta(n)$ to~$d(n)$. It remains increasing and concave, with~$d(0)=0$.
+
+For such a function,
+\begin{equation*}
+ d(n)+d(m)-d(n+m)
+\end{equation*}
+is nondecreasing in each of~$n,m$. Therefore, for~$t=2^j$,
+\begin{equation}\label{e:B1:28}
+ E_{jj}\ge\frac{2d(t)-d(2t)}{t a_t}\,.
+\end{equation}
+
+\subsubsection*{The logarithmic bubble bound}
+Let $\bar H_j=d(2^j)/2^j$. Concavity makes this sequence nonincreasing. We have
+\begin{equation}\label{e:B1:31}
+ \bar H_j\asymp a_{2^j}.
+\end{equation}
+The upper bound was proved with~\eqref{e:B1:16}. For the lower bound take $t=2^j$ and restrict the sum for~$d(Kt)$ to tangential distances in~$[t,2t]$. There the first term is at least~$cb_t$ and the second at most~$Cb_{Kt}$. Choose a large fixed~$K$, sum over order~$t^3$ points, divide by~$Kt$ and use concavity.
+
+Recall $g_i=a_{2^i}^2/I_{2^i}\lesssim1/(1+i)$. Combining~\eqref{e:B1:25}, \eqref{e:B1:28} and~\eqref{e:B1:31} gives
+\begin{equation*}
+ 0\le 1-\frac{\bar H_{j+1}}{\bar H_j}
+ \lesssim 2^{-(j-J)}+\sum_i 2^{-2\gamma|i-j|}g_i
+ \lesssim \frac1{1+j}
+\end{equation*}
+with the base index~$J$ now fixed. Thus for~$i\le j$,
+$\bar H_i/\bar H_j\lesssim((1+j)/(1+i))^C$
+by multiplication. Also $I_{2^j}/I_{2^i}\lesssim 1+j-i$ by~\eqref{e:B1:3} and the decreasing envelope. Hence~$g_i/g_j$ grows at most polynomially in~$|i-j|$ in either direction. The geometric convolution and the initial exponential term are therefore both~$O(g_j)$, giving
+\begin{equation}\label{e:B1:33}
+ 0\le\bar H_j-\bar H_{j+1}\lesssim\bar H_j\,g_j.
+\end{equation}
+By~\eqref{e:B1:5} the increment of~$I_{2^j}$ is comparable to~$a_{2^j}^2$. Set $Y_j=I_{2^j}/\bar H_j^2\asymp 1/g_j$. Then
+\begin{align*}
+ Y_{j+1}-Y_j
+ &=\frac{I_{2^{j+1}}-I_{2^j}}{\bar H_{j+1}^2}
+   +Y_j\left(\frac{\bar H_j^2}{\bar H_{j+1}^2}-1\right)\\
+ &\lesssim 1+Y_jg_j\lesssim1.
+\end{align*}
+Summing gives~$Y_j\lesssim 1+j$. The reverse bound follows from~\eqref{e:B1:4}. Interpolating between dyadic radii yields
+\begin{equation}\label{e:B1:34}
+ \boxed{\displaystyle
+ I_r\asymp a_r^2\log(2r).}
+\end{equation}
+
+In particular $I_{2^{j+1}}-I_{2^j}\gtrsim I_{2^j}/(1+j)$. Iteration yields, for some~$\eta>0$ and all~$2\le u\le r$,
+\begin{equation}\label{eq:powerbubble}
+  I_r\gtrsim(\log r)^\eta,\qquad
+  \frac{I_u}{I_r}\lesssim\left(\frac{\log u}{\log r}\right)^\eta\,.
+\end{equation}
+
+\subsection{A comparison between successive planes}\label{app:B2}
+
+Let~$g$ be the critical four-dimensional bulk covariance. Use the inputs and notation of Section~\ref{app:B1}, especially~\eqref{e:B1:5}, \eqref{e:B1:25}, \eqref{e:B1:31}--\eqref{e:B1:34}. For integer~$n\ge1$ put
+\begin{equation*}
+ d(n)=\sum_{z\in\mathbb Z^3}\big[g(0,z)-g(n,z)\big],\qquad
+ H_r=d(\lfloor r\rfloor)/\lfloor r\rfloor,\quad r\ge1\,.
+\end{equation*}
+
+Section~\ref{app:E1} needs an upper bound on $2sH_s g(2s e_1)$ with the correct leading constant. We compare it directly with a difference of plane sums. Put
+\begin{equation*}
+ A_s=\sum_{z\in\Z^3}g(s,z)^2\quad(s\ge0),\qquad A_s\asymp H_s^2/s\quad(s\ge1).
+\end{equation*}
+The comparison of sizes follows by summing dyadic shells using~\eqref{e:B1:5} and $H_s\asymp a_s$ from~\eqref{e:B1:31}. We will show that, for large~$s$,
+\begin{equation}\label{e:B2:1}
+ 2H_s g(2s e_1)\le A_{s-1}-A_s
+       +O\big((\log s)^{-1/4}H_s^2/s^2\big).
+\end{equation}
+By concavity of~$d$ and~\eqref{e:B1:31}--\eqref{e:B1:34}, uniformly for $r/(\log r)^2\le b\le r(\log r)^2$,
+\begin{equation}\label{e:B2:2}
+ H_b/H_r=1+O(\log\log r/\log r)\,.
+\end{equation}
+
+\subsubsection*{Tangential frequency and spatial differences}
+
+Work first below criticality with bulk covariance~$G=G_\beta$. Write~$p_b=a_b/b^2$, extended to~$b=0$ by a constant. Uniformly in~$\beta\le\beta_c$, the following bounds hold for~$v$ with~$|v|=b\gg1$ and any coordinate step~$e$,
+\begin{equation}\label{e:B2:3}
+ |\Delta_e G(v)|\lesssim p_b/b,\qquad
+ |\Delta_e^2 G(v)|\lesssim p_b/b^2\,.
+\end{equation}
+
+The second difference here is centered. For a coordinate or face diagonal step~$u$ with~$|u\cdot v|\gtrsim b$, use reflected Cauchy--Schwarz about a lattice plane perpendicular to~$u$ halfway between the test sites, to within one layer. A difference on one side gives the first estimate, and differences on both sides the second. In fact squared reflection norms of a spin and of a step in direction~$u$ are respectively~$G(nu)$ and~$G(nu)-2G((n+1)u)+G((n+2)u)$ for~$n\asymp b$. The latter sequence is nonnegative, convex by reflection of a second difference, and bounded, hence decreasing. Summing over a square of side~$\asymp b$ in its index, with multiplicity from the two additions to the index, bounds it by~$C p_b/b^2$ by telescoping. For axial steps use both site and bond reflections so that all separations occur. Bond reflection positivity follows by subdividing each crossing bond and then using site reflection, taking the product of the two new hyperbolic tangents equal to the original hyperbolic tangent. For diagonals use site planes~$u\cdot x=m$ with~$m$ integral. For diagonal~$u$ these are reflection symmetries, with no bond between the two strictly opposite sides. The reflection norm argument applies with all integer indices in that case as well. If~$e$ has small projection, choose a perpendicular coordinate~$j$ of large projection. Split a first step into steps~$e+j$ and~$-j$. For the second difference use
+\begin{equation*}
+ 2\Delta_e^2=\Delta_{e+j}^2+\Delta_{e-j}^2
+                      -(T_e+T_{-e})\Delta_j^2
+\end{equation*}
+where~$T_e$ denotes translation. This proves~\eqref{e:B2:3}. The same argument with~$p_b$ replaced by~$b_{\beta,b}=x_{\beta,b}/b^4$ gives the subcritical version used in~\eqref{e:B1:14b} of Section~\ref{app:B1}. Only the upper bound at comparable separations is needed in the reflection norms. That bound follows from~\eqref{e:B1:3} in Section~\ref{app:B1}. These spatial difference bounds use no prior conclusion about~$H$ or~$I$.
+
+For~$q\in[-\pi,\pi]^3$ define the real tangential transform
+\begin{equation*}
+ c_q(n)=\sum_z e^{\mathrm i q\cdot z}G(n,z)
+       =\int_{[0,1]} u^n\,d\mu_q(u),\quad n\ge0,\qquad W_q=c_q(0)\,.
+\end{equation*}
+
+The positive moment representation holds at every~$q$. One can apply axial site and bond reflection positivity to plane Fourier sums on finite tangential windows, divided by the square root of window size, and pass to the limit by summability. The resulting Hankel matrices at shifts zero and one are positive semidefinite, giving the Stieltjes moment representation, with support at most one by boundedness. There is no mass at one by subcritical summability. Also~$W_q>0$, for instance by the conditional variance on either parity of the plane.
+
+Let~$d_q(n)=W_q-c_q(n)$, so~$d_0=d_\beta$. For~$n|q|\le1$,
+\begin{equation}\label{e:B2:4}
+ 0\le d_0(n)-d_q(n)\lesssim H_n n^2 |q|\,.
+\end{equation}
+
+Indeed sum~$G(0,z)-G(n,z)\ge0$ against~$1-\cos(q\cdot z)$. The sign follows from coordinate monotonicity. Up to radius~$2n$ use the bound~$C(n|q|)^2$ on the multiplier and~$d_0(n)\lesssim nH_n$. Beyond this, \eqref{e:B2:3} and axial evenness bound the difference at radius~$b$ by~$C n^2 a_b/b^4$. Dyadic summation against~$\min(2,C b^2|q|^2)$ gives~\eqref{e:B2:4}. The same bound at large~$b$ gives absolute convergence in the definition of~$d(n)$ and~$d_0(n)\to d(n)$.
+
+\subsubsection*{A uniform spectral variance estimate}
+
+Let~$s$ be dyadic, let $R_s(u)=s^{-1}\sum_{n=s}^{2s-1}u^n$, and take~$Z=1-R_s(u)$ under~$\mu_q/W_q$. For fixed large~$s$, uniformly in~$q$ and all~$\beta<\beta_c$ sufficiently close to~$\beta_c$,
+\begin{equation}\label{e:B2:5}
+ W_q\operatorname{Var}Z\lesssim s H_s/\log s\,.
+\end{equation}
+
+To prove this, use the tangential Fourier comparison leading to~\eqref{e:B1:26} at frequency~$q$. Writing~$F_q$ for the transform of the free half-space covariance, we have
+\begin{equation*}
+ F_q(n,m)\succeq c_q(|n-m|)-c_q(n)c_q(m)/W_q
+\end{equation*}
+on the positive layers.
+
+Subtract~$c_q(|n-m|)-c_q(n+m)$ and average over~$s\le n,m<2s$. The right side is~$W_q\operatorname{Var}Z$. The excess on the left has \emph{nonnegative spatial entries} by folding, so its averaged transform is bounded above by its value at~$q=0$. At criticality and $s=2^j$, this zero-frequency average is $s^{-2}\sum_{n,m\in L_j}\mathcal E(n,m)=(X_s/s) E_{jj}\lesssim s a_s/\log s$ by~\eqref{e:B1:25}. The subcritical averages converge to it by summability of the free rows and convergence of~$d_\beta$. This proves~\eqref{e:B2:5}.
+
+\subsubsection*{Proof of~\eqref{e:B2:1}}
+Write~$L=\log s$, $\ell=\lfloor s/\sqrt L\rfloor$ and $M=L^{1/8}$. Work below criticality with~$\beta$ sufficiently close to~$\beta_c$ for fixed~$s$. At each frequency use expectation under~$\mu_q/W_q$ and abbreviate
+\begin{equation*}
+ W=W_q,\qquad a=\frac{1-u^\ell}{\ell},\qquad b=u^s,\qquad c_q(s)=W\E b.
+\end{equation*}
+For $|q|\le M/s$, equations~\eqref{e:B2:2} and~\eqref{e:B2:4}, with $d_0(\ell)$ within relative $1/L$ of $d(\ell)$, give
+\begin{equation*}
+ W\E a=H_s(1+O(L^{-3/8})),\qquad W\Var a\le W\E a/\ell.
+\end{equation*}
+Also $W\Var b\lesssim sH_s/L$ by~\eqref{e:B2:5}. Indeed choose dyadic $r\in(s/4,s/2]$. On $[0,1]$ the derivative of $u^s$ is at most four times that of~$R_r(u)$, so the variance estimate transfers by taking two independent copies.
+
+Since $0\le a\le1-u$, the identity
+\begin{align*}
+ (W\E a)c_q(2s)
+ &= c_q(s)\,W\E[ab]+(W\E a)\,W\Var b-c_q(s)\,W\Cov(a,b)
+\end{align*}
+and Cauchy--Schwarz yield
+\begin{align*}
+ (W\E a)c_q(2s)
+ &\le c_q(s)\big(c_q(s)-c_q(s+1)\big)
+       +C\big(sH_s^2/L+c_q(s)H_s L^{-1/4}\big)\\
+ &\le \tfrac12\big(c_q(s-1)^2-c_q(s)^2\big)
+       +C\big(sH_s^2/L+c_q(s)H_s L^{-1/4}\big).
+\end{align*}
+The last step uses convexity and monotonicity of the moment sequence.
+
+Integrate over $|q|\le M/s$ with normalized Lebesgue measure. The error is $O(L^{-1/4}H_s^2/s^2)$ since $\int c_q(s)\,\dd q=G(s e_1)\lesssim H_s/s^2$ and the ball has volume~$O((M/s)^3)$. The difference of squares on the right is nonnegative, so its integral is at most the full Parseval difference. On the left we lose at most
+\begin{equation*}
+ \int_{|q|>M/s} c_q(2s)\,\dd q
+ \lesssim \frac{s^2}{M^2}\sum_{j=1}^3
+        \int(1-\cos q_j)c_q(2s)\,\dd q
+ \lesssim \frac{H_s}{s^2 M^2}
+\end{equation*}
+in the integral of~$c_q(2s)$, by~\eqref{e:B2:3} at~$2s e_1$. Thus $\beta\uparrow\beta_c$ gives~\eqref{e:B2:1} by monotone convergence of the individual plane sums.
+
+\section{Complex fields and the magnetic radius}\label{app:C}
+
+We prove~\eqref{eq:M} in Section~\ref{app:C5}. The proof first removes arbitrary real fields and irregular supports by comparison with a purely imaginary field on a full cube. It then bounds the growth of the imaginary mean by following a current to the field.
+
+\subsection{Ursell functions and the first zero}\label{app:C1}
+
+For a finite ferromagnet at zero field, the theorem of Camia, Jiang and Newman~\cite[Theorems~1 and~2]{CJN}, with the corrected proof in~\cite[Theorem~1 and Remark~1]{CJNerr}, gives
+\begin{equation}\label{e:C1:1}
+ (-1)^{k-1}\kappa_{2k}(\sigma_{i_1},\dots,\sigma_{i_{2k}})\ge0,\qquad
+ (-1)^{k-1}\partial_{J_e}\kappa_{2k}(\sigma_{i_1},\dots,\sigma_{i_{2k}})\ge0
+\end{equation}
+for all~$k\ge1$, all sites, with repetitions allowed, and every bond~$e$. The first zero in a nonnegative field direction cannot move toward the origin when bonds are weakened. We use~\eqref{e:C1:1} at all orders in Section~\ref{app:C4} and at order four in Section~\ref{app:E2}.
+
+\subsection{Real shifts of a nonnegative field direction}\label{app:C2}
+On a finite graph put $Z(z)=\sum_\sigma\exp(\sum_{i<j}J_{ij}\sigma_i\sigma_j+z\cdot\sigma)$ with $J\ge0$. Subscripts on~$Z$ denote field derivatives, and $m_i=Z_i/Z$. For $y\ge0$ let $T=T(J,y)$ be the first positive zero of~$Z(\ii t y)$, with $T(J,0)=\infty$. We claim that for real~$h$ and $0<t<T$,
+\begin{equation}\label{e:C2:1}
+ Z(h+\ii t y)\ne0,\qquad \Im m_i(h+\ii t y)\ge0\,,
+\end{equation}
+with strict inequality in every positive-bond component meeting the support of~$y$.
+
+We use Watanabe~\cite[Lemmas~2.13, 2.22 and~2.23]{W}. Restriction to an induced subgraph cannot decrease~$T$, so~$T\max_i y_i\le\pi/2$ for~$y\ne0$. On a connected graph with~$y\ne0$, the first zero is simple and
+\begin{equation*}
+ Z_i(\mathrm i T y)=\mathrm i q_i,\qquad q_i>0\quad\text{for every }i\,.
+\end{equation*}
+Deleting a site with~$y_i>0$ strictly increases~$T$, with the new value~$\infty$ if this is the only such site. We call these sites active.
+
+We prove~\eqref{e:C2:1} by induction on the vertex count. One spin follows from~$\cosh$, and disconnected graphs factor. Assume the claim on smaller graphs.
+
+Suppose the reference is connected and at least two sites have positive~$y$-coordinates. Choose one such~$i$ and its first neighbor~$j$ on a simple path to another. Write~$Z'$ for the partition function after deleting~$i$, $m'_j=\partial_j\log Z'$ and~$a=(J_{ik})_{k\ne i}$. At the first zero the two contributions from~$\sigma_i=\pm1$ are conjugates with difference~$\mathrm i q_i$. Thus
+\begin{equation*}
+ e^{\mathrm i T y_i}Z'(a+\mathrm i T y_{-i})=\mathrm i q_i/2\,.
+\end{equation*}
+The component of~$j$ still has a positive coordinate and its first zero occurs later. Differentiating the two contributions in the field at~$j$ and taking their difference gives, by induction,
+\begin{equation}\label{e:C2:3}
+ Z_{ij}(\mathrm i T y)=-q_i\Im m'_j(a+\mathrm i T y_{-i})<0\,.
+\end{equation}
+
+\emph{A first counterexample.} Suppose a zero with a real shift occurs earlier. Minimize~$0<r<1$ over this vertex count subject to
+\begin{equation*}
+ T(J,y)=1,\qquad Z_J(h+\ii r y)=0,\qquad J,y\ge0,\quad h\text{ real}.
+\end{equation*}
+The normalization is by scaling~$y$. Since $y_i\le\pi/2$ and $r\sum y_i\ge\pi/2$ by the phases of the summands, the infimum is positive. On a minimizing sequence pass to limits in~$y,r$ and in the compactified bonds.
+
+Contract each connected group of bonds tending to infinity, summing its~$y$ coordinates and its bonds to other groups. The reference functions~$Z_J(\ii t y)/Z_J(0)$ converge locally uniformly in complex~$t$ to those of the contracted graph, since nonconstant configurations on these groups have vanishing zero-field weight. By Lee--Yang all ray zeros are real. Hence the limit has first zero one by Hurwitz and evaluation at one. This argument includes the case of no contractions.
+
+Suppose a group~$A$ has at least two sites. In each graph of the sequence contract just~$A$. These smaller graphs have the same normalized limit, so eventually their first zeros exceed the corresponding~$r$. In the uncontracted graph, condition on each sign pattern~$\alpha$ on~$A$. With~$B=A^c$, the summands up to positive factors are
+\begin{equation*}
+ e^{\ii t y_A\cdot\alpha}\,Z_{J_B}(h_B+J_{B,A}\alpha+\ii t y_B),\qquad 0\le t\le r.
+\end{equation*}
+By induction they are nonzero. Their continuous arguments starting at zero increase in~$\alpha$, since the real-field derivatives of the argument of~$Z_{J_B}$ are the imaginary parts of its means. If the all-plus and all-minus arguments reached separation~$\pi$, a real field on the contracted site could balance the two moduli and give a zero, contradicting induction. Thus all terms lie in one open half-plane at~$r$, a contradiction.
+
+The bonds are therefore bounded. Any diverging real fields pin their sites after division by the exponential of the sum of their absolute values, giving real shifts on the remaining graph and a nonzero phase. Restriction and induction exclude a zero there. The minimum is attained, and the minimizing graph is connected by induction. It has at least two active sites by the phase bound.
+
+\emph{Varying one bond.} Use~$i,j$ from~\eqref{e:C2:3}. Write~$Z^0,Z^*$ for the partition function evaluated at the two zeros~$\ii y,h+\ii r y$. As $Z_i^*\ne0$ by fixing spin~$i$ and using induction, multiply the second function by a constant so~$Z_i^*=Z_i^0=\ii q_i$.
+
+Under a small change of the parameters restore the first zero by adding~$\ii d$ at~$i$ and the second by adding~$z$ there. Both corrections exist locally by the nonzero derivatives. When all other imaginary coordinates are kept in ratio~$r$, minimality gives
+\begin{equation}\label{e:C2:5}
+ \Im z-rd\ge0.
+\end{equation}
+Indeed, the restored reference zero remains first by simplicity. If the difference were negative, reducing the new reference coordinate at~$i$ to match the second one divided by~$r$ would strictly increase the first zero by implicit differentiation, since~$q_i>0$. Renormalization would reduce~$r$.
+
+Varying~$h_j$ in either direction gives $Z_j^*=\ii p_j$ with~$p_j$ real, since~$\partial_{h_j}z=-Z_j^*/Z_i^*$ has zero imaginary part. Increasing~$y_j$ in the reference and~$r y_j$ in the second problem gives $p_j\le q_j$, since the derivative in~\eqref{e:C2:5} is~$r(q_j-p_j)/q_i$.
+
+Now vary~$J_{ij}$ by~$\epsilon$ in both problems. Expanding the two exponentials using~$\sigma_i^2=1$ gives the exact shifts
+\begin{equation*}
+ \tan d=\frac{Z^0_{ij}\tanh\epsilon}{q_i+q_j\tanh\epsilon}=:x,
+ \qquad \tanh z=\ii\,\frac{Z^*_{ij}\tanh\epsilon}{q_i+p_j\tanh\epsilon}.
+\end{equation*}
+Both signs of~$\epsilon$ are allowed. The linear term of~\eqref{e:C2:5} forces $\Re Z^*_{ij}=r Z^0_{ij}$. Its quadratic coefficient is $rZ^0_{ij}(q_j-p_j)/q_i^2\le0$, so it vanishes and~$p_j=q_j$. Write $Z^*_{ij}=(r+\ii b)Z^0_{ij}$, $b$ real. Then
+\begin{align*}
+ \Im z-rd&=\Im\operatorname{arctanh}(\ii(r+\ii b)x)-r\arctan x\\
+ &=\tfrac13r(1-r^2+3b^2)x^3+O(x^5).
+\end{align*}
+This changes sign, contradicting~\eqref{e:C2:5}. We have proved nonvanishing.
+
+\emph{Sign of the imaginary mean.}
+
+It remains to prove~the sign in~\eqref{e:C2:1} on a connected component with~$y\ne0$. For any~$i$ let~$Z',a$ denote the deletion and incident couplings as above. By restriction and induction we can take continuous arguments starting from zero at~$t=0$. For a real shift~$h$ and~$0\le t<T$, the effective field at~$i$ has imaginary part
+\begin{equation*}
+ \theta_h(t)=t y_i+\tfrac12\big[
+       \arg Z'(h_{-i}+a+\mathrm i t y_{-i})
+      -\arg Z'(h_{-i}-a+\mathrm i t y_{-i})\big]\,.
+\end{equation*}
+
+The induction assertion gives~$\theta_h(t)>0$ for~$t>0$, since either~$y_i>0$ or a component with an active site touches~$i$. If~$\theta_h$ reached~$\pi/2$, a choice of the real field at~$i$ would set the effective real part to zero and contradict~\eqref{e:C2:1}. Thus the imaginary part of the hyperbolic tangent of this effective field is strictly positive. This supplies the remaining assertion and completes the proof.
+
+\subsection{Alignment in complex fields and the imaginary covariance inequality}\label{app:C3}
+
+For a finite ferromagnetic Ising graph with spins~$\pm1$ and~$J_{ij}\ge0$, write~$Z(z)$ for its partition function, $m_i(z)=\partial_i\log Z(z)$, and~$C_{ij}(z)=\partial_j m_i(z)$. The following inequalities hold at arbitrary frequencies~$v\in\mathbb R^V$.
+
+For real~$h,a$ with~$|h|\le a$ coordinatewise,
+\begin{equation}\label{e:C3:1}
+ \boxed{\quad
+ \left|\frac{Z(h+\mathrm i v)}{Z(h)}\right|
+ \le \left|\frac{Z(a+\mathrm i v)}{Z(a)}\right| .\quad}
+\end{equation}
+
+For nonnegative~$a$ with~$Z(a+\mathrm i v)\ne0$ this implies
+\begin{equation}\label{e:C3:2}
+ \Re m_j(a+\mathrm i v)\ge m_j(a)\,.
+\end{equation}
+
+At every pure imaginary field where~$Z(\mathrm i v)\ne0$,
+\begin{equation}\label{e:C3:3}
+ C_{ij}(\mathrm i v)\ge C_{ij}(0)
+\end{equation}
+entrywise. The covariance is real by reversal.
+
+\subsubsection*{Proof}
+
+By the boundary case of Lee--Yang~\cite[Lemma~2.2]{W}, on a connected graph of positive bonds~$Z(a+\mathrm i v)\ne0$ if~$a\ge0$ is nonzero.
+
+Induct for~\eqref{e:C3:1} on vertex count. The single-spin case follows from $|\cosh(a+\mathrm i v)/\cosh a|^2=1-\sin^2(v)/\cosh^2 a$. Use the product on disconnected graphs. Hence assume connectedness.
+
+First the induction hypothesis on smaller graphs gives~\eqref{e:C3:2} with an equality condition. Remove~$j$, let~$b=(J_{jk})_{k\ne j}$ and write~$Z'$ for the remaining partition function. Put
+\begin{equation*}
+ R=e^{-2(a_j+\mathrm i v_j)}
+       \frac{Z'(a_{-j}-b+\mathrm i v_{-j})}
+            {Z'(a_{-j}+b+\mathrm i v_{-j})}\,.
+\end{equation*}
+
+The denominator is nonzero by strict Lee--Yang on each component. Since~$|a_{-j}-b|\le a_{-j}+b$, induction gives
+\begin{equation*}
+ |R|\le R_0:=\frac{1-m_j(a)}{1+m_j(a)}\,.
+\end{equation*}
+
+For~$a\ne0$, $R_0<1$ by connectedness. The real part of $(1-R)/(1+R)=m_j(a+\mathrm i v)$ is therefore at least~$m_j(a)$, and equality forces~$R=R_0$, hence~$m_j(a+\mathrm i v)=m_j(a)$ including its imaginary part. For~$a=0$ use reversal.
+
+For fixed~$a,v$, the maximum modulus on the left of~\eqref{e:C3:1} occurs at a corner of the box~$|h|\le a$. The characteristic function is affine in the probability of spin plus at any one site when its real field alone varies. Apply convexity of the modulus successively.
+
+If~$a=0$ then~$h=0$ and the comparison is an equality. Thus take~$h=\epsilon a$ with fixed signs. Fix also one site~$k$ with~$a_k>0$ and its magnitude. Vary all other magnitudes in~$[0,\infty]$ and all phases on the torus. Maximize the ratio of the two moduli in~\eqref{e:C3:1}. The ratio extends continuously to the compactified domain. Infinite magnitudes pin their spins, with their phase factors having modulus one. In the reference every remaining component touches a plus pin, so the limiting denominator is nonzero by strict Lee--Yang. At finite magnitudes the fixed~$a_k$ suffices. At any pin the reduced signed fields are dominated in absolute value by the reduced positive ones, so induction rules out a ratio greater than one there.
+
+Suppose the maximum is greater than one. Its numerator is nonzero, and there must be some~$j\ne k$ with~$a_j>0$ and~$\epsilon_j\ne\epsilon_k$, by global reversal. Write
+\begin{equation*}
+ m=m_j(\epsilon a),\quad m_0=m_j(a),\qquad
+ z=m_j(\epsilon a+\mathrm i v),\quad z_0=m_j(a+\mathrm i v)\,.
+\end{equation*}
+
+Stationarity in~$v_j,a_j$ of the log ratio gives
+\begin{equation*}
+ \Im z=\Im z_0,\qquad \epsilon_j(\Re z-m)=\Re z_0-m_0=:c\,.
+\end{equation*}
+
+We have~$c\ge0$ by the smaller-graph comparison above. Using~$\partial_jm_j=1-m_j^2$, the second derivative in~$a_j$ is
+\begin{equation*}
+ m^2-\Re(z^2)-m_0^2+\Re(z_0^2)=2c(m_0-\epsilon_j m)\,.
+\end{equation*}
+
+The second factor is strictly positive. Indeed~$\epsilon_j\epsilon a\le a$ with strict inequality at~$k$, and covariance along any positive-edge path is strictly positive at finite fields. To see this, condition on the penultimate spin, use nonnegative conditional covariance and induct on path length. Strict one-edge covariance follows by conditioning on all other spins.
+
+At the maximum this second derivative is nonpositive. Hence~$c=0$. The equality case in the smaller-graph comparison gives~$z_0=m_0$, so~$z=m$ as well. Thus in both characteristic functions, the complex expectation at site~$j$ equals its real-field expectation. Changing the real field there by~$u$ multiplies numerator and denominator by the same factor~$\cosh u+m_j\sinh u$. The maximizing ratio is unchanged all the way to the pin~$a_j=\infty$, contradicting induction. This proves~\eqref{e:C3:1}. Differentiating~\eqref{e:C3:2} with~$a=t e_i$ at~$t=0+$ proves~\eqref{e:C3:3}.
+
+\subsection{Deleting a set in real and imaginary fields}\label{app:C4}
+
+Write~$G_J$ for the zero-field covariance. For~$v\ge0$ before the first zero along its ray, put
+\begin{equation*}
+ L_J(v)=-\log [Z_J(\mathrm i v)/Z_J(0)],\qquad
+ u_{J,j}(v)=\partial_{v_j} L_J(v)=-\mathrm i m_{J,j}(\mathrm i v)\,.
+\end{equation*}
+
+In this region $u_J(v)\ge0$, and~$L_J(v)$ is nonnegative and nondecreasing in the bonds and in~$v$. Indeed, the Taylor series of~$L_J$ converges absolutely in a polydisc containing~$v$ in its interior~\cite[Lemma~2.19(i)]{W}. Its terms of degree~$2k$ are obtained by contracting the signed cumulant in~\eqref{e:C1:1} against~$v^{\otimes 2k}/(2k)!$. The odd terms vanish. We can compare term by term, also after differentiation, since weakening bonds and decreasing~$v$ preserve the region by Section~\ref{app:C1} and~\cite[Lemma~2.16]{W}. For signed arguments connected to zero through positive partition functions we use the same real logarithm.
+
+We prove one comparison for both fields. Let $H_B(w)$ be either $L_B(w)$ or the real log moment
+$F_B(w)=\log[Z_B(w)/Z_B(0)]$. In the imaginary case take $v\ge0$ as above, and in the real case take any~$v\ge0$. For a target set~$T$, let~$B$ vary in the box of bond strengths between~$J$ and the graph with bonds incident to~$T$ removed. Write~$J-T$ for the induced graph on~$T^c$. Use only $\lambda\ge0$ supported on~$T$. In the imaginary case require also
+\begin{equation*}
+ Z_B(\ii(v-t\lambda))>0\qquad (0\le t\le1).
+\end{equation*}
+Call these pairs~$(B,\lambda)$ admissible. We claim
+\begin{equation}\label{e:C4:2}
+ \inf_{\lambda:\,(J,\lambda)\ {\rm admissible}}
+ H_J(v-\lambda)\le H_{J-T}(v_{T^c}).
+\end{equation}
+
+\emph{The sign at a stationary site.} Put $w=v-\lambda$ and $u=\nabla H_B(w)$. For an edge~$jk$ with~$u_j=0$,
+\begin{equation*}
+ \partial_{B_{jk}}H_B(w)=
+ \begin{cases}
+ C_B(w)_{jk}-G_B(j,k)\le0 &\text{in the real case},\\
+ G_B(j,k)-C_B(\ii w)_{jk}\le0 &\text{in the imaginary case}.
+ \end{cases}
+\end{equation*}
+These are the field comparison of Ding, Song and Sun and~\eqref{e:C3:3}, respectively.
+
+\emph{A finite-dimensional variational argument.} Fix $\epsilon>0$ and put
+\begin{equation*}
+ \Psi(B,\lambda)=H_B(v-\lambda)-\epsilon\sum_{e\sim T}B_e,\qquad b=H_J(v).
+\end{equation*}
+Here $e\sim T$ counts each edge incident to~$T$ once. Every~$(B,0)$ is admissible with $\Psi(B,0)\le b$ by monotonicity. The admissible sublevel $\Psi\le b+1$ is compact. For real fields this follows from uniform coercivity on the finite graph. For imaginary fields, along any admissible segment,
+\begin{equation}\label{eq:imagtangent}
+ \frac{\dd^2}{\dd t^2}L_B(v-t\lambda)\ge\lambda^\top G_B\lambda\ge\|\lambda\|_2^2
+\end{equation}
+by~\eqref{e:C3:3} and~$\lambda\ge0$. This bounds $\lambda$ since $\nabla L_B(v)$ is uniformly bounded. Convexity bounds the logarithm throughout the segment by the endpoint bounds, so its partition function stays uniformly positive in limits.
+
+Choose~$R$ larger than all multiplier coordinates on this sublevel. Write $\Pi_B,\Pi_\lambda$ for projections onto the bond box and $[0,R]^T$. Let~$D=\chi(\Psi)\nabla\Psi$ with a continuous cutoff $0\le\chi\le1$ equal to one up to~$b$ and zero from~$b+1$ on. Extend~$D$ by zero at inadmissible pairs. Compactness makes this extension continuous.
+
+For $m\ge1$, set $B_0=J$, $\lambda_m=0$. With a fixed small step~$\tau>0$, choose $x_k=(B_k,\lambda_k)$ satisfying, for $0\le k<m$,
+\begin{align*}
+ B_{k+1}&=\Pi_B\big(B_k+\tau D_B(x_k)\big),\\
+ \lambda_k&=\Pi_\lambda\big(\lambda_{k+1}-\tau D_\lambda(x_k)\big).
+\end{align*}
+Here $D_B,D_\lambda$ denote the two blocks of the vector field. Such a sequence exists by Brouwer's theorem applied to the simultaneous right sides on the product of the boxes of all unknowns.
+
+For $\Delta_k=x_{k+1}-x_k$ the two projection inequalities add to
+$\tau D(x_k)\cdot\Delta_k\ge\|\Delta_k\|^2$. If $D(x_k)=0$ this step is constant. Otherwise~$x_k$ is in the compact sublevel above, and $\|\Delta_k\|\le\tau\|D(x_k)\|$. Taylor's formula on a smooth neighborhood of that sublevel gives, uniformly for small~$\tau$,
+\begin{equation*}
+ \Psi(x_{k+1})-\Psi(x_k)\ge\frac{1}{2\tau}\|\Delta_k\|^2.
+\end{equation*}
+Starting at~$x_m$ and working backwards shows that all points are admissible with $\Psi\le b$, hence $\chi=1$. The sum of squared increments is bounded independently of~$m$. As $m\to\infty$, a subsequence of steps with vanishing increments converges to a pair satisfying
+\begin{equation*}
+ B=\Pi_B(B+\tau\nabla_B\Psi),\qquad
+ \lambda=\Pi_\lambda(\lambda-\tau\nabla_\lambda\Psi).
+\end{equation*}
+
+\emph{Identifying the limit.} At this pair $u_j\le0$ on~$T$, with equality if $\lambda_j>0$, since $\nabla_\lambda\Psi=-u_T$ and no upper constraint binds. If~$u_j=0$ on~$T$, every incident edge has strictly negative penalized derivative, hence strength zero. Thus every site with~$\lambda_j>0$ is isolated and has $w_j=0$ by the single-spin formula and admissibility. All remaining fields are nonnegative. The means~$u_j$ are therefore nonnegative by Griffiths or the positive-coefficient expansion above. All sites in~$T$ have zero mean and are isolated. The limiting value is $H_{J-T}(v_{T^c})$. Since $\Psi$ is nondecreasing along the steps and $B_0=J$, this bounds $\inf_\lambda\Psi(J,\lambda)$ from above. Letting $\epsilon\downarrow0$ proves~\eqref{e:C4:2}.
+
+In the imaginary case integrate~\eqref{eq:imagtangent} at~$J$ and use~\eqref{e:C4:2} to get
+\begin{equation}\label{e:C4:1}
+ 0\le L_J(v)-L_{J-T}(v_{T^c})\le
+    \sup_{\lambda\ge0,\ {\rm supp}\lambda\subset T}
+         \{\lambda^\top u_J(v)-\tfrac12\lambda^\top G_J\lambda\}\,.
+\end{equation}
+
+\subsection{The local magnetic radius from a weighted bilayer}\label{app:C5}
+
+Use the critical bulk estimates~$g(z)\asymp p_r=a_r/r^2$ at distance~$r\ge1$, $X_r=r^2 a_r,\ I_r=\sum_{|z|\le r}g(z)^2,\ D_r=I_r/a_r^2\asymp\log(2r)$.
+
+For the indicator~$f$ of any subset of a radius~$R$ cube in any finite subgraph of~$\Z^4$, with couplings in~$[0,\beta_c]$, we prove
+\begin{equation}\label{e:C5:1}
+ Z(\ii t f)>0\qquad(0\le t<T_R=c_0\sqrt{I_R/X_R^3}).
+\end{equation}
+By the first-zero comparison in Sections~\ref{app:C1} and~\ref{app:C4}, translate the cube to the origin, fill its support and enlarge the graph to an intact free cube~$V$ of radius at least~$(100+K+I_R^2)R$. Here~$K$ is the fixed padding factor from Section~\ref{app:A1}. Bounded radii admit a uniform width since the absolute phase of each summand is at most~$t|\operatorname{supp}f|$.
+
+\subsubsection*{Weights}
+
+Let~$C$ be the covariance on~$V$, $X=X_R,\ I=I_R$, and take
+\begin{equation*}
+ \psi_i=(1+|i|/R)^{-3/2},\qquad v_i=(1+|i|/R)^{-5/2}\,.
+\end{equation*}
+
+Use~$v$ also for the diagonal matrix, and~$C^{\circ 2}$ for the entrywise square. We use
+\begin{equation}\label{e:C5:2}
+ Cf\lesssim X\psi,\quad Cv\mathbf1\lesssim X\mathbf1,\quad
+ Cv\psi\lesssim X\psi,\quad
+ (CvCvC)_{ii}\lesssim Xv_i,\quad (C^{\circ 2}v)_i\gtrsim I\psi_i^2\,.
+\end{equation}
+
+The first estimate follows by the row bound and~$R^4 p_{|i|}$ beyond~$2R$. The second follows by summing~$C_0 X_b(R/b)^{5/2}$ over~$b=R,2R,\ldots$, using~$X_b\le(b/R)^2 X$. For the third use the second whenever~$\psi_j\le C_0\psi_i$. Otherwise~$d=|i|>2R,\ |j|\le d/2$, and the contribution is at most $C_0 p_d R^4(1+\log(d/R))\lesssim X\psi_i$.
+
+For the fourth estimate, the bulk triangle sum with both intermediate points in~$Q_b(0)$ is at most~$C_0 X_b\min(1,(b/|i|)^4)$. For~$|i|>2b$ use~$O(p_{|i|})$ for both outer factors and row sum~$O(X_b)$ for the middle. Otherwise, on largest distance~$l$ dyadic, two sides are comparable to~$l$, giving~$O(l^4p_l^2 X_l)$, summable up to~$C_0 X_b$.
+By nonnegativity and the triangle inequality for the bulk covariance norm,
+\begin{equation*}
+ \sqrt{(CvCvC)_{ii}}\lesssim
+ \sqrt X\sum_{b=R,2R,\ldots}(R/b)^{3/2}\min(1,(b/|i|)^2)
+              \lesssim \sqrt X\,\psi_i\le\sqrt{Xv_i}\cdot C_0\,.
+\end{equation*}
+
+Finally if~$|i|\ge R I^2$, the diagonal term alone gives~$v_i\ge I\psi_i^2$. Otherwise an entire radius~$R$ neighborhood has~$v_j\gtrsim v_i$ and sufficient free padding for the bulk lower comparison, giving the last bound of~\eqref{e:C5:2}.
+
+\subsubsection*{Exponential occupation}
+
+Let~$Q$ be the source component of~$x,y$ in two currents with sources~$xy,\varnothing$, using the component of~$x$ for repeated labels. We claim
+\begin{equation}\label{e:C5:3}
+ \sum_y C_{xy}f_y E^{xy,\varnothing}
+                 \exp\{c X^{-1}\sum_{j\in Q}v_j\}\le C_1 X\psi_x\,.
+\end{equation}
+
+Add vertical edges of strength~$\lambda v_i$ between two copies, with within- and cross-layer correlations~$A,B$, and normalized pressure factor $D_V=E^{\otimes2}\exp(\lambda\sum_j v_j\sigma_j\tau_j)$. Use~$D_{V-E}$ for the deletion graph. Switching gives
+\begin{equation*}
+ (A+B)_{xy}=C_{xy} E^{xy,\varnothing}
+        [\,e^{\lambda\sum_{j\in Q}v_j} D_{V-Q}/D_V\,]\,.
+\end{equation*}
+
+In the expansion over vertical marks they have even parity on every joint component for~$A$, and odd parity on the source component only for~$B$. Sum the resulting hyperbolic cosine and sine and expose that component, leaving two sourceless currents on its complement.
+
+By Lebowitz and the cooperative differential inequality for the full bilayer covariance $P'(\lambda)\le P(\lambda)\left(\begin{smallmatrix}0&v\\v&0\end{smallmatrix}\right)P(\lambda)$ entrywise, $A,B$ are bounded by the even and odd terms respectively in~$\sum_{k\ge0}\lambda^k(Cv)^k C$. Thus~$(A+B)f\lesssim X\psi$ for~$\lambda\le c_0/X$ by~\eqref{e:C5:2}. Also
+\begin{equation*}
+ \frac d{d\lambda}\log(D_V/D_{V-E})
+       \le 2\sum_{i\in E}(AvB)_{ii}\lesssim\lambda X\sum_{i\in E}v_i\,.
+\end{equation*}
+
+For the first inequality deletion at one site costs at most the product of the two correlations to it. This follows by deleting its whole double-sourceless component instead and using the rank-one expected loss. Restore previous deletions in each product. For the second, conjugate the two bounding series by~$\sqrt v$. Their product is $\sum_{k\ge0}(k+1)\lambda^{2k+1}(\sqrt v C\sqrt v)^{2k+3}$. The operator norm of~$\sqrt v C\sqrt v$ is~$O(X)$ by similarity to~$Cv$, so the product is bounded in quadratic order by $C_0\lambda(\sqrt v C\sqrt v)^3$. Divide diagonals by~$v_i$ and use~\eqref{e:C5:2}. Integrate up to~$c_0/X$, taking~$c_0$ small enough to keep half of the exponential, proving~\eqref{e:C5:3}.
+
+\subsubsection*{A single source and the imaginary field}
+
+Write $\Gamma_E(u)=\sup_{0\ne\mu\ge0\text{ on }E}(\mu\cdot u)^2/C(\mu,\mu)$, with value zero for~$E=\varnothing$. With~$D_j$ the~$j$-component in a fresh double-sourceless pair, we have
+\begin{equation}\label{e:C5:4}
+ I\Gamma_E(\psi)\lesssim
+                    \sum_j v_j P(D_j\cap E\ne\varnothing)\,.
+\end{equation}
+
+Indeed set $b_i^2=\sum_j v_j C_{ij}^2\gtrsim I\psi_i^2$, and~$Y_j=\sum_{i\in D_j}\mu_i/b_i$. Then $\sum_j v_j E Y_j=\sum_i b_i\mu_i$. By switching,
+$P(i,k\in D_j)= C_{ik}^2-E C_{V-D_j}(i,k)^2\le2C_{ik} C_{ij} C_{kj}$.
+Thus $\sum_j v_j E Y_j^2\le2 C(\mu,\mu)$ by Cauchy--Schwarz on~$j$. Another Cauchy--Schwarz with the hit indicators proves~\eqref{e:C5:4}.
+
+Let~$P\subset Q$ be the component in the \emph{first} current alone. Conditional on~$P$, its exterior in that current is sourceless. Adding the independent second current, the probability that~$j\notin Q$ is at most $\sqrt{P(D_j\cap P=\varnothing)}$, with the probability on the right taken over the fresh pair. Indeed each detailed avoiding shape has weight the geometric mean of the two weights for equal domains~$V,V$ and~$V-P,V-P$. Sum by Cauchy--Schwarz. This also handles~$j\in P$ by zero avoidance. Hence $P(j\in Q\mid P)\ge\tfrac12 P(D_j\cap P\ne\varnothing)$. By~\eqref{e:C5:4}, conditional Jensen and~\eqref{e:C5:3},
+\begin{equation}\label{e:C5:5}
+ \sum_y C_{xy}f_y E^{xy}\exp\{c_2(I/X)\Gamma_P(\psi)\}
+                              \le C_1 X\psi_x\,.
+\end{equation}
+
+For~$t\ge0$ below the first zero and~$\pi/2$, let $L_V=-\log(Z_V(\mathrm i t f)/Z_V(0))$ and $u_x=-\mathrm i m_x(\mathrm i t f)$. By~\eqref{e:C4:1}, $L_V-L_{V-P}\le\tfrac12\Gamma_P(u)$. We have
+\begin{equation}\label{e:C5:6}
+ 0\le u_x\le t\sum_y C_{xy} f_y
+                    E^{xy}\exp(L_V-L_{V-P})\,.
+\end{equation}
+
+Cancel the hyperbolic cosines in the parity expansion. The field gives each~$j$ an edge to an extra vertex, the ghost, of weight~$\mathrm i\tan(t f_j)$. Explore the open numerator from~$x$, testing unused incident edges in a fixed order with the ghost edge first, until the first occupied edge at the tip, and follow it. Remove all tested edges. Odd parity forces continuation up to arrival at the ghost. For a trajectory with final physical site~$y$, write~$A$ for all visited sites, $J'$ for the remaining physical graph. The last site cannot have been visited before. The untested edges carry even parity, and every visited site's ghost edge has been tested. Thus after division by the denominator and by~$\mathrm i$, the trajectory contributes its zero-field open-trail weight multiplied by
+\begin{equation*}
+ \tan(t f_y)\prod_{j\in A}\cos(t f_j)
+       \exp\{L_V-L_{J'}(t f\mathbf1_{A^c})\}\,.
+\end{equation*}
+
+The open-trail weight is the product of followed physical~$\tanh J_e$ times the ratio of the residual and original even physical parity sums. For each~$y$ with~$f_y>0$ these weights are precisely~$C_{xy}$ times the probabilities for the parity of an~$xy$-sourced single current stopped at its first visit to~$y$. Every completion has~$P\supseteq A$.
+All tested physical edges touch~$A$. Thus $L_{J'}(t f\mathbf1_{A^c})\ge L_{V-P}$ by the comparison under bond and field reduction in Section~\ref{app:C4}, with all residual sums positive by the first-zero comparison. The trigonometric factor is at most~$t f_y$, proving~\eqref{e:C5:6}.
+
+Under the tentative bound~$u_x\le2 C_1 t X\psi_x$ at all sites, the deletion cost is at most~$2 C_1^2 t^2 X^2\Gamma_P(\psi)$. For~$t\le c\sqrt{I/X^3}$ this is absorbed by~\eqref{e:C5:5}, and~\eqref{e:C5:6} improves the tentative bound by a factor of two. Start at zero using~$u'_x(0)=(Cf)_x$ and enlarge~$C_1$ if needed. Continuity gives the improved bound up to the stated endpoint or the first zero. Since~$L'_V=f\cdot u$ stays bounded, no zero can occur in this range. This proves~\eqref{e:C5:1}.
+
+Finally, for any real field~$h$ and allowed indicator~$f$, \eqref{e:C2:1} gives
+\begin{equation*}
+ \frac{\dd}{\dd t}\log|Z(h+\ii t f)|=-\sum_i f_i\Im m_i(h+\ii t f)\le0
+ \qquad(0<t<T_R).
+\end{equation*}
+This proves~\eqref{eq:M}.
+
+\section{Magnetic response and transfer between opposite faces}\label{app:D}
+
+We need an upper bound on the interaction of two fixed end layers, even when the transverse directions are periodic. We first estimate the response to positive fields on a separating surface. A transfer matrix then compares fixed end layers of opposite signs with layers of the same sign. The resulting bound~\eqref{e:D6:1} is also used to control variation of the mean in a box with a free face.
+
+\subsection{The positive magnetic separator inequality}\label{app:D1}
+
+Work on a finite graph with ferromagnetic couplings~$J$. For arbitrary fields~$u$, let $F_J(u)=\log Z_J(u)-\log Z_J(0)$. Suppose~$h_1,h_2\ge0$ have supports separated by a vertex set~$S$ disjoint from both. Put~$h=h_1+h_2$ and~$J^0$ equal to~$J$ with all edges incident to~$S$ deleted. Keeping isolated vertices in place, separation and Griffiths give
+\begin{equation}\label{e:D1:4}
+ \begin{aligned}
+ F_J(h)-F_J(h_1)-F_J(h_2)
+ &\le F_J(h)-F_{J^0}(h)\,,\\
+ F_{J^0}(h)&=F_{J^0}(h_1)+F_{J^0}(h_2).
+\end{aligned}
+\end{equation}
+
+Let~$m_i(u)$ be the one-spin mean in fields~$u$ on~$J$. For~$M\ge\max_{i\in S}2m_i(h/2)$ the dual bound is
+\begin{equation}\label{e:D1:5}
+ F_J(h)-F_{J^0}(h)
+ \le \sup_{\lambda\ge0,\ \operatorname{supp}\lambda\subset S}
+         \left(M\sum_i\lambda_i-F_J(\lambda)\right)\,.
+\end{equation}
+
+Indeed~\eqref{e:C4:2} for real fields gives $\inf_\lambda F_J(h-\lambda)\le F_{J^0}(h)$ since $h$ vanishes on~$S$. By the opposite-field form of Ding--Song--Sun, for~$0\le t\le1$,
+\begin{equation*}
+ m_i(h-t\lambda)-m_i(-t\lambda)\le 2m_i(h/2)\,.
+\end{equation*}
+
+Integrate against~$\lambda_i\,dt$ and sum. Spin reversal gives $F_J(h)-F_J(h-\lambda)\le M\sum_i\lambda_i-F_J(\lambda)$. Taking the supremum proves~\eqref{e:D1:5}.
+
+\subsection{Ghost avoidance, pin probabilities and the mixed-domain comparison}\label{app:D2}
+
+\subsubsection*{An identity for pinned spin probabilities}
+
+Represent a nonnegative field by bonds to an extra spin~$g$, the ghost, fixed at~$+1$. An odd number of physical current sources is completed by a source at~$g$.
+
+\begin{lemma} Let~$S$ be a deterministic vertex subset. Let~$D_g$ be the component of the ghost in the union of two independent sourceless currents with the same physical couplings and the same field~$h\ge0$. Write~$p_h^S$ for the distribution of the spins on~$S$ in one Ising sample. Then
+\begin{equation}\label{e:D2:1}
+ \mathbb P(D_g\cap S=\varnothing)
+ \le \left[\sum_\eta\sqrt{p_h^S(\eta)p_h^S(-\eta)}\right]^2
+ \le 4\mathbb P_h\left(\sum_{x\in S} f_x\sigma_x\le0\right)
+\end{equation}
+for every deterministic vector~$f$ supported on~$S$.
+\end{lemma}
+
+\begin{proof} For a subset~$A\subseteq S$, let~$A^+=A$ if~$|A|$ is even and~$A^+=A\cup\{g\}$ otherwise. Expand~$p_h^S(\eta)$ into the pin monomials~$2^{-|S|}\eta_A$ with normalized current source sets~$A^+$, and do the same with a second pin factor~$p_h^S(-\eta)$. Conditional on the uncolored labeled union~$H$, the sign of a summand with physical source sets~$A,B\subseteq S$ is
+\begin{equation*}
+ \eta_{\partial H\cap S}(-1)^{|B|}\,.
+\end{equation*}
+
+If~$S$ meets the ghost component, choose a simple labeled path from~$S$ to~$g$ using only the uncolored data. Switch colors on its strands. The source sets change only at its two endpoints, so the allowed source condition is preserved even when the path passes other sites of~$S$. The factor~$(-1)^{|B|}$ flips. The switch preserves the weight since the two colors have the same coupling on every physical and ghost edge. The path is unchanged by the switch, which cancels these terms in pairs.
+
+For the remaining terms, expose the detailed colored ghost component~$D$. Each color is sourceless on~$D$, since it has no source there except possibly~$g$, and a component has even total source parity. All counts crossing~$D$ vanish. If~$w_D$ is the probability of that detailed ghost component in the sourceless double-current law, the exterior current expansion gives the exact identity
+\begin{equation*}
+ p_h^S(\eta)p_h^S(-\eta)
+ =\sum_{D\cap S=\varnothing} w_D\,
+     p_{V\setminus D,0}^S(\eta)^2\,.
+\end{equation*}
+
+Here the exterior has no ghost, so its two pinned factors are equal by spin-flip symmetry. The normalization~$w_D$ contains both exterior sourceless partition sums. Summing square roots and using the triangle inequality in~$\ell^2$ indexed by the detailed components~$D$ gives at least~$\sqrt{\sum_D w_D}$. This proves the first inequality of~\eqref{e:D2:1}. For the second, split the sum over~$\{\sum_x f_x\eta_x\le0\}$ and its complement and apply Cauchy--Schwarz to each part. Under~$\eta\mapsto-\eta$, the complement becomes a subset of the first event. Each part is therefore at most the square root of the probability on the right. \end{proof}
+
+\subsubsection*{Applying the identity to a single source component}
+
+Use a finite box~$V=Q_R$, field~$h>0$, and an extra vertex~$g$ joined to every spin by a coupling~$h$. Its sign is fixed positive when observing the physical spins. By switching, the truncated correlation of~$0,y$ equals the normalized weight of a red~$0y$ current and a sourceless blue current with the joint component of~$0$ avoiding~$g$. This includes~$y=0$ by using the component rooted at~$0$. First expose just the red component~$P$ of~$0$, with no ghost. Its normalized weight is at most the corresponding zero-field one. Indeed the ratio~$Z_{V-P}(h)/Z_V(h)$ is decreasing in~$h\ge0$ by Griffiths, and no field edge occurs in the internal component.
+
+The remaining red and blue currents are sourceless on~$V-P,V$, respectively, with their ghost edges. For the joint component of the ghost to avoid~$P$, each detailed component shape must have all its occupied edges in the smaller graph. For such a shape its mixed-domain probability is the geometric mean of the same shape probabilities for two copies of the large graph and two of the small graph. This follows by factoring the exterior partition sums. By Cauchy--Schwarz its summed probability is at most the square root of the two-large-graph avoidance probability.
+
+In the pin identity take~$S=P\cap Q_{R/2}$ and~$0\ne f\ge0$ supported there. For~$R$ sufficiently large at fixed~$h>0$, the mean at each point of~$S$ is at least~$m(h)/2$ by free exhaustion and Griffiths. Along all real tilts of~$f$ its variance is at most the bulk~$G(f,f)$ by signed covariance comparison. Taylor's formula for the log moment and exponential Markov give
+\begin{equation*}
+ \Pr_h(f\cdot\sigma\le0)\le
+ \exp\{-m(h)^2\|f\|_1^2/(8G(f,f))\}\,.
+\end{equation*}
+
+Optimizing proves the bound~$2\exp[-c m(h)^2{\rm cap}(S)]$ for the mixed-domain avoidance factor. If~$S$ is empty the bound is automatic.
+
+To bound tails at a fixed positive field, keep a site of~$P$ at each integer distance up through~$|y|_\infty$, since~$P$ is connected. The means are at least~$\tanh h$ and the energy of the counting measure is at most~$C(1+|y|_\infty)$ by~$G(z)\lesssim(1+|z|)^{-2}$. This gives a summable exponential majorant uniform on compact positive field intervals.
+
+\subsection{Terminal charges, the wired mean and positive patch tests}\label{app:D3}
+
+Let~$m(h)$ be the infinite-volume mean at criticality in uniform field~$h$. Keep the scales~\eqref{eq:scales}. In particular, $\sum_{z\in Q_t}G(0,z)\asymp X_t$ and
+$\sum_{u\le 2t,\ u\ {\rm dyadic}}p_u X_u\lesssim I_t$
+by~\eqref{e:B1:5} and summation on dyadic shells.
+
+Put~$s(b)=\min\{t:p_t\le b^2\}$. We prove
+\begin{equation}\label{e:D3:1}
+\boxed{\quad m(h)^3/h\le C I_{s(m(h))}\qquad(0<h\le1).\quad}
+\end{equation}
+
+The exploration below uses a single current. When a label is marked, we assign it a mixture of equilibrium measures over all scales contributing to the stopping rule.
+
+By Appendix~\ref{app:A}, $a_t\le C$, $p_v/p_u\le(u/v)^2$ for~$v\ge u$, and
+\begin{equation}\label{e:D3:2}
+ G(x,y)\asymp p_{1\vee|x-y|_\infty}\,.
+\end{equation}
+
+\subsubsection*{Sparse prefixes retain the row}
+
+Work in a free cube~$V=Q_R$, $L$ the largest dyadic integer at most~$R/8$. Let~$D$ be an arbitrary set of vertices and~$H$ obtained by weakening edges incident to~$D$. A label~$i\in Q_{R/4}$ is called unmarked if
+\begin{equation}\label{e:D3:5}
+ \sum_{t\le L,\ t\ {\rm dyadic}}
+                  p_t\,{\rm cap}(D\cap Q_t(i))\le\epsilon\,.
+\end{equation}
+
+For each such label,
+\begin{equation}\label{e:D3:6}
+ \sum_{y\notin D} C_H(i,y)\ge c X_R\,,
+\end{equation}
+with the sum in~$V$. Take a large fixed dyadic~$K$, $l=L/(4K)$, and $F=|Q_l|^{-1}\sum_{Q_l(i)\setminus D}\sigma_y$. We can take~$R$ large. In the intact lattice $\langle\sigma_i F\rangle\ge c p_l$. Indeed, the counting measure gives
+\begin{equation*}
+ |D\cap Q_t(i)|\le C X_t\,{\rm cap}(D\cap Q_t(i))\,.
+\end{equation*}
+
+The removed row on shell~$t$ is at most $C X_t p_t {\rm cap}(D\cap Q_t(i))$ by~\eqref{e:D3:2}. Summing costs at most~$C\epsilon X_l$. The smallest scales are empty when~$\epsilon$ is small.
+
+Within~$Q_{Kl}(i)$ delete the sites of~$D$ in groups~$T_t$ at dyadic distances~$(t/2,t]$ from~$i$. The intact profile of~$F$ is at most~$C p_l$ by the bulk row bound. Hence~\eqref{e:A1:4} of Section~\ref{app:A1}, allowing the earlier deletions, bounds the loss of~$\langle\sigma_i F\rangle$ in each group by~$C p_l p_t{\rm cap}(T_t)$. Delete the outer boundary last. Both profiles there are~$O(p_{Kl})$ and its capacity is~$O(1/p_{Kl})$, so this costs~$O(p_{Kl})$. Taking~$K$ large and then~$\epsilon$ small retains at least~$c'p_l$. The remaining interior is a subgraph of~$H$. This proves~\eqref{e:D3:6}.
+
+\subsubsection*{Charging over all contributing scales}
+
+For~$x\in V$ and the component~$P$ of~$x$ in a single~$xy$-sourced current, put~$d(q)=\min\{d:p_d\le c_0/q\}$, with~$c_0>0$ small and~$q\ge1$. Then
+\begin{equation}\label{e:D3:7}
+ \boxed{\quad
+  \sum_{y\in Q_{R/4}} C_V(x,y)\,
+  \Pr_V^{xy}\big({\rm cap}(P\cap Q_{R/2})\le q\big)
+               \le C q I_{d(q)}.\quad}
+\end{equation}
+
+Follow a parity exploration, choosing the unknown terminal~$Y$ in all of~$V$ with weights~$C_V(x,y)$. At each tip~$w$, make the charging decision described below before testing whether~$w=Y$, including at the last tip. Stop the path when the test succeeds. Otherwise inspect incident edges in fixed order to the first odd edge, remove the inspected edges and follow that odd edge. Just before testing the current tip~$w$, let~$D$ be all earlier tested tips and~$H$ the uninspected graph. The weight of the inspected parities is common to all still possible terminals. Summing the parity weights on~$H$, whose remaining sources are~$w\triangle Y$ in the singleton convention, gives the posterior
+\begin{equation*}
+ \pi_i=\mathbf1_{i\notin D}C_H(w,i)\big/\sum_{y\notin D} C_H(w,y)\,.
+\end{equation*}
+
+For unmarked labels~$W$ in \emph{any} cube of radius~$u$, one has~$\pi(W)\le C X_u/X_R$. Indeed apply the positive-test inequality~\eqref{e:A1:10} of Section~\ref{app:A1},
+\begin{equation*}
+ \sum_{i\in W} C_H(w,i) C_H(i,y)
+          \le 2 C_H(w,y)\max_{j\in W}\sum_{i\in W}C_H(j,i)\,,
+\end{equation*}
+sum over~$y\notin D$, and use~\eqref{e:D3:6}. Only the dimension-independent one- and two-mark switching statements enter this inequality.
+
+Set~$D^+=D\cup\{w\}$. Stop all charging permanently before the first step with~${\rm cap}(D^+\cap Q_{R/2})>q$. Otherwise mark each previously unmarked interior label~$i$ failing~\eqref{e:D3:5} for~$D^+$. For each scale~$t$ write
+\begin{equation*}
+ A_{i,t}=D^+\cap Q_t(i),\quad e_{i,t}=p_t{\rm cap}(A_{i,t}),\quad
+ \nu_i=\frac{\sum_{t\le L,\ t\ {\rm dyadic}} e_{i,t}\nu_{i,t}}
+                 {\sum_{t\le L,\ t\ {\rm dyadic}}e_{i,t}}\,.
+\end{equation*}
+
+Here~$\nu_{i,t}$ is the equilibrium probability on~$A_{i,t}$, omitting empty sets. Put mass~$\pi_i$ on~$\nu_i$. The denominator exceeds~$\epsilon$. The set~$A_{i,t}$ need not contain the present tip. All these sets are on the explored path inside~$Q_{R/2}$.
+
+For any two marked labels~$i,j$, possibly at different times, put~$d=1\vee|i-j|_\infty$. Then
+\begin{equation}\label{e:D3:8}
+ \langle\nu_i,G\nu_j\rangle\le C p_d\,.
+\end{equation}
+
+For the pairs of scales both below~$d/4$, use separation and~\eqref{e:D3:2}. For scales~$t\ge d/4$ on the first side the potential of~$\nu_{i,t}$ everywhere is bounded by~$C/{\rm cap}(A_{i,t})$. This follows by first variation on its support and by moving each external point to its nearest support point in~\eqref{e:D3:2}. Multiplying by its mixture coefficient gives a bound~$C p_t/\epsilon$ against the entire opposite probability. The dyadic sum of~$p_t$ from~$d/4$ upward is~$O(p_d)$. Interchanging the sides covers all remaining pairs. This cancellation is what saves the additional logarithm.
+
+Write~$\nu$ for the sum of the charges and~$Z=\|\nu\|_1$. Its support has capacity at most~$q$ by nesting. By the tower property~$E Z=\Pr(Y\text{ is marked})$, since each label is marked at most once and its mass is its conditional terminal probability at that decision. An interior terminal with~${\rm cap}(P\cap Q_{R/2})\le q$ must be marked by its terminal test, since its singleton then violates~\eqref{e:D3:5}. Conditional on any prefix, the expected charge now or later for labels in any currently specified set is at most its current posterior probability, by the same tower property.
+
+Order pairs by marking time. Contributions to the energy from~$d\ge d(q)$ are at most~$Z^2/(2q)$ by~\eqref{e:D3:8} and the small choice of~$c_0$. For the nearer pairs, condition on the earlier prefix, which determines~$i$, and apply the posterior bound in cubes about~$i$, restricted to the labels unmarked just before this step. The expected interaction per unit of earlier mass, including simultaneous charges, is at most
+\begin{equation*}
+ \frac C{X_R}\sum_{u\le 2d(q),\ u\ {\rm dyadic}}p_u X_u
+                      \le C I_{d(q)}/X_R\,.
+\end{equation*}
+
+Since $Z^2/q\le\langle\nu,G\nu\rangle$, it follows that~$E Z^2\le C q I_{d(q)} E Z/X_R$. Jensen and the initial endpoint normalizer at most~$C X_R$ prove~\eqref{e:D3:7}.
+
+\subsubsection*{The field integral}
+
+At fixed~$h>0$, take~$R$ large so all means on~$Q_{R/2}$ in~$V$ are at least~$m(h)/2$. By Section~\ref{app:D2}, exposing the single red source component bounds the truncated correlation at~$0,y$ by its zero-field source weight integrated against
+\begin{equation*}
+ C\exp[-c m(h)^2 {\rm cap}(P\cap Q_{R/2})]\,.
+\end{equation*}
+
+Let~$m_V(h)$ denote the mean at zero in the free cube. Its derivative is the sum of the truncated correlations. For~$y\in Q_{R/4}$ the indicated capacity is at least one. Integrate~\eqref{e:D3:7} over the threshold~$q$ and discard the tail outside~$Q_{R/4}$ in the limit by Section~\ref{app:D2}. With~$m=m(h)$, $s=s(m)$, this gives
+\begin{equation*}
+ \limsup_{R\to\infty} m'_{V}(h)
+ \le C m^2\int_1^\infty e^{-c m^2q}q I_{d(q)}\,\dd q
+ \le C I_s/m^2\,.
+\end{equation*}
+Indeed~$d(q)\le C(1+m\sqrt q)s$ by amplitude monotonicity, so $I_{d(q)}\le C I_s[1+\log(1+m\sqrt q)]$ by the dyadic increment bound. Choose $0<h'<h$ with $m(h')=m/2$, possible by continuity. By GHS,
+\begin{equation*}
+ m_V(h)-m_V(h')\le (h-h')m'_V(h').
+\end{equation*}
+Pass to the limit and use $s(m/2)\le 2s(m)$ to get $m/2\lesssim h I_s/m^2$, proving~\eqref{e:D3:1}.
+
+\subsubsection*{The wired mean and the positive patch test}
+
+Let~$w(r)$ be the mean at the center of~$Q_r$ with plus exterior. We shall prove
+\begin{equation}\label{e:D3:9}
+ w(r)\le C U_r,\qquad U_r=\sqrt{I_r/X_r},\qquad U_r^2/p_r\asymp D_r\,.
+\end{equation}
+
+Let~$F_r$ be the sum on~$Q_r$ in a free cube with sufficiently large fixed padding, so $S_r=\Var(F_r)\asymp r^4 X_r$ by Section~\ref{app:A1}. Put $h_r=c U_r/X_r\le T_r$. By Lee--Yang the polynomial $P$ in $\E e^{hF_r}=e^{-h|Q_r|}P(e^{2h})$ has roots $e^{2\ii t_j}$, counted with multiplicity, where $T_r\le |t_j|\le\pi/2$ by~\eqref{e:C5:1}. Logarithmic differentiation, taking real parts, and $\sin^2t_j\gtrsim T_r^2\ge h_r^2$ give
+\begin{align*}
+ S_r&=\sum_j\frac{1}{\sin^2t_j},\\
+ \left.\frac{\dd}{\dd h}\log\E e^{hF_r}\right|_{h=h_r}
+ &=\sum_j\frac{\sinh(2h_r)}{2(\sinh^2 h_r+\sin^2t_j)}
+ \gtrsim h_r S_r.
+\end{align*}
+
+Thus the average mean on~$Q_r$ is at least~$c' U_r$. Translate a site attaining this average to each site of a target patch of radius~$r$, and enlarge both the free cube and the constant-field support by fixed factors. Griffiths gives at least this mean throughout the patch. The relative entropy at fraction~$\theta\in[0,1]$ of the enlarged tilt is at most $C\theta^2 h_r^2 r^4 X_r\le C\theta^2 D_r$ by covariance domination. GHS gives at least~$\theta c' U_r$ in mean. Therefore for the log moment~$F(\lambda)$ of any ambient graph containing the enlarged free patch, Griffiths and entropy duality give
+\begin{equation}\label{e:D3:11}
+ \sup_{\lambda\ge0,\ {\rm supp}\lambda\subset{\rm patch}}
+       \{M\|\lambda\|_1-F(\lambda)\}\le C M^2/p_r
+                       \qquad(0\le M\le c' U_r)\,.
+\end{equation}
+
+To prove the upper wired estimate, consider record radii for~$w(r)/U_r$. If these ratios are unbounded, let~$W=w(r)$, $W'=w(\lfloor r/20\rfloor)$ at such records, so~$W'\le C W$. Take a free cube of radius~$r/2$, field~$b$ from the plus wall and field~$l$ on~$Q_{r/8}$ of strength~$h$ chosen by~$m(h)=W/2$. Then
+\begin{equation}\label{e:D3:12}
+ F(b+l)-F(b)-F(l)\ge c r^4 hW
+                            \ge c r^4 W^4/I_{s(W/2)}
+\end{equation}
+by~\eqref{e:D3:1}. Indeed, as the field on the inner cube goes from zero to~$h$, the mean at each of its sites with the plus wall is at least~$W$ by inclusion in a translated wired cube of radius~$r$, and with free boundary it is at most the bulk~$m(h)=W/2$. On the separating shell at radius~$r/4$ the means in the midpoint field are at most~$W'$. Take the largest dyadic~$t\le c_1r$ with~$2W'\le c' U_t$, choosing~$c_1$ for the padding in~\eqref{e:D3:11}. Such a scale exists for large~$r$ by~$w(r)\to0$. At records with unbounded ratio the largest allowed dyadic scale fails the test, so~$U_t\asymp W'\asymp W$ by failure at~$2t$. In particular~$s(W/2)\le Ct$, since~$p_t\le C U_t^2$. Cover the shell by~$C(r/t)^3$ patches. Assign each shell site to one patch. By FKG, $F(\sum_j\lambda_j)\ge\sum_j F(\lambda_j)$ for nonnegative patch fields, so the dual costs add as upper bounds. By~\eqref{e:D1:4}--\eqref{e:D1:5} and~\eqref{e:D3:11}, the left side of~\eqref{e:D3:12} is at most~$C(r/t)^3 W^2/p_t$. Consequently
+\begin{equation*}
+ r W^2\le C I_t/(a_t t)\asymp t U_t^2\le C' t W^2\,.
+\end{equation*}
+
+Thus~$r\le C't$, contradicting an unbounded~$W/U_r$.
+
+\subsection{Monotonicity under transverse double covers}\label{app:D4}
+
+Let~$G$ be a finite ferromagnetic Ising graph and~$\widetilde G$ any two-sheeted cover. Couplings are lifted from~$G$. For site fields~$h$ use their identical lift on both sheets and write
+\begin{equation*}
+ D(h)=2\log Z_G(h)-\log Z_{\widetilde G}(\widetilde h)\,.
+\end{equation*}
+
+For nonnegative fields~$l,r$,
+\begin{equation}\label{e:D4:2}
+ D(l-r)\ge D(l+r)\,.
+\end{equation}
+
+In particular if end faces carry prescribed constant signs and~$K=\log Z_{++}-\log Z_{+-}$, then
+\begin{equation}\label{e:D4:3}
+ K(\widetilde G)\ge 2 K(G)\,.
+\end{equation}
+
+Thus transverse doubling in Section~\ref{app:D6} incurs no additive error, including when the thickness is much larger than the transverse periods. For a power of two~$k$, doubling all three transverse periods repeatedly gives~$K_j(P)\le k^{-3}K_j(kP)$.
+
+\subsubsection*{Proof}
+
+Choose a labeling of the two lifts of every vertex. Write~$\tau_e=-1$ if the lifts of the edge cross and~$+1$ otherwise. Fold the two spins at every vertex by their agreement set~$A$, and set~$B=V(G)\setminus A$. On~$A$ the two spin labels coincide. On~$B$ they are opposite. Edges between the sets give zero total energy. On~$A$ the induced couplings are~$2J_e$ and the fields~$2h$, independent of the sheet permutation. On~$B$ the field cancels and the couplings are~$2\tau_e J_e$ in the cover, $2J_e$ in two separate copies.
+
+Write~$Z_A(2h)$ and~$Z_B(0)$ for the induced ferromagnetic spin sums at the doubled couplings, with the indicated fields. Denote the signed-bond spin sum on~$B$ by~$Z_B^\tau(0)$. Accordingly
+\begin{equation*}
+ e^{-D(h)}=\mathbb E_{\pi_h} S(A),\qquad
+ S(A)=\frac{Z_B^\tau(0)}{Z_B(0)},\qquad
+ \pi_h(A)\propto Z_A(2h) Z_B(0)\,.
+\end{equation*}
+
+The following three monotonicities prove the claim.
+
+\begin{itemize}
+\item $S(A)$ increases with~$A$. The signed-to-unsigned partition ratio on~$B$ is the probability in the ordinary zero-field FK model with cluster weight two that the occupied graph has no cycle of negative sign product. This follows by expanding each factor as $e^{-2J_e}[1+(e^{4J_e}-1)\mathbf1_{\sigma_u=\tau_e\sigma_v}]$. An incompatible cycle has no valid signs, and each compatible component has exactly two. The compatibility event is decreasing in the edges. Passing to a larger~$B$ turns on additional bonds, which increases the FK law by stochastic monotonicity.
+
+\item For~$f\ge0$ the law~$\pi_f$ is FKG. Indeed, use normalized spin sums and keep missing vertices isolated. The logarithm of the partition function is increasing in all nonnegative fields and couplings by Griffiths, and has nonnegative mixed derivatives by the second Griffiths inequality. Enabling a new vertex turns on its field and edges to already enabled vertices. Its increment is therefore increasing in the current set. Both log partition factors are supermodular, including after complementation.
+
+\item The ratio~$Z_A(2l-2r)/Z_A(2l+2r)$ is decreasing in~$A$. Attach two terminal spins to~$A$ with couplings~$2l,2r$ and no external fields. The ratio equals~$(1-c_A)/(1+c_A)$, where~$c_A$ is the correlation of the two terminals. Enlarging~$A$ only adds ferromagnetic edges, so Griffiths increases~$c_A$. This argument includes coincident field supports.
+\end{itemize}
+
+By FKG an increasing~$S$ has nonpositive covariance with this decreasing ratio under~$\pi_{l+r}$. Reweighting therefore gives~$e^{-D(l-r)}\le e^{-D(l+r)}$, proving~\eqref{e:D4:2}. Taking fields to infinity on the two prescribed faces proves~\eqref{e:D4:3}. The divergent field factors cancel in each cover ratio.
+
+\subsection{Analytic propagation of the opposite-sign transfer entry}\label{app:D5}
+
+For a cylinder with transverse three-dimensional torus~$\Sigma$, let~$D$ be diagonal with entries $\exp(\frac12\beta_c\sum_{ij\in E(\Sigma)}x_ix_j)$. The symmetric transfer matrix is
+\begin{equation*}
+ U=\lambda^{-1}D
+ \begin{pmatrix} e^{\beta_c}&e^{-\beta_c}\\e^{-\beta_c}&e^{\beta_c}\end{pmatrix}^{\otimes |\Sigma|}D\,,
+\end{equation*}
+where~$\lambda$ is the Perron eigenvalue before normalization. It is positive definite. Write~$v$ for its positive unit Perron vector, and~$+,-$ for the constant profiles. Set
+\begin{equation*}
+ A_j=\log\frac{(U^j)_{++}}{v(+)^2},\qquad
+ B_j=-\log\frac{(U^j)_{+-}}{v(+)^2}\,.
+\end{equation*}
+
+Thus~$K_j=A_j+B_j$. Both quantities are nonnegative and nonincreasing by spectral positivity and attractiveness of the stationary Perron chain, respectively.
+
+In fact~$P(x,y)=U(x,y)v(y)/v(x)$ has stationary law~$v^2$. It is increasing as a kernel by boundary monotonicity on finite cylinders followed by the Perron limit at the far end. Consequently~$P^j(+,-)$ increases to~$v(-)^2=v(+)^2$. The diagonal assertion follows by expanding~$U^j-vv^\top$ in eigenvectors.
+
+Uniformly for integers~$k\ge2$,
+\begin{equation}\label{e:D5:2}
+ K_n(P)\le Ck[1+A_{\lfloor n/4\rfloor}+K_{kn}(P)]
+\end{equation}
+whenever the bracket is at most~$cn/k$, with absolute constants.
+
+Indeed let~$a=n/4$, $J=A_{\lfloor a\rfloor}$ and
+\begin{equation*}
+ f(z)=e^{-J}(U^z)_{+-}/v(+)^2\,.
+\end{equation*}
+
+The positive spectrum and spin symmetry give~$|f|\le1$ in~$\Re z\ge a$. At every integer~$t\in[n/2,n]$,
+\begin{equation*}
+ |f(t)|\le e^{-J-B_n}\,.
+\end{equation*}
+
+Choose~$q\le n/8$ roughly equally spaced integer nodes~$t_i$ in this interval. For the half-plane Blaschke factors
+\begin{equation*}
+ b_i(z)=\frac{z-t_i}{z+t_i-2a}\,,
+\end{equation*}
+the interpolation polynomial in these factors
+\begin{equation*}
+ L(z)=\sum_i f(t_i)
+       \frac{\prod_{j\ne i}b_j(z)}
+            {\prod_{j\ne i}b_j(t_i)}
+\end{equation*}
+has norm at most~$e^{Cq-J-B_n}$. This follows from node separation and the factorial product of distances from each node. Divide~$f-L$ by~$\prod_i b_i$ and use the maximum principle. At~$kn$ this gives
+\begin{equation*}
+ e^{-J-B_{kn}}\le e^{-cq/k}+2e^{Cq-J-B_n}\,.
+\end{equation*}
+
+Taking $q=\lceil C_1k(1+J+B_{kn})\rceil$ proves~\eqref{e:D5:2}, including its size condition.
+
+\subsection{The cylinder pressure and the cost of opening a period}\label{app:D6}
+
+Write~$K_j(P)=A_j+B_j$ in the notation of Section~\ref{app:D5} when the three periods are comparable to~$P$, with fixed aspect bounds.
+
+For each fixed~$\gamma>0$ we show
+\begin{equation}\label{e:D6:1}
+ \boxed{K_j(P)\le C_\gamma D_P\qquad(j\ge\gamma P).}
+\end{equation}
+
+Use the shell estimate~\eqref{e:A3:2} of Section~\ref{app:A3} for the estimates below.
+
+\subsubsection*{Uniform control when the axis is long}
+
+The comparison of Section~\ref{app:D4} applies on a finite cylinder with free axial ends. Insert nonnegative fields on two layers distance~$j$ apart. The midway-layer means are at most~$w(\lfloor j/5\rfloor)$, uniformly in the transverse periods. Indeed, repeatedly double the transverse periods and lift the fields until a field-free cube fits. To see that doubling increases each mean, apply~\eqref{e:D4:2} at~$l=h\ge0$ and~$r=t e_i$ for~$t\ge0$. Differentiation from the right at zero gives
+\begin{equation*}
+ 0\ge \partial_i D(h)
+ =2m_i^G(h)-m^{\widetilde G}_{i,1}(\widetilde h)-m^{\widetilde G}_{i,2}(\widetilde h)\,.
+\end{equation*}
+The two lifted means coincide by sheet symmetry. Once the cube fits, condition outside it and dominate its law by plus boundary conditions.
+
+For~$j\ge\gamma P$, the midpoint means are bounded by~$C_\gamma U_P$ by~\eqref{e:A3:2} and~$I_j/I_P\lesssim1+\log(j/P)$ for~$j\ge P$. On the original cylinder, use the magnetic separator dual on the midway layer. Cover it by boundedly many patches of radius~$\eta P$ with their enlarged clean neighborhoods, for~$\eta=\eta(\gamma)$ small enough that twice the mean bound is below the threshold~$c U_{\eta P}$ in~\eqref{e:D3:11} of Section~\ref{app:D3}. Indeed~$U_P/U_{\eta P}\lesssim\eta^{(1+\delta)/2}\sqrt{1+\log(1/\eta)}$ by~\eqref{e:A3:2} and the bubble bounds. Use $M=2w(\lfloor j/5\rfloor)\lesssim U_j$. Sum the patch costs using FKG, pin the two layers plus, and take the stationary limit. For the two profiles~$S,T$, the limit of the logarithmic interaction is $\log[\Pr(S=T=+)/(\Pr(S=+)\Pr(T=+))]=A_j$, so
+\begin{equation}\label{e:D6:3}
+ A_j\lesssim_\gamma U_j^2/p_P
+ \lesssim_\gamma D_P (1+\log_+(j/P))(P/j)^{1+\delta}
+                 \qquad(j\ge\gamma P)\,.
+\end{equation}
+
+\subsubsection*{Two applications of analytic propagation}
+
+By Section~\ref{app:B1}, $D_P\lesssim\log(eP)$. In particular~\eqref{e:D6:3} gives~$A_{kn}=o(1)$ uniformly for~$n\ge\gamma P$ and~$k=\lceil\log^5(eP)\rceil$. Since~$U^{kn}-vv^\top$ is positive semidefinite, spin symmetry gives $|e^{-B_{kn}}-1|\le e^{A_{kn}}-1$. Hence~$K_{kn}\le C$ at these lengths.
+
+Apply~\eqref{e:D5:2} of Section~\ref{app:D5} with this~$k$. The bracket is~$O_\gamma(\log(eP))$ by~\eqref{e:D6:3} at one quarter the distance and the preceding estimate. Hence the size condition holds for large~$P$, and $K_n(P)\lesssim_\gamma\log^6(eP)$.
+
+Next fix a large power of two~$k$. Section~\ref{app:D4} in all three transverse directions gives~$K_{kn}(P)\le k^{-3}K_{kn}(kP)$, with every period scaled by~$k$. The preliminary bound ensures that~\eqref{e:D5:2} of Section~\ref{app:D5} applies at every successive enlargement once~$P$ is large. Consequently
+\begin{equation*}
+ K_n(P)\le C_\gamma kD_P+C k^{-2}K_{kn}(kP)\,.
+\end{equation*}
+
+Choose~$k$ so large that~$Ck^{-2}<1$. The preliminary polylogarithmic bound makes the remainder tend to zero upon iteration. By~\eqref{e:B1:34}, $D_{k^mP}\asymp\log(2k^mP)\lesssim D_P(1+m\log k)$, so the total cost is bounded by
+\begin{equation*}
+ C_\gamma kD_P\sum_{m\ge0}(C k^{-2})^m(1+m\log k)\lesssim_\gamma D_P\,.
+\end{equation*}
+
+Bounded widths are absorbed using monotonicity in~$n$. This proves~\eqref{e:D6:1}.
+
+\subsection{The half-box estimate and reflection across a bisector}\label{app:D7}
+
+Write~$\alpha>1$ for the exponent of the lower growth bound on~$X_R/X_r$ in~\eqref{e:A3:2}. We apply the following estimate when a clean cube separates two nearby evaluation sites from all spatial variations of the applied field.
+
+\subsubsection*{A half-box with a free lower face}
+
+For a four-dimensional rectangular half-box of scale~$L$, keep the lower face free and put plus exterior on every other face. Let~$m(d,L)$ denote its mean at depth~$d\ge1$ above the free face, at distance at least~$cL$ from all plus faces. Then
+\begin{equation}\label{e:D7:3}
+ m(d,L)^2\lesssim U_L^2(d/L)^{\alpha-1}\,.
+\end{equation}
+
+Fixed aspect ratios are understood. For~$d\gtrsim L$ use the bulk wired estimate. For smaller~$d$, take a dyadic~$s\in[d,2d]$, and consider a second, smaller half-box with horizontal radius and height both~$l\asymp L$, centered horizontally at the chosen point, with~$l\le cL/8$. Assume~$2s\le l/4$. Tilt the patch~$A$ of all sites of depths in~$[s,2s)$ and tangential coordinates in the central half of this smaller box. The original mean is at most the mean at \emph{each} of these patch sites in the smaller box. Indeed translate the original point onto such a site, retaining the larger box with it. Extending downwards to the new free face can only increase the means by Griffiths, since the old free face has no field. Moving the other plus faces inward increases the means by boundary comparison. Here the bottom of the translated larger box has depth at least that of the smaller box's bottom since the target depth is at least~$d$.
+
+Put~$M_A=\sum_A\sigma_i$. Its free variance~$S$ in the smaller box is at most~$C L^3 s X_s$. Indeed, enlarge to the free half-space and use~\eqref{e:B1:24} of Section~\ref{app:B1} for the diagonal band with normalized profile $\mathbf1_{[s,2s)}/\sqrt{s X_s}$. This bounds the depth double sum of the tangentially summed covariance by~$C s X_s$. The finitely many smaller bands follow by translating them away from the surface to the first controlled band.
+
+For a positive field~$h$ from any one of the plus faces, and~$k=\lambda \mathbf1_A$, $\lambda>0$, put~$F(k)=\log[Z(k)/Z(0)]$. Then
+\begin{equation}\label{e:D7:4}
+ \lambda E_h M_A\le F(h+k)-F(h)
+       \le F(k)+\log\frac{Z(h+k)}{Z(h-k)}
+       \le \tfrac12 \lambda^2 S + C D_L\,.
+\end{equation}
+
+The first inequality is Jensen, the second follows from~$F(h-k)\le F(h)+F(k)$ by FKG, and the quadratic bound follows by GHS. For the last ratio attach two free terminal spins by couplings~$h$ and~$k$. Its logarithm is twice the effective coupling, hence monotone in all ferromagnetic bonds by Griffiths. Wire the full far face to the first terminal. In the coordinate perpendicular to that face wire the entire region on the near side of a plane containing~$A$ on its near side to the second terminal, keeping a separation of order~$L$ between the two fixed layers. This leaves an ordinary slab with no axial overhangs. Add periodic transverse bonds. Section~\ref{app:D6} bounds the resulting logarithm by~$C D_L$. This comparison applies to the upper face and to every tangential face separately. GHS subadditivity bounds the mean with all plus faces by the sum of those with each individual face field.
+
+Optimize~\eqref{e:D7:4} and divide by~$|A|\asymp L^3s$. This gives
+\begin{equation*}
+ m(d,L)^2\lesssim D_L X_s/(L^3 s)
+            \lesssim U_L^2(d/L)^{\alpha-1}\,,
+\end{equation*}
+which proves~\eqref{e:D7:3}.
+
+Let~$m_i$ denote the mean in a cube of radius~$R$ with intact bonds, zero field inside and arbitrary conditions outside. For sites in the central quarter differing only along one axis, reflect through their bisector in a clean box of radius~$cR$, centered on the bisector. For a site reflection condition on the separator spins and all the exterior. For a bond reflection subdivide each crossing edge into two edges of equal strength with product of hyperbolic tangents equal to the original hyperbolic tangent and condition on the subdivision spins. In both cases the two half-boxes, after reflection, have identical couplings. The separator fields are identical. Only the outer face fields can differ. By monotonicity we can first bound the two exterior patterns by all plus and all minus. The common separator field can then be removed by the field comparison of Section~\ref{sec:tools}. Thus the bound is twice~\eqref{e:D7:3} after taking a square root. A path of four coordinate segments gives
+\begin{equation*}
+ |m_i-m_j|
+            \lesssim U_R (|i-j|_2/R)^{(\alpha-1)/2}\,.
+\end{equation*}
+
+Use a slightly enlarged interior for the intermediate sites, and for macroscopic distances use the single-site exterior influence bound or shorten the coordinate segments.
+
+\section{Sharp free-surface estimates}\label{app:E}
+
+We estimate the covariance between opposite faces of a free slab. Section~\ref{app:B1} supplies a coarse comparison between distances from the boundary. To obtain the precise logarithmic power we need the leading constant both in the expected capacity of a patch and in one of its two responses. We first specify the scales and prove the coarse comparison used to establish those two estimates. The final iteration uses the small errors quantitatively.
+
+\subsection{Scales and bounds for the surface iteration}\label{app:E1}
+The estimate~\eqref{e:E1:4} below will follow from Sections~\ref{app:E3} and~\ref{app:E4}. Its error must decay as a power of the inverse logarithm of the intermediate scale.
+
+Use Section~\ref{app:B1}, in particular~\eqref{e:B1:24} and~\eqref{e:B1:31}--\eqref{e:B1:34}. Write~$g$ for the bulk covariance, $F$ for the free half-space covariance, $\mathcal F$ for its tangential sum, $H_r=d(r)/r$, $I_r=\sum_{|x|_\infty\le r}g(x)^2$, $p_r=H_r/r^2$ in this appendix, $h_r=g(2r e_1)$, and $\mathcal D(m,n)=d(m+n)-d(|m-n|)$. Write $t_i=2^i,L_i=[t_i,2t_i)\cap\mathbb Z$. This local convention changes~$p_r$ by at most a constant factor.
+By~\eqref{e:B1:33}--\eqref{e:B1:34}, $H_r$ is decreasing, $I_r\asymp H_r^2\log(2r)$, and both ratios across a fixed factor of scale are~$1+O(1/i)$ on~$L_i$. Define
+\begin{equation}\label{e:E1:2}
+ b_i=\sum_{s\in L_i}\frac{2sH_s h_s}{I_s}\lesssim\frac1i.
+ \qquad
+ \sum_{i=j}^{k-1}b_i\le\tfrac12\log\frac{I_{t_k}}{I_{t_j}}+C
+ \quad(k>j\ge1).
+\end{equation}
+To prove the second bound, set $m=t_j$, $n=t_k$ and use~\eqref{e:B2:1}. The error after multiplication by~$s/I_s$ is summable. Summation by parts and monotonicity of~$I_s$ give
+\begin{align*}
+ \sum_{i=j}^{k-1} b_i
+ &\le C+\sum_{s=m}^{n-1}\frac{s}{I_s}(A_{s-1}-A_s)\\
+ &\le C+\frac{mA_{m-1}}{I_m}+\sum_{s=m}^{n-1}\frac{A_s}{I_s}.
+\end{align*}
+The bubble summed over whole planes is
+$\widetilde I_s=A_0+2\sum_{l=1}^s A_l=I_s+O(H_s^2)$.
+Indeed, at transverse dyadic distance~$r\ge s$ the extra sum is $O(s a_s^2/r)$ by~\eqref{e:B1:5}. Thus replacing~$I_s$ by~$\widetilde I_s$ in the last sum costs $O(\sum_{s\ge m}1/(s\log^2 s))$. Now
+\begin{equation*}
+ \frac{A_s}{\widetilde I_s}
+ =\frac{\widetilde I_s-\widetilde I_{s-1}}{2\widetilde I_s}
+ \le\tfrac12\log(\widetilde I_s/\widetilde I_{s-1}).
+\end{equation*}
+Summing proves~\eqref{e:E1:2}. We also use concavity in the form
+\begin{equation*}
+ \mathcal D(m,s)\le 2mH_{s-m}
+                 \le 2mH_s(1+O(i^{-1}))\qquad(s\in L_i,\ s\ge2m)\,.
+\end{equation*}
+
+\subsubsection*{Form of the estimate needed}
+
+Take a fixed large dyadic cutoff~$M=2^J$. For~$a\ge M$ put
+\begin{equation*}
+ L(a,r)=\min(a,r)H_{\max(a,r)},\qquad
+ W_i(a)= L(a,t_i)
+   \sup_{l\ge J,\ r\in L_l} 2^{-\epsilon|i-l|}
+                           \frac{\mathcal F(a,r)}{L(a,r)}
+\end{equation*}
+with any fixed small~$\epsilon>0$. Thus the error estimate can use a geometrically weighted neighborhood of the band instead of the precise values. Let $M\le m\le n,\ m\in L_j,\ n\in L_k,\ x=m+M,\ y=n+M$. We will use the bounds
+\begin{equation}\label{e:E1:3}
+ \mathcal F(m,n)\le C L(x,y)+\sum_{i\ge J}\Delta_i(x,y),\qquad
+ \Delta_i(x,y)\le C\frac{t_i p_{t_i}}{I_{t_i}} W_i(x)W_i(y)\,.
+\end{equation}
+
+For~$j+4\le i\le k-2$ we prove in addition, for some fixed~$0<\delta<1$,
+\begin{equation}\label{e:E1:4}
+ \begin{split}
+ \Delta_i(x,y)&\le
+  (1+C i^{-\delta})\sum_{s\in L_i}
+     \frac{h_s}{I_s}\mathcal D(x,s)\,s
+                     \max_{r\in L_i}\frac{\mathcal F(r,y)}r\\
+ &\quad+C i^{-\delta}\frac{t_i p_{t_i}}{I_{t_i}} W_i(x)W_i(y).
+ \end{split}
+\end{equation}
+
+Constants are uniform in~$J$. We allow a fixed increase in the two band spacings, absorbing the bounded number of extra bands with~\eqref{e:E1:3}.
+
+For the folded set~$T$ take the deletion order from shallow to deep. First delete~$T$ below depth~$M$. At~$x,y$ the remaining covariance dominates~$\mathcal F(m,n)$ by simultaneous translation and Griffiths. The fully deleted mean is $\mathcal D(x,y)\lesssim L(x,y)$, using concavity also for comparable depths. This gives the first part of~\eqref{e:E1:3} with~$\Delta_i$ the expected cost per unit tangential area of the deletions in band~$L_i$. The second follows by the ordinary positive bilinear deletion estimate with earlier weakenings, as in~\eqref{e:B1:19} of Section~\ref{app:B1}, and the coarse capacity bound there. For each band take the tangential limit as at the end of Section~\ref{app:E4}. The successive deletions telescope directly at criticality. Local convergence to the fully deleted graph follows from the remote-boundary comparison in Section~\ref{app:B1}, and the summable free row dominates the tangential sum.
+
+The factor~$2$ in bilinear deletion cancels the factor~$1/2$ in the expected capacity in Section~\ref{app:E2}. In the leading term of~\eqref{e:E1:4}, the response from~$x$ is replaced by its reflected bulk expression.
+
+The crude bound
+\begin{equation}\label{e:E1:5}
+ \mathcal F(m,n)\lesssim_\nu L(m,n)(n/m)^\nu
+                   \qquad(1\le m\le n)
+\end{equation}
+holds for every~$\nu>0$. To see it, use the clean mean value inequality at depth~$n$ with radius~$cn$, summing in the three tangential coordinates. When the two depths are close, split off tangential distances at most~$2cn$, with total~$O(nH_n)$ by the bulk estimate and dyadic summation. The other terms are bounded by~$C/n$ times the row summed over the neighboring depths. Average simultaneous translations by~$0,\ldots,m-1$, which only increase the entries. This bounds the result by~$C/(mn)$ times band sums over a bounded number of neighboring bands. Apply~\eqref{e:B1:24} with exponent arbitrarily close to~$1/2$ and use slow variation of~$H$. The finitely many smaller depths are handled by simultaneous translation.
+
+\subsection{The coefficient in the expected capacity of a folded patch}\label{app:E2}
+
+Use the critical four-dimensional bulk covariance~$g$, half-space~$H$, site reflection~$x\mapsto x'$, free covariance~$F$, and folded plane-connected set~$T$ of Section~\ref{app:B1}. We use its coarse~\eqref{e:B1:14}, \eqref{e:B1:15}, \eqref{e:B1:31}--\eqref{e:B1:34} and the critical spatial comparisons. Write
+\begin{equation*}
+ g_{xy}=g(x-y),\quad h_{xy}=g(x-y'),\quad h_x=h_{xx},\quad
+ K=G_{H-T},\quad I_r=\sum_{|v|_\infty\le r}g(v)^2\,.
+\end{equation*}
+
+With zero extension on~$T$, folding gives $P(x\in T)=h_x,\ E K_{xy}=g_{xy}-h_{xy}$. Write~$\ell=\log s$. For any fixed~$A>0$, let~$P$ be a rectangular cell at depths comparable to~$s$ with all sides between~$s/\ell^A$ and~$s$. Set~$N_P=|T\cap P|$, so~$E N_P=\sum_{z\in P}h_z$. For any random variable~$0\le V\le V_*$ with deterministic~$V_*$, the following holds for some~$\tau>0$.
+\begin{equation}\label{e:E2:1}
+ E[V\operatorname{cap}_F(T\cap P)]
+ \le \frac{E[V N_P]+O_A(\ell^{-\tau})V_*E N_P}{2I_s}\,.
+\end{equation}
+
+Capacity is $\sup_{0\ne\nu\ge0}|\nu|_1^2/F(\nu,\nu)$ on the indicated support, with value zero if it is empty.
+
+\subsubsection*{Folding with more labels}
+
+Write~$1_x=\mathbf1_{\{x\in T\}}$. For distinct~$z,w,t$ on one side put $A=\sigma_z\sigma_w,\ B=\sigma_{z'}\sigma_{w'},\ C=\sigma_t\sigma_{t'}$, reusing~$A$ locally. Then
+\begin{equation}\label{e:E2:2}
+ \begin{split}
+ \langle AB\rangle&=E[1_z1_w]+E K_{zw}^2\,,\\
+ \langle ABC\rangle&=E[1_z1_w1_t]+
+   E[1_t K_{zw}^2+1_z K_{wt}^2+1_w K_{zt}^2]\,,\\
+ \langle AC\rangle-\langle\sigma_z\sigma_{w'} C\rangle
+        &= E[1_t K_{zw}]-E[K_{zt}K_{wt}].
+ \end{split}
+\end{equation}
+
+For paired insertions, switch the two copies of each label in a plane-connected component along a path to the plane, chosen from the folded totals. The parity change at the fixed plane is even. Expose these components. The remaining two colors are independent on~$H-T$, giving the square of the moment of the surviving labels. For the last line, terms with~$w$ touching the plane cancel by the same switch. Parity on the complement forces~$z$ outside as well. When~$t$ is inside the plane-connected set, only the first assignment of~$z,w$ can survive, giving~$K_{zw}$. When~$t$ is outside, only the second can survive, giving~$K_{zt}K_{wt}$. All switches preserve folded totals. One may work in finite symmetric exhaustions and pass to limits.
+
+In particular, by Griffiths and Lebowitz applied to~$\langle AB\rangle$,
+\begin{equation}\label{e:E2:3}
+ 2 g_{zw}h_{zw}-E(g_{zw}-K_{zw})^2
+       \le P(z,w\in T)\le 2 g_{zw}h_{zw}+h_z h_w+h_{zw}^2\,.
+\end{equation}
+
+Obtain a three-mark bound by differentiating in the extra couplings~$J_{zw},J_{z'w'}$, at their actual strengths, possibly zero. One has
+\begin{equation*}
+ \langle ABC\rangle=2g_{zw}\langle AC\rangle-g_{zw}^2 h_t+
+       h_t\operatorname{Cov}(A,B)+
+       \partial_{J_{z'w'}}\partial_{J_{zw}}h_t\,.
+\end{equation*}
+
+By~\eqref{e:C1:1} with~$k=2$ (using right derivatives at zero) the last mixed derivative is at most
+$\partial_{J_{z'w'}}(g_{zt} h_{wt}+g_{wt} h_{zt})$.
+Indeed the first derivative subtracts the absolute fourth cumulant from that pair of products. For each remaining derivative use Lebowitz. If all points are within~$o(s)$ of~$z$, at depth comparable to~$s$, and~$h=h_z$, this gives an upper bound~$C_0 h(h^2+g_{zt}^2+g_{wt}^2)$. Also $\operatorname{Cov}(A,B)\lesssim h^2$.
+
+Drop the last two terms inside the expectation in the second line of~\eqref{e:E2:2} and use $K_{zw}^2\ge 2 g_{zw}K_{zw}-g_{zw}^2$. The large terms cancel. By the third line,
+\begin{equation*}
+ \begin{split}
+ \langle AC\rangle-E[1_t K_{zw}]
+   &=\langle\sigma_z\sigma_{w'} C\rangle-E[K_{zt}K_{wt}]\\
+   &\le g_{zt}h_{wt}+g_{wt}h_{zt}+O(h^2).
+ \end{split}
+\end{equation*}
+
+Here Lebowitz bounds the first term by~$g_{zt}g_{wt}+O(h^2)$, and nonnegativity of~$g-K$ gives the matching product lower bound up to the two indicated losses. Thus
+\begin{equation}\label{e:E2:4}
+ \begin{split}
+ P(z,w,t\in T)
+ &\le 2g_{zw}(g_{zt}h_{wt}+g_{wt}h_{zt})\\
+ &\quad+C_0 h\big(g_{zt}^2+g_{wt}^2+h g_{zw}+h^2\big).
+ \end{split}
+\end{equation}
+
+We may choose any of the three pairs as~$z,w$.
+
+\subsubsection*{A short-radius estimate}
+
+Fix~$\eta\in(0,1)$ so~$I_r\gtrsim(\log r)^\eta$ and $I_u/I_s\lesssim(\log u/\log s)^\eta$ for~$2\le u\le s$. This is possible by~\eqref{eq:powerbubble}. Also~$I_u/I_s\gtrsim\log u/\log s$ by~\eqref{e:B1:34} and the nonincreasing envelope. Choose~$0<\alpha<\eta/100$, and put
+\begin{equation*}
+ L=\exp(\ell^{1-\alpha}),\qquad U=s/L,\qquad h_*=a_s/s^2\,.
+\end{equation*}
+
+At depths comparable to~$s$, $h_x\asymp h_*$. For sufficiently small~$b>0$,
+\begin{equation}\label{e:E2:5}
+ P\left(x\in T,\ \sum_{y\in T:\ |x-y|\le L^{1/8}}g_{xy}<b I_L\right)
+                  \lesssim h_* I_L^{-3/2}\,.
+\end{equation}
+
+Apply~\eqref{e:B1:14} of Section~\ref{app:B1} at the actual depth of~$x$ with~$R_0=\lfloor L\rfloor$ and pass to criticality. The radius~$R_0^{1/40}$ is at most~$L^{1/8}$. The radial minorant there is at most a constant times~$g$, and the event involves a finite window. Reducing~$b$ gives~\eqref{e:E2:5}.
+
+For cubes~$B$ of side~$L^{1/4}\le r\le s$ in this depth range, \eqref{eq:smallcap} with~$R_0=\lfloor L\rfloor$ gives
+\begin{equation}\label{e:E2:6}
+ \E\operatorname{cap}_F(T\cap B)\lesssim h_* r^4/I_L\,.
+\end{equation}
+The same estimate follows for $r$ up to a fixed multiple of~$s$ by subdivision. In the nearest-point argument for~\eqref{eq:smallcap}, the weight~$g$ on the radius~$L^{1/8}$ also works at criticality, since $g_{xy}\lesssim F(u,x)$ for a nearest support point~$u$ to~$y$ and $|x-y|\le L^{1/8}$, by~\eqref{e:B1:5} and~\eqref{e:B1:7}.
+
+\subsubsection*{The mean square error of the image loss}
+
+Uniformly for~$r=|z-w|$ between~$L/2$ and~$2U$,
+\begin{equation}\label{e:E2:7}
+ E(g_{zw}-K_{zw})^2
+                      \lesssim g_{zw}h_*\ell^{-\eta/2}\,.
+\end{equation}
+
+First delete the exterior of a ball of radius~$\ell^{10}r$ about~$z$, then the remaining points of~$T$. The total dominates the actual loss. The deterministic first cost is $O(p_{\ell^{10}r})=O(\ell^{-20}g_{zw})$ by cutting just the boundary of this ball in~\eqref{e:A1:4} of Section~\ref{app:A1}, since the boundary has capacity~$O(1/p_{\ell^{10}r})$. Write~$Y\le g_{zw}$ for the second cost.
+
+Around each endpoint, up to distance~$r/3$, sum the deletion cost on dyadic shells of radius~$d$. By the earlier-weakening estimate~\eqref{e:A1:4} of Section~\ref{app:A1} and~\eqref{e:E2:6}, the expected cost is~$O(h_* d^4 p_d p_r/I_L)$ for~$d\ge L^{1/4}$, where~$p_d=H_d/d^2\asymp a_d/d^2$. Bulk capacity is at most free capacity. At smaller~$d$ omit~$1/I_L$ and use cardinality. Endpoints themselves cost at most~$g_{zw}$ times their hit probabilities. For the rest of the ball, both distances are comparable on shells of radius~$d\gtrsim r$, giving~$O(h_* d^4 p_d^2/I_L)$ each, on~$O(1+\log\ell)$ shells. Thus $E Y\lesssim h_* \ell^{-\eta/2}$. Finally multiply the bound $g_{zw}-K_{zw}\le O(\ell^{-10}g_{zw})+Y$ by the actual loss, whose expectation is~$h_{zw}\asymp h_*$, and use~$g_{zw}-K_{zw}\le g_{zw}$ on the~$Y$ term. This proves~\eqref{e:E2:7}.
+
+\subsubsection*{The leading occupation}
+
+For $L/2\le l\le 2L,\ U/2\le u\le2U$, put
+\begin{equation*}
+ Z_z=\sum_{l\le|w-z|\le u}g_{zw}1_w,\qquad
+ J=\sum_{l\le|v|\le u}g(v)^2\,.
+\end{equation*}
+
+Then~$J/I_s=1+O(\ell^{-\alpha\eta})$ by the increment bounds. From~\eqref{e:E2:3}, \eqref{e:E2:7} and the bulk first-difference bound,
+\begin{equation*}
+ E[1_z Z_z]\ge (2-O(\ell^{-\eta/2}))h_z J\,.
+\end{equation*}
+
+For the second moment use~\eqref{e:E2:4}. If~$r=|w-z|\le |t-z|/2=d/2$, then~$g_{wt}=g_{zt}(1+O(r/d))$, and the reflected factors are~$h_z(1+O(1/L))$. Thus the leading bound is~$4 h_z g_{zw}g_{zt}$. After multiplication by~$g_{zw}g_{zt}$ and summation the relative errors~$O(r/d+1/L)$ cost~$O(h_z(J+J^2/L))$ by dyadic shells with bounded bubble increments. The extra term~$O(h_z g_{zt}^2)$ in~\eqref{e:E2:4} has relative size~$O(r/d)$ by row growth, and the remaining terms are negligible by separation from the image. Exchange~$w,t$ for reversed radii. At comparable radii of size~$r$, choose the closest pair in~\eqref{e:E2:4}. With~$m$ its distance the bound is~$C h_z p_r p_m$. Summing against the two weights costs $O(h_z r^4 p_r^3 X_r)=O(h_z a_r^4)$ per shell. Repetitions use~\eqref{e:E2:3}. Hence
+\begin{equation}\label{e:E2:8}
+ E[1_z Z_z^2]\le h_z(4 J^2+O(J+J^2/L)),\qquad
+ E[1_z(Z_z-2J)^2]\lesssim h_z I_s^2\ell^{-\eta/2}\,.
+\end{equation}
+
+These estimates use the two arms only through~\eqref{e:E2:2}. In particular~\eqref{e:E2:4} avoids an error of order~$g_{zw}^2 h_z$ at very different radii.
+
+\subsubsection*{Turning the leading occupation into sharp capacity}
+
+Use the cutoff~$[L,U]$, set~$\delta=\ell^{-\eta/16}$, and split~$T\cap P$ into sites with~$Z_z\ge 2J-\delta I_s$ and the rest. Enlarge~$P$ by~$2U$ to~$P^+$. On the first set, the measure~$\lambda=\mathbf1_{T\cap P^+}$ has
+\begin{equation*}
+ (F\lambda)_z\ge 2J-2\delta I_s\,.
+\end{equation*}
+
+Indeed~$F\ge g-h$ and the relative error at these distances is~$O(L^{-1})$. Write~$P_{\rm good}$ for the first set. Cauchy--Schwarz in the covariance form gives
+\begin{equation*}
+ \operatorname{cap}_F(P_{\rm good})\le
+ \frac{F(\lambda,\lambda)}{(2J-2\delta I_s)^2}\,.
+\end{equation*}
+To retain the weight~$V$, replace~$F$ by~$g$ in the numerator and split the distances at~$L,U$. By~\eqref{e:E2:3}, the expected contribution outside~$[L,U]$ is at most
+\begin{equation*}
+ C\left(I_L+I_{Cs}-I_U+1+h_* X_s\right)E N_{P^+}
+ \lesssim \ell^{-c} I_s E N_P
+\end{equation*}
+for some~$c>0$. Here~$h_* X_s\lesssim I_s/\ell$, and the enlargement has relative volume~$O_A(\ell^A/L)$. The middle part is at most~$\sum_{z\in P^+}1_z Z_z$. By~\eqref{e:E2:8} and Cauchy--Schwarz,
+\begin{equation*}
+ E\sum_{z\in P^+}1_z|Z_z-2J|\lesssim\ell^{-\eta/4} I_s E N_P\,.
+\end{equation*}
+The extra points in~$P^+\setminus P$ have negligible expected count. Multiply the error bounds by~$V_*$ and retain~$V$ in the leading term. Since~$J/I_s=1+O(\ell^{-c})$ and~$\delta=O(\ell^{-c})$ after decreasing~$c$, this gives~\eqref{e:E2:1} for~$P_{\rm good}$ on the left.
+
+For the exceptional sites failing the occupation threshold, first remove those failing~\eqref{e:E2:5}, charged by cardinality. Any remaining exceptional site~$z$ has at least~$bI_L$ occupation within~$L^{1/8}$. Each such contributing~$y$ also fails the threshold with~$\delta/2$ in place of~$\delta$, using the narrower interval~$[2L,U/2]$ with its own~$J'$. Indeed this interval translated to~$y$ fits in the first about~$z$, the relative kernel error is~$O(L^{-7/8})$, and~$J-J'=O(1)$.
+
+Apply the equilibrium argument of~\eqref{e:E2:6} to this exceptional subset only. All contributing~$y$ lie in~$P^+$ and~\eqref{e:E2:8} bounds their expected count by $O(\ell^{-3\eta/8})\sum_{z\in P}h_z$. Including the removed sites, the expected capacity of the exceptional set is at most
+\begin{equation*}
+ C(I_L^{-3/2}+\ell^{-3\eta/8}/I_L)\sum_{z\in P}h_z\,.
+\end{equation*}
+
+This is smaller than the leading term by a power of~$\ell$, since~$I_s/I_L=O(\ell^\alpha)$, $I_L\gtrsim\ell^{(1-\alpha)\eta}$, and~$\alpha<\eta/100$. Multiply this error by~$V_*$ and use subadditivity to conclude~\eqref{e:E2:1}.
+
+\subsection{Smoothing the response to a shallow layer}\label{app:E3}
+
+To replace a response by its value at a representative site we use the coarse bound~\eqref{e:E1:5}. In the notation of Section~\ref{app:E1} take~$s=2^i$, $\ell=\log s$, $M=2^J$, $M\le x\le s/3$, and let~$f$ denote the whole layer at depth~$x$. Put~$W=W_i(x)$, with envelope exponent~$0<\epsilon<1/100$. On the half-space allow arbitrary bond or site deletions confined to depths below~$s/2$, with zero-field covariance~$K_0$. For~$z$ at depth between~$s$ and~$2s$, and~$|z-z'|\le s/\ell^A$,
+\begin{equation}\label{e:E3:1}
+ |K_0(z,f)-K_0(z',f)|\lesssim W\ell^{-2}
+\end{equation}
+for some fixed sufficiently large~$A$, uniformly in~$J$. Truncate layers and balls if needed before passing to limits.
+
+Write~$F,\mathcal F$ for the intact free half-space covariance and its tangential sum, $L(a,b)=\min(a,b)H_{\max(a,b)}$ and~$p_b=H_b/b^2$. We use
+\begin{equation}\label{e:E3:2}
+ \mathcal F(x,d)\lesssim W\,\max(d/s,s/d)^{1/20},
+ \qquad
+ \mathcal F(s,d)\lesssim L(s,d)\,\max(d/s,s/d)^{1/20}\,.
+\end{equation}
+
+The second estimate is~\eqref{e:E1:5} of Section~\ref{app:E1}. For the first, at~$d\ge M$ use the definition of~$W$ and $H_d/H_s\lesssim_\epsilon(s/d)^\epsilon$ for~$d\le s$. For~$d<M\le x$ use its~\eqref{e:E1:5} with exponent~$\epsilon$ and~$W\gtrsim x H_s$. This lower bound follows from $\mathcal F(x,s)\ge d_0(s+x)-d_0(s-x)$, where~$d_0(r)=rH_r$. Concavity and~$H_{4s}/H_s=1+O(1/\ell)$ give the lower bound on increments.
+
+We also use
+\begin{equation}\label{e:E3:3}
+ F((a,0),(b,v))\lesssim (1+|v|)^{-3}\mathcal F(a,b)\,.
+\end{equation}
+
+The covariance increases on moving the second tangential argument by a site-plane reflection from opposite sides of the plane to the same side as the origin. Switch a path up to its first visit to that plane in a folded current. This works for any depths, for coordinate and diagonal planes in tangential space. At tangential distance~$R\gg1$, first reduce all but the largest coordinate to absolute values at most one by axial reflections. Reflections in planes~$v_1-v_j=k$ for integer~$k\ge0$, with coordinates oriented appropriately, transfer a fraction of the largest coordinate into each of the other two, leaving all three of order~$R$. Axial reflections give~$\gtrsim R^3$ distinct smaller points of the corresponding parities, proving~\eqref{e:E3:3}.
+
+\subsubsection*{Truncating the layer}
+
+Center tangential coordinates at~$z$. Write~$R=\lceil s\ell^{10}\rceil$, and let~$f_0$ be the part of~$f$ within tangential radius~$2R$. We claim
+\begin{equation}\label{e:E3:4}
+ K_0(y,f-f_0)\lesssim W\ell^{-4}\quad(y=z,z')\,.
+\end{equation}
+
+By monotonicity use~$F$. Separate~$y$ from these sources by the sides and top of the half-box of horizontal radius and height~$R$ with free bottom. Apply the bilinear deletion inequality with earlier weakenings from Section~\ref{app:A1} to successive patches. Each patch of side~$c d$ at depth comparable to~$d$ costs at most~$C d^2/H_d$ times the maximum responses from the two endpoints, by the free interior capacity bound in Section~\ref{app:A1} applied in the half-space. On the sides there are~$O((R/d)^2)$ patches in dyadic band~$d$, and~\eqref{e:E3:3} bounds the response from~$y$ by $C R^{-3} L(s,d)\max(d/s,s/d)^{1/20}$. For the boundedly many top patches use the same estimate with~$d=R$, by clean mean value at the deep point and~\eqref{e:E3:2} summed over a fixed-factor depth band. By~\eqref{e:E3:2} each band costs at most
+\begin{equation*}
+ C W\, \frac{L(s,d)}{R H_d}\max(d/s,s/d)^{1/10}
+ \le C W\, \frac{\min(d,s)}R\max(d/s,s/d)^{1/10}\,.
+\end{equation*}
+
+Sum over dyadic~$d\le R$ to prove~\eqref{e:E3:4}.
+
+\subsubsection*{Finite differences without a cost from the whole layer}
+
+For the mean~$m_y(t)$ in positive field~$t f_0$, write~$B_v=K_0(v,f_0)$. We use
+\begin{equation}\label{e:E3:5}
+ 0\le t B_y-m_y(t)
+          \le C t^3\sum_v K_0(y,v) B_v^3\,.
+\end{equation}
+
+Add a ghost with couplings~$t f_0$, and sample two independent sourceless currents including the ghost. After deleting the joint ghost component~$Q$, the mean remaining zero-field covariance equals the truncated covariance at the positive field, by switching at the ghost. The hit probability at~$v$ is~$m_v(t)^2\le t^2 B_v^2$ by GHS. Delete~$Q$ one site at a time. Each loss in the~$y,f_0$ entry is at most~$2 K_0(y,v) B_v$ by bilinear deletion with earlier weakenings. If~$v$ equals a label omitted by deletion, split off that term and use monotonicity. Thus $B_y-m'_y(t)\le 2t^2\sum_v K_0(y,v)B_v^3$, giving~\eqref{e:E3:5}.
+
+For~$y=z,z'$ we claim
+\begin{equation}\label{e:E3:6}
+ \sum_v K_0(y,v)B_v^3
+                         \lesssim W^3 s^2\ell^{25}\,.
+\end{equation}
+
+At depth~$d$, set~$b_d=\max(d/s,s/d)^{1/20}$, so~$B_v\le C W b_d$. If the tangential distance~$u$ exceeds~$4R$, \eqref{e:E3:3} gives an extra factor~$O((R/u)^3)$. If~$d>4R$, the deep-point mean value bound gives an extra factor~$O((R/d)^3)$. Use the stronger when both apply.
+
+Over the half-box of radius~$4R$, for each depth the tangential sum of~$K_0(y,v)$ is~$O(R)$ by the infrared bound~$C/(1+|y-v|^2)$. For~$r\ge s$, $\sum_{d\le r} b_d^3\lesssim r(r/s)^{3/20}$. This gives~$O(W^3 R^2(R/s)^{3/20})$ in the half-box. In each subsequent dyadic half-shell at radius~$r$, replace~$R$ by~$2r$ in this bound and multiply by~$C(R/r)^9$, proving~\eqref{e:E3:6}.
+
+Take~$t=(s W\ell^{15})^{-1}$. By~\eqref{e:E3:5}--\eqref{e:E3:6}, $|m_y(t)/t-B_y|\lesssim W\ell^{-5}$. Finally the field is zero in a clean cube of radius~$c s$ about~$z$. By the reflected half-box estimate~\eqref{e:D7:3} and its coordinate reflection argument in Section~\ref{app:D7}, for some fixed~$\theta>0$
+\begin{equation*}
+ |m_z(t)-m_{z'}(t)|\lesssim \sqrt{D_s p_s}
+                         \left(\frac{1+|z-z'|}{s}\right)^\theta\,.
+\end{equation*}
+
+Since $\sqrt{D_s p_s}\lesssim \sqrt\ell/s$, choose~$A\theta>20$ and divide by~$t$. Together with~\eqref{e:E3:4} this proves~\eqref{e:E3:1}.
+
+\subsection{The reflected response under the occupation weight}\label{app:E4}
+
+Use the notation of Sections~\ref{app:E1} and~\ref{app:E2}. For a partially deleted graph we estimate a response multiplied by a random capacity. The weighted bound~\eqref{e:E2:1} allows us to keep the dependence between the two.
+
+Take $s=2^i,\ \ell=\log s,\ d=s/\ell^A$ for any fixed~$A>0$. Tile~$Q=[s,2s)\times[0,s)^3$ by rectangular cells~$P$ with sides comparable to~$d$, with a deterministic representative~$z_P\in P$. Let~$M\le x\le s/3$ and set
+\begin{equation*}
+ N_B=|T\cap B|,\qquad K_0=G_{H-T_{<s/2}},\qquad K=G_{H-T},
+ \qquad R_C(z)=\sum_{v\in\mathbb Z^3} C(z,(x,v))\,.
+\end{equation*}
+
+Then for some~$\tau>0$,
+\begin{equation}\label{e:E4:1}
+ \sum_{P\subset Q} E\!\left[\operatorname{cap}_{K_0}(T\cap P)
+                                R_{K_0}(z_P)\right]
+ \le \frac{1}{2I_s}\left(\sum_{P\subset Q} E N_P\,\mathcal D(x,(z_P)_1)
+              +O_A(\ell^{-\tau}) W_i(x) E N_Q\right)\,.
+\end{equation}
+
+No separation between the representative and points counted by~$N_P$ is needed. All estimates hold for any tangential translate of~$Q$.
+
+\subsubsection*{A single mark on the fully depleted graph}
+
+For~$u,a,b\in H$, with zero extension,
+\begin{equation}\label{e:E4:2}
+ E[1_{\{u\in T\}}K(a,b)]\le h_{u_1} E K(a,b)\,.
+\end{equation}
+
+Work first on a finite reflection-symmetric graph~$V$. With the insertion~$K(a,b)$, the weight is that of a current with sources~$a,b$ on the same side whose folded source component avoids the plane, divided by the full sourceless partition sum. Indeed expose the folded plane components first and insert~$a,b$ in one color of the complement. The two sources are in the same folded component by parity. Now expose this latter component~$B$ first, specifying its two internal currents. For the remaining current on~$V-(B\cup\theta B)$, the probability of~$u\in T$ is zero on~$B$, otherwise the two-point function from~$u$ to~$\theta u$ in that smaller symmetric graph. Griffiths bounds it by its value in~$V$. If~$a=b$, expose its ordinary folded component on the event it avoids the plane.
+
+Pass to the limit as in Section~\ref{app:B1}. Summability of the free depth rows permits summation of~\eqref{e:E4:2}, giving
+\begin{equation*}
+ E[N_P R_K(z_P)]\le E N_P\,\mathcal D(x,(z_P)_1)\,.
+\end{equation*}
+
+\subsubsection*{Restoring the deeper part of the fold}
+
+For a set~$B$ of diameter~$O(r)$, $1\le r\le t$, at depths comparable to~$t$, put $C_B=\operatorname{cap}_F(T\cap B)$. The folded two-mark estimate~\eqref{e:E2:3} in Section~\ref{app:E2} gives
+\begin{equation}\label{e:E4:3}
+ \|N_B\|_2^2\lesssim r^4p_t(1+r^2 H_r+r^4p_t)
+                         \lesssim r^6 p_t H_r\,.
+\end{equation}
+
+Here~$r^2 H_r\gtrsim1$. Interior comparison after bounded subdivision gives~$C_B\lesssim1/p_r$. For~$r\ge\sqrt t$, use~\eqref{eq:smallcap} with~$R_0=t$ on a bounded number of cubes to get~$\E C_B\lesssim r^4p_t/I_t$. At smaller radii use cardinality. Hence
+\begin{equation}\label{e:E4:4}
+ \|C_B\|_2\lesssim r^3\sqrt{p_t/H_r}
+ \begin{cases}
+ I_t^{-1/2},&r\ge\sqrt t\,,\\
+ 1,&r<\sqrt t .
+ \end{cases}
+\end{equation}
+
+We claim
+\begin{equation}\label{e:E4:5}
+ \sum_{P\subset Q} E\big[N_P (R_{K_0}(z_P)-R_K(z_P))\big]
+   \lesssim_A \frac{1+\log\ell}{\sqrt\ell}\,W_i(x) E N_Q\,.
+\end{equation}
+
+Apply the earlier-weakening deletion estimate on~$F$, deleting~$T_{\ge s/2}$ in cells. The contribution of a cell~$B$ avoiding the representative~$z=z_P$ is at most
+\begin{equation*}
+ 2C_B \max_{w\in B}F(z,w)\max_{w\in B}\mathcal F(x,w_1)\,.
+\end{equation*}
+
+The site~$z$ may be deleted last at cost~$1_{\{z\in T\}}R_F(z)$. One may begin with finite collections of cells and finite source sums, then pass by nonnegative convergence. For different representatives one may choose different cell decompositions.
+
+First treat sites within distance~$cs$ of~$z$, partitioned into dyadic annuli of radii~$r\le cs$. Each uses a bounded number of cells and the two maxima are~$O(p_r)$ and~$O(W_i(x))$. The singleton term is bounded in the same way at~$r=1$, using~$C_{\{z\}}=1_{\{z\in T\}}$.
+
+\begin{itemize}
+\item For~$d\le r\le cs$, group representatives by a grid of~$O((s/r)^4)$ cubes~$B$ of side~$r$. For one such cube the corresponding~$N_P$ sum to at most~$N_{B^+}$, where~$B^+$ is a fixed enlargement restricted to depths comparable to~$s$. All their annular capacities are bounded by~$C_{B^+}$. Thus by~\eqref{e:E4:3}--\eqref{e:E4:4}, after dividing by~$W_i(x)$ the cost is at most
+\begin{equation*}
+ C(s/r)^4 p_r\|N_{B^+}\|_2\|C_{B^+}\|_2
+      \lesssim s^4p_s H_r/\sqrt{I_s}\lesssim E N_Q/\sqrt\ell\,.
+\end{equation*}
+
+The displayed norms mean uniform bounds over the cubes. Here~$H_r\asymp H_s$ since~$r\ge d$. There are~$O_A(1+\log\ell)$ such shells.
+\item For~$r<d$, keep the separate representatives. By~\eqref{e:E4:3}--\eqref{e:E4:4} the corresponding bound, divided by~$W_i(x) E N_Q$, is
+\begin{equation*}
+ C \frac{(s/d)^4p_r}{s^4p_s}\,
+       d^3\sqrt{p_s H_d}\,r^3\sqrt{p_s/H_r}
+       \begin{cases}I_s^{-1/2},&r\ge\sqrt s,\\1,&r<\sqrt s\end{cases}
+ \le C (r/d)\sqrt{H_d H_r}
+       \begin{cases}I_s^{-1/2},&r\ge\sqrt s,\\1,&r<\sqrt s.\end{cases}
+\end{equation*}
+
+This sums to~$O_A(\ell^{-1/2})$ by slow variation and~$I_s\asymp H_s^2\ell$.
+\end{itemize}
+
+For the rest use bands~$t\le w_1<2t$, dyadic~$t\ge s/2$, and cells~$B$ of side~$c't$. Group all representatives in~$Q$, restricting maxima to pairs with~$|w-z|\ge cs$. Such pairs are separated by at least a fixed fraction of~$t$. The clean mean value inequality at both endpoints gives
+\begin{equation*}
+ \sum_B\max_{\substack{w\in B,\ z\in Q\\ |w-z|\ge cs}}F(z,w)
+      \lesssim s^{-4} t^{-4}\sum_{u\in Q^+}\sum_{v_1\asymp t}
+                              \mathcal F(u_1,v_1)
+      \lesssim t^{-3}s H_t(1+t/s)^\nu
+\end{equation*}
+for any small fixed~$\nu>0$. Indeed average over neighborhoods of radius~$c''s,c''t$ at the two endpoints, enlarge the sets of summation to fixed enlargements of~$Q,B$ within their depth ranges and use bounded overlap in~$B$. The last step uses~\eqref{e:E1:5} of Section~\ref{app:E1}. The other maximum~$\max_B\mathcal F(x,w_1)$ is bounded by~$C W_i(x)(1+t/s)^\epsilon$ by the definition there and monotonicity of~$H$. By~\eqref{e:E4:3}--\eqref{e:E4:4}, $\|N_Q\|_2\lesssim E N_Q$ and $\|C_B\|_2\lesssim t^2/\sqrt{I_t}$. The cost divided by~$W_i(x)E N_Q$ is at most
+\begin{equation*}
+ C(s/t)(1+t/s)^{\epsilon+\nu} H_t/\sqrt{I_t}\,.
+\end{equation*}
+
+This sums as claimed for~$\epsilon+\nu<1$, proving~\eqref{e:E4:5}.
+
+\subsubsection*{Capacity after the shallow deletions}
+
+For every nonnegative random variable~$V\le V_*$ with deterministic~$V_*$, we have for some~$\tau_0>0$
+\begin{equation}\label{e:E4:6}
+ E[V\operatorname{cap}_{K_0}(T\cap P)]
+ \le \frac{1}{2I_s}\big(E[V N_P]+O_A(\ell^{-\tau_0})V_* E N_P\big)\,.
+\end{equation}
+
+Apply~\eqref{e:E2:1} with the same weight~$V$, enlarging~$A$ slightly to accommodate constant factors in the cell sizes.
+
+On~$P$, the graph for~$K_0$ contains a clean neighborhood of radius~$cs$. Hence~$K_0(u,v)\ge g(u-v)-C p_s$ there by the free interior comparison, while~$F(u,v)\gtrsim p_d$. Consequently
+$\operatorname{cap}_{K_0}(T\cap P)\le (1+O_A(\ell^{-2A}))\operatorname{cap}_F(T\cap P)$
+pointwise, proving~\eqref{e:E4:6} also for~$K_0$. Take~$V=R_{K_0}(z_P)\lesssim W_i(x)$, sum over the cells and combine~\eqref{e:E4:2}, \eqref{e:E4:5} and~\eqref{e:E4:6} to obtain~\eqref{e:E4:1}.
+
+\subsubsection*{From patch oscillation to the oriented estimate}
+
+Choose~$A$ as in~\eqref{e:E3:1}, enlarging it slightly to accommodate cell diameters. Since~$K_0$ deletes only sites at depths below~$s/2$, Section~\ref{app:E3} gives
+\begin{equation}\label{e:E4:7}
+ \max_{u\in P}|R_{K_0}(u)-R_{K_0}(z_P)|\lesssim
+                   \ell^{-\tau_1} W_i(x)
+\end{equation}
+for some~$\tau_1>0$. We may impose extra fixed band spacing so~$x\le s/3,\ y\ge4s$. For a patch~$P$, the positive bilinear deletion bound uses~$K_0$ as comparison graph, allowing the earlier removals from depth~$s/2$ onward. It gives the upper bound
+\begin{equation*}
+ 2\operatorname{cap}_{K_0}(T\cap P)
+     \max_{u\in P} R_{K_0}(u)
+     \max_{u\in P} \mathcal F(u_1,y)\,.
+\end{equation*}
+
+The second profile was enlarged to the unweakened free half-space. Both source depths are off the target patch. Set~$r_P=\max_{u\in P}u_1$. The proof of~\eqref{e:E4:1} works verbatim with the summands weighted by~$r_P$ on the left and in the leading term, and the additive error multiplied by~$2s$. Since~$r_P/u_1=1+O(\ell^{-A})$ on~$P$ and $\mathcal D(x,u_1)=2xH_s(1+O(i^{-1}))$ there by concavity and~\eqref{e:B1:33}--\eqref{e:B1:34} of Section~\ref{app:B1}, summing the last display over~$P$, taking expectations and dividing by~$s^3$ gives at most
+\begin{equation*}
+ (1+C i^{-\tau_2})\left(\sum_{r\in L_i}\frac{h_r}{I_r}\,\mathcal D(x,r)\,r\right)
+       \max_{v\in L_i}\frac{\mathcal F(v,y)}v
+  + C i^{-\tau_2}\frac{s p_s}{I_s} W_i(x)W_i(y)
+\end{equation*}
+for some~$\tau_2>0$. Here the error from~\eqref{e:E4:7} uses~\eqref{e:E4:6} with~$V=1$, and~$I_r/I_s=1+O(1/i)$. For the lower estimate on~$\mathcal D$, use the secant slope of~$d$ between~$3s$ and~$4s$ as a lower bound for the slope over~$[u_1-x,u_1+x]$.
+
+To justify this cost per unit tangential area, first restrict the two plane sums to an identical large tangential cube of side~$R$. Divide the expected loss by~$R^3$ and let~$R$ increase, with~$s,x,y$ fixed. The loss converges by tangential stationarity and row summability. Tiles meeting the cube enlarged by a relative factor~$1+\xi$ contribute at most the full-plane bound times~$(1+\xi)^3+o(1)$. On more distant tiles use the deterministic capacity bound and enlarge both profiles to the free finite-window profiles. One is bounded by its full-plane maximum. Sum the other over the distant patch maxima, bounding each maximum by the sum over its sites. After division by~$R^3$ this is bounded by a finite sum over the depths of the tangential free-row tails beyond distance~$c\xi R$, tending to zero. Finally let~$\xi\downarrow0$. This proves~\eqref{e:E1:4}.
+
+\subsection{Iteration and passage to a free slab}\label{app:E5}
+
+We now apply~\eqref{e:E1:3}--\eqref{e:E1:4}, proved in Sections~\ref{app:E1}--\ref{app:E4}. Write~$q_{ij}=\sqrt{I_{t_j}/I_{t_i}}$ for~$i\le j$.
+Here~$N$ denotes a supremum within the iteration, independent of the torus side length. Choose $0<u\le u_0<\min(\epsilon/4,1/8)$ and define
+\begin{equation*}
+ B(m,n)=\left(\frac mn\right)^u\frac{\mathcal F(m,n)}{2(m+M)H_n},
+ \qquad N=1+\sup_{M\le m\le n} B(m,n)/q_{jk}\,.
+\end{equation*}
+
+By~\eqref{e:E1:5}, $N$ is finite and continuous for~$u>0$, since the terms with~$k-j$ large vanish uniformly on compact subintervals and the others are equicontinuous. Its value at~$u_0$ is bounded independently of~$J$.
+
+For~$a\in L_h,\ a\ge M$ one has
+\begin{equation*}
+ W_i(a)\lesssim N L(a,t_i) 2^{u|h-i|} q_{\min(h,i),\max(h,i)}\,.
+\end{equation*}
+
+Indeed~$q_{ab}\lesssim (1+b-a)^{1/2}$ for~$b\ge a$ by decreasing~$H$ and bubble increments. The exponentially weighted supremum absorbs this polynomial cost for shifts of~$i$. Therefore the last term of~\eqref{e:E1:4}, normalized as in~$B$, sums to at most~$C N^2 q_{jk}j^{-\delta}$, taking~$0<\delta<1$. Here~$q_{ji}q_{ik}=q_{jk}$ and~$H_{t_i}^2/I_{t_i}\lesssim1/i$. The bands of~\eqref{e:E1:3} outside~\eqref{e:E1:4} have normalized total at most~$C N^2 q_{jk}/j$. Indeed outside~$[j,k]$, with $d=\operatorname{dist}(i,[j,k])$, the extra factor before~$1/i$ is at most
+\begin{equation*}
+ C2^{-d}2^{2ud}(1+d)\,.
+\end{equation*}
+
+For~$i<j$ use~$H_x/H_{t_i}\lesssim1$, and for~$i>k$ use~$H_{t_i}/H_y\lesssim1$.
+
+In the leading term, $x=m+M$ exactly cancels the denominator. The factor~$H_y/H_n$ is at most one. Each term with~$r\in L_i$ costs an extra factor at most
+$(1+M/r)(m/r)^u(y/n)^u\le 1+C2^{J-i}$.
+Consequently~\eqref{e:E1:2}--\eqref{e:E1:4} imply
+\begin{equation}\label{e:E5:6}
+ B(m,n)\le C+C N^2 q_{jk}j^{-\delta}
+       +\sum_{i=j+1}^{k-1} c_i\sup_{r\in L_i}B(r,n+M),
+ \qquad c_i=b_i(1+C i^{-\delta}+C2^{J-i})\,.
+\end{equation}
+
+Empty sums are zero.
+
+Iterate~\eqref{e:E5:6}. On every path the first index strictly increases. Starting in band~$k$ for the second argument, that argument stays below~$2^{k+2}$, since after at most~$k-j+1$ shifts the total displacement is at most~$(k-j+1)M\le 2^k$, and no further step is possible. Each nonempty path corresponds to a strictly increasing list in~$\{j+1,\ldots,k\}$. The final second band~$k^\prime$ is~$k$ or~$k+1$, so~$q_{l,k^\prime}\le Cq_{lk}$ is needed only once, in the terminal error. For a final index~$l$ the sum of all path weights is bounded by
+\begin{equation*}
+ c_l\prod_{j<i<l}(1+c_i)\lesssim c_l q_{jl}\,,
+\end{equation*}
+by~\eqref{e:E1:2} and~$\sum_{i\ge J}(c_i-b_i)=O(1)$. The sum of all weights, including the empty path, is~$O(q_{jk})$. Thus the constant term of~\eqref{e:E5:6} gives~$O(q_{jk})$, while the quadratic error gives at most
+\begin{equation*}
+ C N^2\left(q_{jk}j^{-\delta}
+    +\sum_{l=j+1}^k c_l q_{jl}q_{lk}l^{-\delta}\right)
+       \lesssim N^2 q_{jk}j^{-\delta}\,.
+\end{equation*}
+
+In particular~$N\le C_0+C_1 J^{-\delta}N^2$. Choose a fixed threshold larger than twice~$C_0$ and the uniform initial value at~$u_0$. For~$J$ large, continuity excludes crossing this threshold as~$u\downarrow0$. Taking~$u=0$ and absorbing the fixed cutoff by a simultaneous translation proves
+\begin{equation}\label{e:E5:7}
+ \boxed{\displaystyle
+ \mathcal F(m,n)\lesssim mH_n\sqrt{I_n/I_m}\quad(1\le m\le n).}
+\end{equation}
+
+The orientation in~\eqref{e:E1:4} places the quadratic error inside a downward renewal in the first index. The cumulative error costs only~$\sum_{l\ge j}l^{-1-\delta}$. Renewing in the opposite direction could repeat the error of a fixed small scale an unbounded number of times.
+
+\subsubsection*{Passage to a free slab}
+
+By clean mean value at the deep endpoint and~\eqref{e:E5:7},
+\begin{equation*}
+ F((1,0),(r,z))\lesssim r^{-3}H_r\sqrt{I_r}
+\end{equation*}
+uniformly in~$z$. In the slab of thickness~$s$, split the middle plane into patches of side~$cs$. The bilinear deletion estimate~\eqref{e:A1:3} bounds the opposite-face covariance by twice the sum of products of the two maximal responses on each patch times its capacity. Use the slab itself as comparison graph. The capacity is~$O(1/p_s)$ by interior lower comparison. Each maximal response is bounded by the one-sided half-space estimate above. Also the sum of the maxima on one side is~$O(s^{-3}H_s\sqrt{I_s})$ by mean value on enlarged patches with bounded overlap, summing~\eqref{e:E5:7} over neighboring depths. Hence the slab bound is
+\begin{equation*}
+ C s^{-6}H_s^2 I_s/p_s= C s^{-4}H_s I_s
+                \lesssim s^{-4} I_s/a_s^3\,,
+\end{equation*}
+which proves the covariance estimate used in~\eqref{eq:S}.
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+\bibitem{ADC}
+M.~Aizenman and H.~Duminil-Copin.
+Marginal triviality of the scaling limits of critical 4D Ising and~$\varphi^4_4$ models.
+\emph{Annals of Mathematics} \textbf{194} (2021), 163--235.
+\href{https://arxiv.org/abs/1912.07973}{arXiv:1912.07973}.
+
+\bibitem{ADS}
+M.~Aizenman, H.~Duminil-Copin and V.~Sidoravicius.
+Random currents and continuity of Ising model's spontaneous magnetization.
+\emph{Communications in Mathematical Physics} \textbf{334} (2015), 719--742.
+\href{https://arxiv.org/abs/1311.1937}{arXiv:1311.1937}.
+
+\bibitem{CJN}
+F.~Camia, J.~Jiang and C.~M.~Newman.
+Monotonicity of Ursell functions in the Ising model.
+\emph{Communications in Mathematical Physics} \textbf{401} (2023), 2459--2482.
+\href{https://arxiv.org/abs/2207.12247}{arXiv:2207.12247}.
+
+\bibitem{CJNerr}
+F.~Camia, J.~Jiang and C.~M.~Newman.
+Erratum to \emph{Monotonicity of Ursell functions in the Ising model}.
+\href{https://arxiv.org/abs/2611.09151}{arXiv:2611.09151}.
+
+\bibitem{CE}
+Y.~Chen and R.~Eldan.
+Localization schemes\hspace{0.15em}---\hspace{0.15em}a framework for proving mixing bounds for Markov chains.
+\href{https://arxiv.org/abs/2203.04163v2}{arXiv:2203.04163v2}.
+
+\bibitem{DSS}
+J.~Ding, J.~Song and R.~Sun.
+A new correlation inequality for Ising models with external fields.
+\emph{Probability Theory and Related Fields} \textbf{186} (2023), 477--491.
+\href{https://arxiv.org/abs/2107.09243}{arXiv:2107.09243}.
+
+\bibitem{DT}
+H.~Duminil-Copin and V.~Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model.
+\emph{Communications in Mathematical Physics} \textbf{343} (2016), 725--745.
+\href{https://arxiv.org/abs/1502.03050}{arXiv:1502.03050}.
+
+\bibitem{LP}
+D.~A.~Levin and Y.~Peres, with contributions by E.~L.~Wilmer.
+\emph{Markov Chains and Mixing Times}, second edition.
+American Mathematical Society, 2017.
+
+\bibitem{W}
+Y.~Watanabe.
+A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model.
+\href{https://arxiv.org/abs/2612.02542}{arXiv:2612.02542}.
+\end{thebibliography}
+\end{document}
